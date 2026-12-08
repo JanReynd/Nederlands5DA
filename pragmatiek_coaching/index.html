@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Taalkundige Arena – Taal en communicatie in sportcoaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#17365D; --navy-d:#0E2540; --orange:#E8702A; --orange-l:#FCE6D6;
+  --yellow:#F2C230; --yellow-l:#FFF6D6; --paper:#F4F0E6; --ink:#1B2433;
+  --green:#2E8B57; --green-l:#E2F3E9; --red:#C53030; --red-l:#FBE3E3;
+  --line:rgba(23,54,93,.075); --muted:#5B6578;
+  --head:'Oswald','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --body:'Source Sans 3','Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:28px 28px;}
+h1,h2,h3,h4{font-family:var(--head);color:var(--navy);line-height:1.15;margin:0 0 .5em;letter-spacing:.01em}
+h2{font-size:2.1rem;text-transform:uppercase}
+h3{font-size:1.4rem}
+h4{font-size:1.1rem;text-transform:uppercase;letter-spacing:.04em}
+a{color:var(--navy);font-weight:600}
+a:hover{color:var(--orange)}
+p{margin:0 0 .9em}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+/* ---------- HEADER / SCOREBORD ---------- */
+header.top{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 3px 0 var(--orange)}
+.top-inner{max-width:1180px;margin:0 auto;padding:10px 18px 8px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;min-width:210px}
+.brand b{font-family:var(--head);font-size:1.35rem;text-transform:uppercase;letter-spacing:.03em;line-height:1.1}
+.brand span{font-size:.78rem;opacity:.8;text-transform:uppercase;letter-spacing:.08em}
+.board{flex:1;display:grid;grid-template-columns:repeat(9,1fr);gap:4px;min-width:300px}
+.seg{background:var(--navy-d);border:1px solid rgba(255,255,255,.18);color:#fff;font-family:var(--head);font-size:.72rem;
+  text-transform:uppercase;letter-spacing:.04em;padding:5px 2px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.seg i{font-style:normal;font-size:1rem;font-weight:700;line-height:1}
+.seg em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;opacity:.85;font-size:.64rem;letter-spacing:0}
+.seg.done{background:var(--orange);border-color:var(--orange)}
+.seg.active{outline:3px solid var(--yellow);outline-offset:-3px}
+.seg:hover{background:#244b7c}
+.seg.done:hover{background:#f08a4b}
+.top-tools{display:flex;gap:8px;align-items:center}
+.pct{font-family:var(--head);font-size:1.5rem;color:var(--yellow);min-width:62px;text-align:right}
+.progress{height:7px;background:var(--navy-d)}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--yellow),var(--orange));transition:width .5s}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;font-family:var(--head);text-transform:uppercase;
+  font-size:.8rem;letter-spacing:.05em;padding:6px 10px;cursor:pointer}
+.btn-ghost:hover{background:#fff;color:var(--navy)}
+@media (max-width:820px){.seg em{display:none}.brand{min-width:0}.brand span{display:none}.board{order:3;flex-basis:100%}.top-inner{padding:8px 12px 6px;gap:8px}}
+@media (max-width:820px) and (max-height:900px){header.top{position:relative}}
+
+/* ---------- LAYOUT ---------- */
+main{max-width:1060px;margin:0 auto;padding:26px 18px 80px}
+.station{display:none;animation:fadein .35s ease}
+.station.show{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{display:inline-block;font-family:var(--head);text-transform:uppercase;letter-spacing:.12em;font-size:.85rem;
+  background:var(--orange);color:#fff;padding:3px 10px;margin-bottom:8px}
+.intro{font-size:1.1rem;max-width:780px}
+.card{background:#fff;border:2px solid var(--navy);box-shadow:6px 6px 0 var(--orange);padding:22px 24px;margin:26px 0;position:relative}
+.card.navy-shadow{box-shadow:6px 6px 0 var(--navy)}
+.card.tape::before,.card.tape::after{content:"";position:absolute;width:86px;height:22px;top:-12px;opacity:.85}
+.card.tape::before{left:22px;background:var(--navy);transform:rotate(-4deg)}
+.card.tape::after{right:22px;background:var(--orange);transform:rotate(3deg)}
+.card h3{margin-top:2px}
+.lbl{display:inline-block;font-family:var(--head);text-transform:uppercase;font-size:.78rem;letter-spacing:.1em;color:#fff;
+  background:var(--navy);padding:2px 8px;margin-bottom:8px}
+.lbl.o{background:var(--orange)}.lbl.y{background:var(--yellow);color:var(--ink)}.lbl.g{background:var(--green)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}h2{font-size:1.7rem}}
+.note{background:var(--yellow-l);border-left:5px solid var(--yellow);padding:10px 14px;margin:14px 0;font-size:.97rem}
+.note.o{background:var(--orange-l);border-color:var(--orange)}
+.note.n{background:#E7EEF7;border-color:var(--navy)}
+.muted{color:var(--muted);font-size:.93rem}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
+
+/* ---------- BUTTONS & FORMS ---------- */
+.btn{font-family:var(--head);text-transform:uppercase;letter-spacing:.05em;font-size:1rem;background:var(--navy);color:#fff;border:0;
+  padding:10px 20px;cursor:pointer;box-shadow:3px 3px 0 var(--orange);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--orange)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--orange)}
+.btn.o{background:var(--orange);box-shadow:3px 3px 0 var(--navy)}
+.btn.light{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:3px 3px 0 var(--navy)}
+.btn.sm{font-size:.85rem;padding:6px 12px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+label.f{display:block;font-weight:700;margin:12px 0 4px;color:var(--navy)}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:1rem;padding:9px 11px;border:2px solid #b9c3d3;background:#fff;color:var(--ink);border-radius:0}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px rgba(242,194,48,.5)}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+textarea.big{min-height:340px}
+.checks label{display:flex;gap:9px;align-items:flex-start;margin:5px 0;cursor:pointer}
+.checks input{margin-top:5px;accent-color:var(--orange);width:17px;height:17px;flex:none}
+.counter{font-family:var(--head);font-size:.9rem;margin-top:4px;color:var(--muted)}
+.counter.ok{color:var(--green)}.counter.warn{color:var(--orange)}
+
+/* ---------- AFTRAP ---------- */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center}
+.hero h1{font-size:3.1rem;text-transform:uppercase;margin-bottom:.2em}
+.hero .sub{font-family:var(--head);text-transform:uppercase;font-size:1.15rem;color:var(--navy);letter-spacing:.03em;margin-bottom:18px}
+.mbox{border:2px solid var(--navy);background:#fff;box-shadow:5px 5px 0 var(--orange);margin-bottom:14px}
+.mbox b{display:block;font-family:var(--head);text-transform:uppercase;padding:5px 12px;border-bottom:2px solid var(--navy);color:var(--navy)}
+.mbox div{padding:8px 12px;text-transform:uppercase;font-size:.92rem;font-weight:600}
+.hero-board{width:100%;filter:drop-shadow(6px 8px 0 rgba(14,37,64,.18))}
+@media (max-width:820px){.hero{grid-template-columns:1fr}.hero h1{font-size:2.3rem}}
+.route{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.route div{border:2px solid var(--navy);background:#fff;padding:8px 10px;font-size:.92rem}
+.route b{font-family:var(--head);color:var(--orange);display:block;text-transform:uppercase}
+@media (max-width:760px){.route{grid-template-columns:1fr 1fr}}
+
+/* ---------- LEESTEKST ---------- */
+.reading{max-width:780px}
+.reading .lead{font-size:1.15rem;font-style:italic;border-left:5px solid var(--orange);padding-left:14px}
+.reading h3{margin-top:1.4em;border-bottom:3px solid var(--yellow);display:inline-block;padding-bottom:2px}
+.reading h4{margin-top:1.1em;color:var(--orange)}
+.term{border-bottom:2px dotted var(--orange);cursor:help;position:relative;font-style:normal;font-weight:600}
+.term:hover::after,.term:focus::after{content:attr(data-tip);position:absolute;left:0;top:125%;width:260px;background:var(--navy);color:#fff;
+  font-size:.85rem;font-weight:400;line-height:1.35;padding:8px 10px;z-index:20;box-shadow:3px 3px 0 var(--orange)}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.pillar{background:#fff;border:2px solid var(--navy);padding:12px 14px}
+.pillar b{font-family:var(--head);text-transform:uppercase;color:var(--navy);display:block}
+.pillar span.n{font-family:var(--head);color:var(--orange);font-size:1.4rem;float:right;line-height:1}
+@media (max-width:760px){.pillars{grid-template-columns:1fr}}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.stat{flex:1;min-width:140px;background:var(--navy);color:#fff;padding:12px 14px;box-shadow:4px 4px 0 var(--orange)}
+.stat b{font-family:var(--head);font-size:2rem;color:var(--yellow);display:block;line-height:1}
+.stat span{font-size:.88rem}
+.six{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.six div{background:var(--yellow-l);border:2px solid var(--yellow);padding:8px 10px;font-size:.93rem}
+.six b{font-family:var(--head);color:var(--orange);margin-right:6px}
+@media (max-width:760px){.six{grid-template-columns:1fr 1fr}}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:12px 0;border:2px solid var(--navy)}
+.vs div{padding:10px 14px}
+.vs .a{background:var(--green-l)}.vs .c{background:var(--red-l)}
+.vs b{font-family:var(--head);text-transform:uppercase;display:block}
+@media (max-width:760px){.vs{grid-template-columns:1fr}}
+
+/* ---------- OEFENINGEN ---------- */
+.ex-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.badge{font-family:var(--head);background:var(--yellow);color:var(--ink);padding:3px 10px;font-size:.95rem;white-space:nowrap}
+.badge.ok{background:var(--green);color:#fff}
+.mcq{border-top:1px dashed #c9d1de;padding:14px 0}
+.mcq:first-child{border-top:0}
+.qtext{font-weight:700;margin-bottom:8px}
+.qnum{display:inline-block;background:var(--navy);color:#fff;font-family:var(--head);min-width:28px;text-align:center;margin-right:8px;padding:0 6px}
+.opts{display:grid;gap:7px}
+.opt{text-align:left;font:inherit;background:#fff;border:2px solid #b9c3d3;padding:8px 12px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not([disabled]){border-color:var(--navy);background:#F3F6FA}
+.opt[disabled]{cursor:default}
+.opt.right{background:var(--green-l);border-color:var(--green)}
+.opt.wrong{background:var(--red-l);border-color:var(--red)}
+.opt.sel{border-color:var(--navy);background:#E7EEF7;box-shadow:inset 4px 0 0 var(--orange)}
+.fb{font-size:.95rem;margin-top:8px}
+.fb.ok{color:var(--green)}.fb.no{color:var(--red)}
+.fb .why{display:block;color:var(--ink);margin-top:3px}
+ol.items{padding-left:0;list-style:none;counter-reset:it;margin:0}
+ol.items>li{counter-increment:it;padding:10px 0 10px 42px;position:relative;border-top:1px dashed #c9d1de}
+ol.items>li:first-child{border-top:0}
+ol.items>li::before{content:counter(it);position:absolute;left:0;top:10px;background:var(--navy);color:#fff;font-family:var(--head);width:28px;text-align:center}
+.gapin{display:inline-block;width:auto;min-width:130px;max-width:220px;padding:3px 8px!important;margin:0 4px;border-width:0 0 3px 0!important;
+  border-color:var(--orange)!important;background:var(--yellow-l)!important;font-weight:700}
+.gapin.right{background:var(--green-l)!important;border-color:var(--green)!important}
+.gapin.wrong{background:var(--red-l)!important;border-color:var(--red)!important}
+.hint{color:var(--muted);font-size:.9rem}
+.sol{display:block;font-size:.92rem;margin-top:3px}
+.sol.ok{color:var(--green)}.sol.no{color:var(--red)}
+.choices{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.choice{font-family:var(--head);text-transform:uppercase;letter-spacing:.03em;font-size:.9rem;background:#fff;border:2px solid var(--navy);color:var(--navy);padding:4px 12px;cursor:pointer}
+.choice.sel{background:var(--navy);color:#fff}
+.choice.right{background:var(--green);border-color:var(--green);color:#fff}
+.choice.wrong{background:var(--red);border-color:var(--red);color:#fff}
+.choice[disabled]{cursor:default}
+.wordbank{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.wordbank span{background:var(--navy);color:#fff;font-family:var(--head);padding:3px 10px;font-size:.92rem;letter-spacing:.03em}
+.matchrow{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;align-items:center}
+.matchrow .left{font-weight:700;color:var(--navy)}
+@media (max-width:760px){.matchrow{grid-template-columns:1fr}}
+select.right{border-color:var(--green);background:var(--green-l)}
+select.wrong{border-color:var(--red);background:var(--red-l)}
+.exfoot{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.exmsg{font-weight:700}
+
+/* ---------- FLIPCARDS ---------- */
+.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:900px){.flips{grid-template-columns:repeat(2,1fr)}}
+.flip{perspective:900px;height:158px;cursor:pointer;border:0;background:none;padding:0;font:inherit;text-align:center}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;padding:10px 12px;border:2px solid var(--navy)}
+.face.front{background:var(--navy);color:#fff;font-family:var(--head);text-transform:uppercase;font-size:1.02rem;letter-spacing:.03em;box-shadow:4px 4px 0 var(--orange);flex-direction:column}
+.face.front small{font-family:var(--body);text-transform:none;opacity:.7;font-size:.75rem;margin-top:6px}
+.face.back{background:#fff;transform:rotateY(180deg);font-size:.88rem;line-height:1.35;box-shadow:4px 4px 0 var(--yellow)}
+
+/* ---------- TACTIEKEN ---------- */
+.clip{background:#fff;border:2px solid var(--navy);overflow:hidden}
+.clip table{width:100%;border-collapse:collapse}
+.clip th{font-family:var(--head);text-transform:uppercase;color:#fff;padding:8px;font-weight:600}
+.clip th.o{background:var(--orange)}.clip th.n{background:var(--navy)}
+.clip td{border:1px solid #c9d1de;padding:9px 12px;vertical-align:top}
+.hazard{margin:14px 0 4px;padding:6px;background:repeating-linear-gradient(45deg,var(--yellow) 0 14px,var(--ink) 14px 28px)}
+.hazard div{background:var(--yellow);padding:8px 12px;font-weight:700;text-align:center}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:10px 0}
+.flow>div{flex:1;min-width:150px;border:2px solid var(--navy);background:#fff;padding:10px}
+.flow>div>b:first-child{font-family:var(--head);color:var(--navy);display:block;text-transform:uppercase}
+.flow .arrow{flex:0 0 auto;min-width:0;border:0;background:none;display:flex;align-items:center;color:var(--orange);font-size:1.8rem;padding:0}
+.tree{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.tree .root{grid-column:1/-1;justify-self:center;background:var(--navy);color:#fff;padding:8px 16px;font-family:var(--head);text-transform:uppercase;text-align:center}
+.tree .q{background:#E7EEF7;border:2px solid var(--navy);padding:8px 10px;font-size:.93rem;text-align:center}
+.tree .a{font-family:var(--head);text-transform:uppercase;text-align:center;padding:7px;border:3px double;font-size:1.1rem}
+.tree .a.o{border-color:var(--orange);color:var(--orange)}.tree .a.g{border-color:var(--green);color:var(--green)}.tree .a.n{border-color:var(--navy);color:var(--navy)}
+.tree .ex{font-size:.86rem;font-style:italic;text-align:center;color:var(--muted)}
+@media (max-width:760px){.tree{grid-template-columns:1fr}}
+.proverbs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+.proverb{border:2px solid var(--navy);background:#fff;padding:12px 14px;position:relative}
+.proverb::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:18px;margin-left:-35px;background:var(--navy);opacity:.85;transform:rotate(-2deg)}
+.proverb:nth-child(2n)::before{background:var(--orange)}
+.proverb b{font-family:var(--head);color:var(--navy);display:block;text-transform:uppercase}
+.proverb em{color:var(--orange);font-style:normal;font-weight:700}
+@media (max-width:760px){.proverbs{grid-template-columns:1fr}}
+
+/* ---------- WEBQUEST ---------- */
+.webgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:820px){.webgrid{grid-template-columns:1fr}}
+.webcard{background:#fff;border:2px solid var(--navy);padding:14px 16px;box-shadow:4px 4px 0 var(--navy);position:relative}
+.webcard.done{box-shadow:4px 4px 0 var(--green)}
+.webcard .org{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.webcard h4{text-transform:none;letter-spacing:0;font-size:1.15rem;margin:2px 0 6px}
+.webcard .zoek{font-size:.93rem;background:#F3F6FA;padding:7px 10px;margin:6px 0}
+.golink{display:inline-flex;align-items:center;gap:6px;background:var(--orange);color:#fff;text-decoration:none;font-family:var(--head);text-transform:uppercase;padding:6px 12px;font-size:.9rem;letter-spacing:.04em}
+.golink:hover{background:var(--navy);color:#fff}
+.tag{display:inline-block;font-size:.72rem;text-transform:uppercase;font-weight:700;letter-spacing:.06em;padding:1px 7px;border:1px solid var(--navy);margin-left:6px;color:var(--navy)}
+.tag.ch{border-color:var(--orange);color:var(--orange)}
+
+/* ---------- ARENA ---------- */
+.discs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.discs{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.discs{grid-template-columns:1fr}}
+.disc{background:#fff;border:2px solid var(--navy);text-align:left;font:inherit;padding:0;cursor:pointer;display:flex;flex-direction:column;box-shadow:4px 4px 0 var(--navy);transition:transform .15s,box-shadow .15s}
+.disc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--orange)}
+.disc.sel{box-shadow:6px 6px 0 var(--orange);outline:4px solid var(--yellow)}
+.disc .top{background:var(--navy);color:#fff;padding:10px 12px;font-family:var(--head);text-transform:uppercase}
+.disc .top small{display:block;font-size:.75rem;letter-spacing:.12em;color:var(--yellow)}
+.disc .top span{font-size:1.15rem;line-height:1.15;display:block}
+.disc .body{padding:10px 12px;font-size:.92rem;flex:1}
+.disc .meta{display:flex;flex-wrap:wrap;gap:4px;padding:0 12px 12px}
+.pill{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#E7EEF7;color:var(--navy);padding:2px 7px}
+.pill.o{background:var(--orange-l);color:#9a4310}
+.statbox{border:2px solid var(--navy);background:#fff;padding:12px 14px}
+.statbox h4{margin-bottom:8px}
+.sb-row{display:grid;grid-template-columns:150px 1fr 34px;gap:8px;align-items:center;font-size:.9rem;margin:5px 0}
+.sb-bar{height:12px;background:#E7EEF7;border:1px solid var(--navy)}
+.sb-bar div{height:100%;background:linear-gradient(90deg,var(--navy) 70%,var(--orange));width:0;transition:width .3s}
+.sb-row b{font-family:var(--head);text-align:right}
+.warnlist{margin:8px 0 0;padding-left:18px;font-size:.92rem;color:#9a4310}
+.warnlist li.ok{color:var(--green)}
+.rubric{width:100%;border-collapse:collapse;font-size:.9rem;background:#fff}
+.rubric th,.rubric td{border:1px solid var(--navy);padding:7px 9px;vertical-align:top}
+.rubric thead th{background:var(--navy);color:#fff;font-family:var(--head);text-transform:uppercase;font-weight:500}
+.rubric tbody th{background:var(--yellow-l);text-align:left;width:19%}
+.tablewrap{overflow-x:auto}
+.tally{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+@media (max-width:760px){.tally{grid-template-columns:1fr 1fr}}
+.tcell{border:2px solid var(--navy);background:#fff;padding:8px;text-align:center}
+.tcell span{display:block;font-size:.85rem;font-weight:700;min-height:2.4em;line-height:1.2}
+.tcell b{font-family:var(--head);font-size:2rem;color:var(--navy);display:block;line-height:1.1}
+.tcell .tb{display:flex;gap:6px;justify-content:center}
+.tcell button{font-family:var(--head);font-size:1.1rem;width:38px;height:32px;border:2px solid var(--navy);background:#fff;cursor:pointer}
+.tcell button.plus{background:var(--orange);border-color:var(--orange);color:#fff}
+.obslist{font-size:.92rem}
+.obslist .o{border-left:4px solid var(--orange);background:#fff;padding:8px 12px;margin:8px 0}
+
+/* ---------- EINDSTAND ---------- */
+.scoretable{width:100%;border-collapse:collapse;background:#fff;font-size:1rem}
+.scoretable th,.scoretable td{border-bottom:1px solid #c9d1de;padding:9px 10px;text-align:left}
+.scoretable thead th{background:var(--navy);color:#fff;font-family:var(--head);text-transform:uppercase;font-weight:500}
+.scoretable td.num{font-family:var(--head);font-size:1.15rem;text-align:right;white-space:nowrap}
+.scoretable tfoot td{background:var(--yellow-l);font-family:var(--head);font-size:1.25rem;border-top:3px solid var(--navy)}
+.minibar{height:9px;background:#E7EEF7;min-width:80px}
+.minibar div{height:100%;background:var(--orange)}
+.bigscore{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 20px}
+
+/* ---------- TOAST & MODAL ---------- */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);background:var(--orange);color:#fff;font-family:var(--head);
+  text-transform:uppercase;font-size:1.5rem;letter-spacing:.06em;padding:12px 28px;box-shadow:5px 5px 0 var(--navy);z-index:90;transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+.toast.show{transform:translate(-50%,0)}
+.toast small{display:block;font-size:.8rem;letter-spacing:.08em;font-family:var(--body);font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(14,37,64,.7);z-index:100;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:30px 14px}
+.modal.show{display:flex}
+.modal-box{background:var(--paper);max-width:980px;width:100%;border:3px solid var(--navy);box-shadow:8px 8px 0 var(--orange);padding:24px 26px;position:relative}
+.modal-x{position:absolute;right:12px;top:10px}
+.lpd{width:100%;border-collapse:collapse;background:#fff;font-size:.92rem}
+.lpd th,.lpd td{border:1px solid #b9c3d3;padding:7px 9px;vertical-align:top;text-align:left}
+.lpd thead th{background:var(--navy);color:#fff;font-family:var(--head);font-weight:500;text-transform:uppercase}
+details.model{margin-top:8px;border:2px dashed var(--navy);background:#F3F6FA;padding:6px 12px}
+details.model summary{cursor:pointer;font-family:var(--head);text-transform:uppercase;color:var(--navy);letter-spacing:.04em}
+.c-item{border-top:1px dashed #c9d1de;padding:12px 0}
+.c-item:first-of-type{border-top:0}
+.quote{font-weight:700;color:var(--navy);font-size:1.05rem}
+
+/* ---------- PRINT RAPPORT ---------- */
+#report{display:none}
+@media print{
+  @page{margin:16mm 14mm}
+  body{background:#fff!important;font-size:11pt}
+  body>*:not(#report){display:none!important}
+  #report{display:block!important;color:#000}
+  #report h1{font-size:20pt;margin:0 0 4pt;color:#17365D}
+  #report h2{font-size:14pt;margin:16pt 0 6pt;border-bottom:2pt solid #E8702A;padding-bottom:2pt;page-break-after:avoid}
+  #report h3{font-size:11.5pt;margin:10pt 0 4pt;page-break-after:avoid}
+  #report table{width:100%;border-collapse:collapse;font-size:10pt;margin:4pt 0 8pt}
+  #report th,#report td{border:0.6pt solid #888;padding:3pt 5pt;text-align:left;vertical-align:top}
+  #report th{background:#eef1f6}
+  #report .ans{border:0.6pt solid #aaa;padding:5pt 7pt;margin:3pt 0 8pt;white-space:pre-wrap;page-break-inside:avoid}
+  #report .ok{color:#1f6e43}#report .no{color:#a12626}
+  #report .rhead{display:flex;justify-content:space-between;border-bottom:3pt solid #17365D;padding-bottom:6pt;margin-bottom:8pt}
+  #report tr{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><b>De Taalkundige Arena</b><span>Taal &amp; communicatie in sportcoaching</span></div>
+    <nav class="board" id="board" aria-label="Stations"></nav>
+    <div class="top-tools">
+      <div class="pct" id="pct" title="Voortgang">0%</div>
+      <button class="btn-ghost" id="openTeacher" type="button">Leerkracht</button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><div id="progbar"></div></div>
+</header>
+
+<noscript><p style="padding:20px;background:#fff">Zet JavaScript aan om deze webapp te gebruiken.</p></noscript>
+
+<main>
+
+<!-- ===================== STATION 0 : AFTRAP ===================== -->
+<section class="station" id="st0">
+  <div class="hero">
+    <div>
+      <span class="kicker">Station 0 · Aftrap</span>
+      <h1>Welkom in de Taalkundige Arena</h1>
+      <div class="sub">Project: taalopdrachten in sportcontext</div>
+      <div class="mbox"><b>Jouw missie</b><div>Communiceren met actie, snelheid en onberispelijke precisie.</div></div>
+      <div class="mbox"><b>Jouw rol</b><div>Coach, sportverzorger, gids, motivator of esportscoach.</div></div>
+    </div>
+    <svg class="hero-board" viewBox="0 0 360 250" role="img" aria-label="Tactiekbord met spelers en looplijnen">
+      <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#E8702A"/></marker></defs>
+      <rect x="4" y="4" width="352" height="242" rx="14" fill="#17365D"/>
+      <rect x="20" y="20" width="320" height="210" fill="#fff" stroke="#17365D" stroke-width="2"/>
+      <g fill="none" stroke="#17365D" stroke-width="2">
+        <line x1="180" y1="20" x2="180" y2="230"/><circle cx="180" cy="125" r="30"/>
+        <rect x="20" y="78" width="42" height="94"/><rect x="298" y="78" width="42" height="94"/>
+      </g>
+      <rect x="14" y="106" width="6" height="38" fill="#F2C230"/><rect x="340" y="106" width="6" height="38" fill="#F2C230"/>
+      <g stroke="#17365D" stroke-width="3.5" stroke-linecap="round">
+        <path d="M232 60l12 12M244 60l-12 12"/><path d="M258 104l12 12M270 104l-12 12"/><path d="M224 168l12 12M236 168l-12 12"/>
+        <path d="M290 132l12 12M302 132l-12 12"/><path d="M118 112l12 12M130 112l-12 12"/>
+      </g>
+      <g fill="none" stroke="#17365D" stroke-width="3"><circle cx="86" cy="66" r="8"/><circle cx="98" cy="182" r="8"/><circle cx="146" cy="150" r="8"/><circle cx="60" cy="125" r="8"/></g>
+      <circle cx="296" cy="138" r="15" fill="none" stroke="#F2C230" stroke-width="3.5"/>
+      <g fill="none" stroke="#E8702A" stroke-width="3.5" stroke-linecap="round">
+        <path d="M98 172 C 140 140, 190 170, 216 172" marker-end="url(#ah)"/>
+        <path d="M150 140 C 190 100, 230 100, 250 108" marker-end="url(#ah)"/>
+        <path d="M94 74 C 150 40, 220 50, 280 128" marker-end="url(#ah)" stroke-dasharray="7 6"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="card tape">
+    <h3>Wie speelt er vandaag?</h3>
+    <div class="grid2">
+      <div><label class="f" for="naam">Voornaam en naam</label><input type="text" id="naam" data-save="naam" autocomplete="name"></div>
+      <div><label class="f" for="klas">Klas</label><input type="text" id="klas" data-save="klas" placeholder="bv. 6SPB"></div>
+    </div>
+    <p class="muted" style="margin-top:10px">Je werk wordt automatisch bewaard in deze browser. Gebruik dus telkens hetzelfde toestel en dezelfde browser. Op het einde exporteer je alles als pdf.</p>
+  </div>
+
+  <div class="card navy-shadow">
+    <h3>Dit leer je in de Arena</h3>
+    <ul>
+      <li>Je haalt de hoofdgedachte en de hoofdpunten uit een tekst over taal in sportcoaching en vat die samen.</li>
+      <li>Je kent vaktaal over coachcommunicatie en gebruikt die correct.</li>
+      <li>Je spelt de gebiedende wijs, Engelse werkwoorden en <i>dat/wat/die</i> foutloos.</li>
+      <li>Je herkent controlerende en motiverende taal en je kunt een uitspraak ombuigen.</li>
+      <li>Je zoekt tips op betrouwbare websites en beoordeelt die bronnen.</li>
+      <li>Je bereidt een coachsituatie voor, voert ze uit in het juiste register en geeft klasgenoten gerichte feedback.</li>
+      <li>Je verdedigt een standpunt met argumenten.</li>
+    </ul>
+    <h4 style="margin-top:14px">Je route</h4>
+    <div class="route">
+      <div><b>1 · Scouting</b>Leestekst, vragen &amp; samenvatting</div>
+      <div><b>2 · Vakjargon</b>Spelerskaarten, matching &amp; gap fill</div>
+      <div><b>3 · Tactiekbord</b>Gebiedende wijs, Engels, dat/wat/die, spreekwoorden</div>
+      <div><b>4 · Coachlab</b>Motiverende taal &amp; argumentatie</div>
+      <div><b>5 · Webquest</b>Tips zoeken op het web</div>
+      <div><b>6 · De Arena</b>Jouw praktijkopdracht</div>
+      <div><b>7 · Exit ticket</b>Ken je de kern?</div>
+      <div><b>8 · Eindstand</b>Scorebord &amp; pdf-export</div>
+    </div>
+  </div>
+  <div class="navrow"><span></span><button class="btn o" data-go="1" type="button">Aftrap: naar station 1 →</button></div>
+</section>
+
+<!-- ===================== STATION 1 : SCOUTING ===================== -->
+<section class="station" id="st1">
+  <span class="kicker">Station 1 · Scouting</span>
+  <h2>Taal is je sterkste speler</h2>
+  <p class="intro">Lees de tekst grondig. Woorden met een <span class="term" tabindex="0" data-tip="Zo ziet een vakterm eruit: ga erop staan of tik erop voor de uitleg.">oranje stippellijn</span> zijn vaktermen: ga erop staan voor de uitleg. Daarna beantwoord je tien vragen en schrijf je een samenvatting.</p>
+
+  <article class="card reading">
+    <p class="lead">Zaterdagnamiddag, 78ste minuut. Twee jeugdtrainers zien hetzelfde: hun middenvelder speelt de bal opnieuw recht in de val van de tegenstander. Trainer A roept: ‘Wat doe jij nu weer? Je moet gewoon breed spelen!’ Trainer B wacht tot de bal uit is en vraagt: ‘Wat zag je op dat moment? Probeer de brede optie eens, dan trekken we hun verdediging uit elkaar.’ De informatie is dezelfde. Het effect op de speler is dat helemaal niet. Waarom? Daarover gaat deze tekst.</p>
+
+    <h3>1. Meer dan instructies doorgeven</h3>
+    <p>Lange tijd bestudeerde de sportwetenschap coaching vooral met cijfers: hoeveel instructies geeft een coach, hoe vaak geeft hij lof? Onderzoekers turfden coachgedrag met observatie-instrumenten, zoals een systeem uit 1977. Dat leverde nuttige inzichten op. Zo bleek dat coaches hun eigen gedrag vaak anders inschatten dan het in werkelijkheid is. Maar hoe taal precies werkt in een echt gesprek, bleef grotendeels onzichtbaar.</p>
+    <p>Vandaag bestuderen taalkundigen, sociologen en sportpsychologen samen opnames van echte trainingen en wedstrijden. Hun conclusie: taal is geen neutraal doorgeefluik voor technische tips. <strong>Taal is het belangrijkste instrument waarmee een coach leerprocessen, relaties en leiderschap vormgeeft.</strong> In gesprekken wordt ter plekke opgebouwd wie de leiding heeft, wie vertrouwen krijgt en wie gemotiveerd raakt. Vier invalshoeken helpen om dat te begrijpen:</p>
+    <div class="pillars">
+      <div class="pillar"><span class="n">1</span><b>Leiderschap als gesprek</b>Leiderschap is geen eigenschap van één hoofdcoach, maar iets wat een team samen in gesprek opbouwt. Ook spelers, kapiteins en stafleden sturen mee.</div>
+      <div class="pillar"><span class="n">2</span><b>Gesprekken onder de loep</b>Wie spreekt wanneer, wie stelt de vragen? En hoe werken woorden samen met blik, gebaren en houding? Dat noemen we <span class="term" tabindex="0" data-tip="Betekenis ontstaat via woorden én blik, gebaren, houding en demonstraties samen.">multimodale</span> communicatie.</div>
+      <div class="pillar"><span class="n">3</span><b>Beleefdheid en ‘gezicht’</b>Hoe verzacht je een correctie of een bevel, zodat de sporter zijn zelfbeeld niet verliest?</div>
+      <div class="pillar"><span class="n">4</span><b>Motivatie</b>Volgens de zelfdeterminatietheorie heeft elke sporter drie basisbehoeften: <i>autonomie</i> (zelf mogen kiezen), <i>competentie</i> (je bekwaam voelen) en <i>verbondenheid</i> (erbij horen). Taal kan die behoeften voeden of frustreren.</div>
+    </div>
+
+    <h3>2. Vlot communiceren: vier sleutels</h3>
+    <h4>Sleutel 1 · Vragen stellen en beurten verdelen</h4>
+    <p>Veel coaches praten veel en vragen weinig. Bij zes videobesprekingen in het topjeugdvoetbal bepaalde de hoofdcoach het onderwerp en verdeelde hij de beurten. De spelers gaven alleen nog korte antwoorden: de <span class="term" tabindex="0" data-tip="De manier waarop sprekers om de beurt het woord nemen en doorgeven.">beurtwisseling</span> was scheef. In 65 trainingen van topjeugdcoaches bleek directe instructie veruit het belangrijkst. Bovendien stelden die coaches twee keer zo vaak <span class="term" tabindex="0" data-tip="Een vraag met één verwacht juist antwoord, of een ja/nee-vraag. Bv. ‘Was dat een goede pass?’">gesloten vragen</span> (‘Was dat goed?’) als <span class="term" tabindex="0" data-tip="Een vraag waarop veel antwoorden mogelijk zijn en die tot nadenken aanzet. Bv. ‘Welke opties had je?’">open vragen</span> (‘Welke opties had je?’).</p>
+    <p>Wie een vraag stelt en meteen één juist antwoord verwacht, maakt zichzelf de poortwachter van de kennis: de speler denkt dan niet echt mee. Open vragen, <span class="term" tabindex="0" data-tip="Bewust een paar seconden stil blijven na een vraag, zodat de sporter kan nadenken.">wachttijd</span> en ruimte voor inbreng zorgen voor een echte dialoog, voor <span class="term" tabindex="0" data-tip="Een sfeer waarin je durft te spreken, vragen te stellen en fouten te maken zonder angst.">psychologische veiligheid</span> en voor een betere relatie.</p>
+
+    <h4>Sleutel 2 · Feedback zonder gezichtsverlies</h4>
+    <p>Een correctie bedreigt het ‘gezicht’, het zelfbeeld, van de sporter. Taalkundigen spreken van een <span class="term" tabindex="0" data-tip="Een uitspraak, zoals een correctie of een bevel, die het zelfbeeld van de ander kan schaden.">gezichtsbedreigende taalhandeling</span>. Slecht verpakte kritiek lokt een verdedigende reactie uit. Onderzoek toont dat vooral de manier waarop een coach verbeterende feedback geeft, de motivatie, het welzijn en de prestaties van sporters voorspelt. Sterke verbeterende feedback heeft zes kenmerken:</p>
+    <div class="six">
+      <div><b>1</b>een empathische houding</div>
+      <div><b>2</b>een respectvolle toon</div>
+      <div><b>3</b>keuze uit oplossingen</div>
+      <div><b>4</b>concrete verbetertips</div>
+      <div><b>5</b>een koppeling aan duidelijke, haalbare doelen</div>
+      <div><b>6</b>geen uitspraken over de persoon</div>
+    </div>
+    <p>Rugbycoaches in Nieuw-Zeeland schakelen voortdurend tussen directe bevelen en verzachte versies (‘Misschien kunnen we …’). Die <span class="term" tabindex="0" data-tip="Een boodschap minder hard maken, bv. met ‘misschien’, ‘even’, ‘eventueel’ of een vraagvorm.">mitigatie</span> helpt hen om gezag te combineren met solidariteit. Ook de <span class="term" tabindex="0" data-tip="Het woord waarmee je iemand aanspreekt: een naam, ‘mannen’, ‘gasten’, ‘u’ …">aanspreekvorm</span> doet ertoe: coaches kiezen vaak vertrouwelijke woorden als <i>guys</i> of <i>mate</i>, terwijl <i>boys</i> uit de mond van een coach het verschil in leeftijd en status kan benadrukken. Namen gebruiken coaches vooral om in een groep precies aan te wijzen wie ze bedoelen. Denk eens na: wat betekent ‘mannen’, ‘gasten’ of ‘jongens’ in jouw club?</p>
+
+    <h4>Sleutel 3 · Woorden, lichaam en timing</h4>
+    <p>Coachen gebeurt niet alleen met woorden. Bij een verbeterende demonstratie gaan coach en sporter eerst zo staan dat ze elkaar goed zien. Daarna speelt de coach de fout na en ten slotte toont hij de correctie met zijn eigen lichaam. Tijdens actie werken korte bevelen en herhalingen (‘Rechts. Rechts. Réchts!’), bijvoorbeeld bij een sparringpartij in het boksen of bij een klimmer met een visuele beperking die door een gids geleid wordt. Daar bepalen de <span class="term" tabindex="0" data-tip="De melodie van je stem: intonatie, klemtoon, tempo en volume.">prosodie</span> en de timing het succes meer dan een grammaticaal mooie zin.</p>
+
+    <h4>Sleutel 4 · Een gedeelde taal</h4>
+    <p>In het topnetbal ontdekten onderzoekers dat reflectiemomenten met het hele team leidden tot een <span class="term" tabindex="0" data-tip="Een gezamenlijk beeld van de tactiek, waarbij iedereen dezelfde termen gebruikt.">gedeeld mentaal model</span>: iedereen ziet de tactiek op dezelfde manier en gebruikt dezelfde termen. Zo’n gemeenschappelijk vakjargon werkt als een snelkoppeling in je hoofd. Onder wedstrijddruk beslist het team daardoor sneller en eensgezinder.</p>
+
+    <h3>3. Impact: zo raakt een coach zijn sporters</h3>
+    <h4>Wij in plaats van jullie</h4>
+    <p>Coaches zeggen vaak ‘we’ terwijl ze eigenlijk ‘jullie’ bedoelen. ‘We staan te ver van elkaar!’, roept de coach vanaf de zijlijn. Dat <span class="term" tabindex="0" data-tip="‘Wij’ zeggen terwijl je eigenlijk ‘jullie’ bedoelt. Het verzacht kritiek en wekt samenhorigheid.">pseudo-inclusieve wij</span> verzacht de kritiek en wekt een gevoel van samen. Onderzoek uit 2025 bevestigt dat: coaches die een sterk wij-gevoel opbouwen, inspireren hun sporters meer, vooral omdat sporters hen dan meer vertrouwen.</p>
+
+    <h4>Uitnodigen of dwingen?</h4>
+    <p>Structuur bieden hoort bij coachen. De vraag is hoe je dat doet.</p>
+    <div class="vs">
+      <div class="a"><b>Autonomie-ondersteunende taal</b>nodigt uit (‘Je kunt …’, ‘Ik nodig je uit om …’), geeft een reden of <span class="term" tabindex="0" data-tip="De uitleg waarom je iets vraagt: ‘We doen dit omdat …’">rationale</span> (‘We doen dit omdat …’), laat keuze binnen duidelijke grenzen en erkent hoe de sporter zich voelt.</div>
+      <div class="c"><b>Controlerende taal</b>werkt met dwang (‘Je moet!’), intimidatie, schuldgevoel (‘Na alles wat ik voor jullie doe …’) en voorwaardelijke waardering (‘Ik ben pas tevreden als …’).</div>
+    </div>
+    <p>De cijfers zijn duidelijk. Een grote analyse van 131 steekproeven toont dat autonomie-ondersteunend coachen samengaat met meer motivatie vanuit jezelf, meer welzijn en minder <span class="term" tabindex="0" data-tip="Geen enkele motivatie meer voelen: ‘Waarom doe ik dit nog?’">amotivatie</span>. Dat geldt in verschillende culturen en sporten, al is het verband met objectieve prestaties eerder bescheiden.</p>
+    <div class="stats">
+      <div class="stat"><b>131</b><span>steekproeven in één grote analyse (2024)</span></div>
+      <div class="stat"><b>38 844</b><span>sporters en sportende mensen samen</span></div>
+      <div class="stat"><b>120</b><span>tennissers in een Vlaams experiment</span></div>
+    </div>
+    <p>In dat experiment voelden tennissers die uitnodigende feedback kregen minder druk, hadden ze meer plezier en zetten ze langer door. Ander onderzoek toonde dat uitnodigende instructietaal ook het aanleren van bewegingen verbetert. En goed nieuws: coaches kunnen die taal leren. Vlaams onderzoek toonde aan dat getrainde coaches hun sporters meer motiveren en betrekken.</p>
+
+    <h4>Beelden die blijven hangen</h4>
+    <p>Tafeltennisbeginners leerden een topspinslag op twee manieren: met twaalf technische regels, of met één beeld: sla de bal alsof je de schuine zijde van een rechthoekige driehoek volgt. Beide groepen speelden even goed. Maar toen ze tegelijk iets anders moesten onthouden, bleef de groep met het beeld goed spelen, terwijl de groep met de regels terugviel. Een goede <span class="term" tabindex="0" data-tip="Een vergelijking die een ingewikkelde beweging of situatie in één beeld samenvat.">analogie</span> vat een ingewikkelde beweging samen, ontlast je werkgeheugen en maakt je beweging bestand tegen druk. Ook <span class="term" tabindex="0" data-tip="Een situatie in een bepaald kader plaatsen. Bv. een ‘uitdaging’ in plaats van een ‘test’.">framing</span> telt: noem een oefening een ‘uitdaging’ in plaats van een ‘test’, en sporters voelen minder druk.</p>
+
+    <h4>Humor, emotie en stem</h4>
+    <p>Humor is in topsport een evenwichtsoefening tussen ernst en plezier, tussen nabijheid en afstand. Een <span class="term" tabindex="0" data-tip="Humor die verbindt: samen lachen, zelfspot, zonder iemand te kwetsen.">verbindende grap</span> of wat zelfspot haalt spanning weg zonder het gezag van de coach te ondermijnen. Maar humor heeft ook schaduwkanten: spelers kunnen grappen gebruiken om moeilijke momenten te ontwijken, en racistische ‘plagerijen’ kunnen spelers uitsluiten.</p>
+    <p>In de kleedkamer telt ook hoe je spreekt. Intonatie, vlotheid en klemtoon op de kernboodschap bepalen of een speech inspireert. En emoties zijn besmettelijk: boosheid van de coach sloeg tijdens de rust over op de spelers, terwijl vreugde alleen vóór de wedstrijd zo’n effect had.</p>
+
+    <h3>4. Geen toverformule</h3>
+    <p>Betekent dit dat een coach nooit meer kort en hard mag roepen? Nee. De juiste taal hangt af van de context. In een teamsport spreekt een coach veel mensen tegelijk aan en geeft hij samen met assistenten en kapiteins leiding. Individuele sporters vragen vaker zelf om feedback. En een wedstrijd vraagt een ander <span class="term" tabindex="0" data-tip="De taalvorm die je kiest volgens situatie en publiek: formeel of informeel, kort of uitgebreid, u of jij.">register</span> dan een training: tijdens de actie zijn korte, scherp getimede bevelen nuttig, terwijl er op training ruimte is voor open vragen, uitleg en beeldspraak.</p>
+    <p>Er blijft ook veel te ontdekken. Het meeste onderzoek gebeurde in Engelstalige landen. Opnames van echte coachgesprekken in het Nederlandse taalgebied zijn zeldzaam. En hoe coaches via berichten en apps communiceren, is nog nauwelijks onderzocht. Misschien wordt dat ooit jouw onderzoek?</p>
+    <p class="muted">Gebaseerd op de literatuurstudie ‘De rol van taal in sportcoaching: een literatuurstudie naar communicatie en discursieve impact’.</p>
+  </article>
+
+  <div class="card">
+    <div class="ex-head"><h3>Tien vragen bij de tekst</h3><span class="badge" id="badge-mc1">0/10</span></div>
+    <p class="muted">Kies telkens het beste antwoord. Je krijgt meteen feedback. Je eerste keuze telt.</p>
+    <div id="mc1"></div>
+  </div>
+
+  <div class="card tape">
+    <h3>Samenvatting <span class="muted" style="font-family:var(--body);font-size:1rem">(80–120 woorden)</span></h3>
+    <p>Vat de leestekst samen in een <b>doorlopende tekst in je eigen woorden</b>: geen opsomming, geen zinnen kopiëren. Begin met de hoofdgedachte en behandel daarna de belangrijkste hoofdpunten. Gebruik signaalwoorden (<i>daarnaast, bovendien, toch, daardoor, kortom</i>).</p>
+    <textarea id="samenvatting" data-save="samenvatting" style="min-height:190px" aria-label="Samenvatting"></textarea>
+    <div class="counter" id="samCount">0 woorden</div>
+    <h4 style="margin-top:14px">Checklist</h4>
+    <div class="checks">
+      <label><input type="checkbox" data-save="sam_c1">Mijn eerste zin geeft de hoofdgedachte van de tekst.</label>
+      <label><input type="checkbox" data-save="sam_c2">Ik behandel minstens drie hoofdpunten (bv. vragen, feedback, wij-taal, uitnodigende taal, beeldspraak, context).</label>
+      <label><input type="checkbox" data-save="sam_c3">Ik schrijf in mijn eigen woorden en laat voorbeelden en cijfers weg.</label>
+      <label><input type="checkbox" data-save="sam_c4">Ik gebruik signaalwoorden, zodat de verbanden duidelijk zijn.</label>
+      <label><input type="checkbox" data-save="sam_c5">Ik zit tussen 80 en 120 woorden.</label>
+    </div>
+  </div>
+  <div class="navrow"><button class="btn light" data-go="0" type="button">← Vorige</button><button class="btn o" data-go="2" type="button">Naar station 2 →</button></div>
+</section>
+
+<!-- ===================== STATION 2 : VAKJARGON ===================== -->
+<section class="station" id="st2">
+  <span class="kicker">Station 2 · Vakjargon</span>
+  <h2>Ken je spelerskaarten</h2>
+  <p class="intro">Een topcoach kent de juiste termen. Tik op een kaart om ze om te draaien. Daarna test je je kennis met een matching en een gap fill.</p>
+  <div class="flips" id="flips"></div>
+
+  <div class="card">
+    <div class="ex-head"><h3>Matching: begrip ↔ omschrijving</h3><span class="badge" id="badge-match">–/12</span></div>
+    <p class="muted">Kies bij elk begrip de juiste omschrijving. Klik daarna op ‘Controleer’. Je hebt één poging.</p>
+    <div id="match"></div>
+  </div>
+
+  <div class="card">
+    <div class="ex-head"><h3>Gap fill: coach Lina aan het werk</h3><span class="badge" id="badge-gap">–/8</span></div>
+    <p class="muted">Vul de juiste term uit de woordenbank in. Elke term gebruik je één keer.</p>
+    <div class="wordbank" id="gapbank"></div>
+    <div id="gap"></div>
+  </div>
+  <div class="navrow"><button class="btn light" data-go="1" type="button">← Vorige</button><button class="btn o" data-go="3" type="button">Naar station 3 →</button></div>
+</section>
+
+<!-- ===================== STATION 3 : TACTIEKBORD ===================== -->
+<section class="station" id="st3">
+  <span class="kicker">Station 3 · Tactiekbord</span>
+  <h2>Vier taaltactieken</h2>
+  <p class="intro">Een coach die taalfouten maakt, verliest gezag. Bestudeer elke tactiek en speel dan de oefening.</p>
+
+  <div class="card">
+    <h3>Tactiek 1 · De gebiedende wijs (imperatief)</h3>
+    <p>Een echte coach twijfelt niet: gebruik de <b>stam</b> voor pure actie en wees scherp op de formele <b>u-vorm</b>.</p>
+    <div class="clip"><table>
+      <tr><th class="o">Directe actie (stam)</th><th class="n">Formele aanpak (u-vorm)</th></tr>
+      <tr><td>✔ <b>Zeg:</b> Loop! Word fit! Houd (of: Hou) je rug recht!<br>✘ <b>Niet:</b> Loopt! Wordt fit!</td>
+          <td><b>u = onderwerp → stam + t:</b> Neemt u plaats. Checkt u de beelden.<br><b>u = wederkerend (= ‘uzelf’) → alleen stam:</b> Meld u aan. Houd u aan de regels.</td></tr>
+    </table></div>
+    <div class="hazard"><div>De ‘zijn’-valkuil: gebruik altijd WEES (nooit ‘ben’) voor een professionele uitstraling. Wees rustig! Wees krachtig!</div></div>
+    <p class="muted">Truc: twijfel je over d/t? Vervang het werkwoord door ‘lopen’ of ‘blijven’: <i>Word lid</i> – <i>Blijf lid</i>.</p>
+    <div class="ex-head" style="margin-top:12px"><h4>Oefening: vul de gebiedende wijs in</h4><span class="badge" id="badge-t1">–/8</span></div>
+    <div id="t1"></div>
+  </div>
+
+  <div class="card">
+    <h3>Tactiek 2 · Engelse leenwoorden temmen</h3>
+    <p>Pas de Nederlandse regels toe op Engelse actietermen. Je vertrekt van de <b>Engelse stam</b> en vervoegt als een gewoon Nederlands werkwoord.</p>
+    <div class="flow">
+      <div><b>1 · Engelse stam</b>check · block · tape · update · stream</div>
+      <div class="arrow" aria-hidden="true">➜</div>
+      <div><b>2 · De dubbele klinker</b>Lange oo in de klankstam? Verdubbel en laat de -e weg: score → <b>scoor</b>, choke → <b>chook</b>.</div>
+      <div class="arrow" aria-hidden="true">➜</div>
+      <div><b>3 · De scanner</b>Eindigt de klank van de stam op een medeklinker uit ’t kofschip (t, k, f, s, ch, p)? Dan -te(n) en -t. Anders -de(n) en -d.</div>
+    </div>
+    <div class="grid2">
+      <div class="note n"><b>Voorbeelden:</b> check → ik heb het <b>gecheckt</b>; block → hij heeft <b>geblockt</b>; tape → de enkel <b>ingetapet</b>; score → hij <b>scoorde</b>, heeft <b>gescoord</b>.</div>
+      <div class="note n"><b>Speciaal:</b> tackle → <b>getackled</b> of <b>getackeld</b> (allebei correct); update → <b>geüpdatet</b> (let op het trema!). Niet <i>chooken</i>, maar <b>choken</b>.</div>
+    </div>
+    <div class="ex-head" style="margin-top:12px"><h4>Oefening: vervoeg het Engelse werkwoord</h4><span class="badge" id="badge-t2">–/8</span></div>
+    <div id="t2"></div>
+  </div>
+
+  <div class="card">
+    <h3>Tactiek 3 · De ‘dat’, ‘wat’ of ‘die’-beslisboom</h3>
+    <div class="tree">
+      <div class="root">Waarnaar verwijs je?</div>
+      <div class="q">Naar een <b>de-woord</b> (ook met een overtreffende trap ervoor)</div>
+      <div class="q">Naar een <b>het-woord</b> in het enkelvoud</div>
+      <div class="q">Naar <b>alles, iets, niets, veel, het enige, het + overtreffende trap</b> zonder zelfstandig naamwoord, of naar een <b>hele zin</b></div>
+      <div class="a n">Kies DIE!</div>
+      <div class="a o">Kies DAT!</div>
+      <div class="a g">Kies WAT!</div>
+      <div class="ex">Dat is de mooiste <u>goal</u> <b>die</b> ik ooit zag.</div>
+      <div class="ex">Het <u>schema</u> <b>dat</b> de coach tekende, werkt.</div>
+      <div class="ex">Het zwaarste <b>wat</b> jullie ooit deden! · We verloren, <b>wat</b> niemand verwachtte.</div>
+    </div>
+    <div class="note">Na <i>alles, iets, niets, het enige</i> en <i>het + overtreffende trap</i> is <b>wat</b> de voorkeur, maar ook <b>dat</b> is correct. Verwijs je naar een hele zin, dan is alleen <b>wat</b> juist.</div>
+    <div class="ex-head" style="margin-top:12px"><h4>Oefening: dat, wat of die?</h4><span class="badge" id="badge-t3">–/8</span></div>
+    <div id="t3"></div>
+  </div>
+
+  <div class="card">
+    <h3>Tactiek 4 · Spreekwoorden als munitie</h3>
+    <p>Rijke taal toont mentale veerkracht. Gebruik wijsheden om je team erdoorheen te slepen.</p>
+    <div class="proverbs">
+      <div class="proverb"><b>Voor volharding</b>De aanhouder <em>wint</em>!</div>
+      <div class="proverb"><b>Als waarschuwing</b><em>Pas op</em>, er zit een <em>addertje onder het gras</em>!</div>
+      <div class="proverb"><b>Voor een tactiekwissel</b><em>Gooi het over een andere boeg</em>!</div>
+      <div class="proverb"><b>Voor directheid</b>Met de <em>deur in huis vallen</em>.</div>
+    </div>
+    <div class="ex-head" style="margin-top:12px"><h4>Oefening: spreekwoord ↔ betekenis</h4><span class="badge" id="badge-t4">–/8</span></div>
+    <div id="t4"></div>
+  </div>
+  <div class="navrow"><button class="btn light" data-go="2" type="button">← Vorige</button><button class="btn o" data-go="4" type="button">Naar station 4 →</button></div>
+</section>
+
+<!-- ===================== STATION 4 : COACHLAB ===================== -->
+<section class="station" id="st4">
+  <span class="kicker">Station 4 · Coachlab</span>
+  <h2>Van controleren naar motiveren</h2>
+  <p class="intro">Nu herken je de kenmerken van motiverende coachtaal en buig je zwakke uitspraken om.</p>
+
+  <div class="card">
+    <div class="ex-head"><h3>A · Controlerend of autonomie-ondersteunend?</h3><span class="badge" id="badge-c1">–/10</span></div>
+    <p class="muted">Sorteer elke uitspraak. Klik daarna op ‘Controleer’.</p>
+    <div id="c1"></div>
+  </div>
+
+  <div class="card">
+    <h3>B · Van gesloten naar open vraag</h3>
+    <p>Bouw elke gesloten vraag om tot een open vraag die de sporter laat nadenken. Schrijf eerst zelf en bekijk pas daarna het modelantwoord.</p>
+    <div class="c-item"><p class="quote">1. ‘Was dat een goede pass?’</p><textarea data-save="c2_1" style="min-height:70px" aria-label="Open vraag 1"></textarea>
+      <details class="model"><summary>Bekijk een modelantwoord</summary>‘Welke opties had je op dat moment, en waarom koos je voor deze pass?’</details></div>
+    <div class="c-item"><p class="quote">2. ‘Begrijp je de nieuwe opstelling?’</p><textarea data-save="c2_2" style="min-height:70px" aria-label="Open vraag 2"></textarea>
+      <details class="model"><summary>Bekijk een modelantwoord</summary>‘Hoe zou jij de nieuwe opstelling in je eigen woorden uitleggen aan een nieuwe speler?’</details></div>
+    <div class="c-item"><p class="quote">3. ‘Was je moe in de tweede helft?’</p><textarea data-save="c2_3" style="min-height:70px" aria-label="Open vraag 3"></textarea>
+      <details class="model"><summary>Bekijk een modelantwoord</summary>‘Wat merkte je aan je lichaam in de tweede helft, en wat had je op dat moment nodig?’</details></div>
+  </div>
+
+  <div class="card">
+    <h3>C · Feedback herschrijven</h3>
+    <p>Herschrijf deze feedback zodat ze de <b>zes kenmerken</b> van sterke verbeterende feedback bevat. Controleer jezelf daarna met de checklist.</p>
+    <div class="c-item"><p class="quote">1. ‘Je bent echt een ramp in de verdediging. Je moet beter opletten!’</p><textarea data-save="c3_1" aria-label="Herschreven feedback 1"></textarea>
+      <details class="model"><summary>Bekijk een modelantwoord</summary>‘Ik zag dat het je frustreerde toen hun spits twee keer vrijkwam. Bij hun tweede aanval stond je vier meter van je man. Je kunt twee meter dichter blijven of vaker over je schouder kijken. Wat past het best bij jou? Zo houden we hun spits deze helft uit de zestien.’</details></div>
+    <div class="c-item"><p class="quote">2. ‘Waarom mis je altijd die vrije worpen? Dat is toch niet moeilijk.’</p><textarea data-save="c3_2" aria-label="Herschreven feedback 2"></textarea>
+      <details class="model"><summary>Bekijk een modelantwoord</summary>‘Vrije worpen onder druk zijn lastig, dat snap ik. Ik zie dat je elleboog naar buiten draait bij het loslaten. Wil je deze week tien extra worpen per training doen met je elleboog onder de bal, of eerst je routine van vóór de worp oefenen? Ons doel: zeven op tien tegen de match van zaterdag.’</details></div>
+    <h4 style="margin-top:12px">Checklist: mijn feedback heeft …</h4>
+    <div class="checks grid2">
+      <label><input type="checkbox" data-save="c3k1">een empathische houding</label>
+      <label><input type="checkbox" data-save="c3k2">een respectvolle toon</label>
+      <label><input type="checkbox" data-save="c3k3">keuze uit oplossingen</label>
+      <label><input type="checkbox" data-save="c3k4">een concrete verbetertip</label>
+      <label><input type="checkbox" data-save="c3k5">een duidelijk, haalbaar doel</label>
+      <label><input type="checkbox" data-save="c3k6">focus op gedrag, niet op de persoon</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ex-head"><h3>D · Het registerkompas</h3><span class="badge" id="badge-c4">–/6</span></div>
+    <p>Een kort bevel is niet altijd controlerend: in volle actie is het soms net de beste keuze. Welk register past in deze situaties?</p>
+    <div id="c4"></div>
+  </div>
+
+  <div class="card tape">
+    <h3>E · Debat: is een drill sergeant-stijl ooit verantwoord?</h3>
+    <p>Neem een standpunt in en verdedig het. Steun op de leestekst en op je eigen sportervaring.</p>
+    <label class="f" for="c5_standpunt">Mijn standpunt</label>
+    <textarea id="c5_standpunt" data-save="c5_standpunt" style="min-height:60px" placeholder="Ik vind dat …"></textarea>
+    <div class="grid2">
+      <div><label class="f" for="c5_arg1">Argument 1 (met voorbeeld of bron)</label><textarea id="c5_arg1" data-save="c5_arg1"></textarea></div>
+      <div><label class="f" for="c5_arg2">Argument 2 (met voorbeeld of bron)</label><textarea id="c5_arg2" data-save="c5_arg2"></textarea></div>
+    </div>
+    <label class="f" for="c5_tegen">Tegenargument én je weerlegging</label>
+    <textarea id="c5_tegen" data-save="c5_tegen" placeholder="Sommigen beweren dat … Toch …"></textarea>
+    <label class="f" for="c5_besluit">Besluit</label>
+    <textarea id="c5_besluit" data-save="c5_besluit" style="min-height:60px" placeholder="Kortom, …"></textarea>
+  </div>
+  <div class="navrow"><button class="btn light" data-go="3" type="button">← Vorige</button><button class="btn o" data-go="5" type="button">Naar station 5 →</button></div>
+</section>
+
+<!-- ===================== STATION 5 : WEBQUEST ===================== -->
+<section class="station" id="st5">
+  <span class="kicker">Station 5 · Webquest</span>
+  <h2>Scoutingsrapport: tips van de profs</h2>
+  <p class="intro">Open de websites (ze openen in een nieuw tabblad). Zoek per site <b>twee bruikbare tips of kenmerken</b> en beoordeel de bron. Werk <b>minstens vier sites</b> uit: minstens twee over taal en minstens twee over coachen. De sites met ‘uitdaging’ zijn Engelstalige wetenschappelijke bronnen.</p>
+  <div class="note o" id="webstatus">0 van de minimaal 4 sites uitgewerkt.</div>
+  <div class="webgrid" id="web"></div>
+  <div class="navrow"><button class="btn light" data-go="4" type="button">← Vorige</button><button class="btn o" data-go="6" type="button">Naar de Arena →</button></div>
+</section>
+
+<!-- ===================== STATION 6 : ARENA ===================== -->
+<section class="station" id="st6">
+  <span class="kicker">Station 6 · De Arena</span>
+  <h2>Kies je discipline</h2>
+  <p class="intro"><b>Lees dit eerst!</b> Volg de instructies nauwgezet. Kies <b>één</b> van de zes disciplines om uit te voeren. Elke discipline vraagt dezelfde taalbouwstenen én een <i>literatuurmissie</i> met strategieën uit de leestekst.</p>
+  <div class="discs" id="discs"></div>
+  <div id="discDetail"></div>
+
+  <div class="card">
+    <h3>Rubric: zo word je beoordeeld</h3>
+    <div class="tablewrap" id="rubricStudent"></div>
+  </div>
+
+  <div class="card tape">
+    <h3>Observatie: turflijst voor klasgenoten</h3>
+    <p>Treedt een klasgenoot op? Turf wat je hoort. Zo onderzochten wetenschappers ook het gedrag van coaches. Geef daarna één <b>top</b> en één <b>tip</b>.</p>
+    <div class="grid2">
+      <div><label class="f" for="obsNaam">Naam presentator</label><input type="text" id="obsNaam"></div>
+      <div><label class="f" for="obsDisc">Discipline</label><select id="obsDisc"></select></div>
+    </div>
+    <div class="tally" id="tally"></div>
+    <div class="grid2">
+      <div><label class="f" for="obsTop">Top: dit deed hij/zij sterk</label><textarea id="obsTop" style="min-height:70px"></textarea></div>
+      <div><label class="f" for="obsTip">Tip: dit kan nog beter</label><textarea id="obsTip" style="min-height:70px"></textarea></div>
+    </div>
+    <div class="exfoot"><button class="btn" id="obsSave" type="button">Bewaar observatie</button><span class="exmsg" id="obsMsg"></span></div>
+    <div class="obslist" id="obsList"></div>
+  </div>
+  <div class="navrow"><button class="btn light" data-go="5" type="button">← Vorige</button><button class="btn o" data-go="7" type="button">Naar het exit ticket →</button></div>
+</section>
+
+<!-- ===================== STATION 7 : EXIT ===================== -->
+<section class="station" id="st7">
+  <span class="kicker">Station 7 · Exit ticket</span>
+  <h2>Laatste fluitsignaal</h2>
+  <p class="intro">Acht vragen over de kern. Wat is blijven hangen?</p>
+  <div class="card">
+    <div class="ex-head"><h3>Exit ticket</h3><span class="badge" id="badge-exit">0/8</span></div>
+    <div id="exit"></div>
+  </div>
+  <div class="card tape">
+    <h3>In één zin</h3>
+    <label class="f" for="exitzin">Wat neem jij mee als (toekomstige) coach, trainer of teamgenoot?</label>
+    <textarea id="exitzin" data-save="exitzin" style="min-height:70px"></textarea>
+  </div>
+  <div class="navrow"><button class="btn light" data-go="6" type="button">← Vorige</button><button class="btn o" data-go="8" type="button">Naar de eindstand →</button></div>
+</section>
+
+<!-- ===================== STATION 8 : EINDSTAND ===================== -->
+<section class="station" id="st8">
+  <span class="kicker">Station 8 · Eindstand</span>
+  <h2>Het scorebord</h2>
+  <div class="bigscore" id="bigscore"></div>
+  <div class="card">
+    <h3>Scorelijst per oefening</h3>
+    <div class="tablewrap" id="scoretable"></div>
+  </div>
+  <div class="card tape">
+    <h3>Opdrachten zonder punten</h3>
+    <div id="openstatus"></div>
+  </div>
+  <div class="card navy-shadow">
+    <h3>Exporteer je werk als pdf</h3>
+    <p>Je krijgt een rapport met je naam, je scores en <b>al je ingevulde antwoorden</b>: samenvatting, oefeningen, debat, webquest, voorbereiding en observaties.</p>
+    <ol>
+      <li>Klik op de knop hieronder.</li>
+      <li>Kies bij ‘Printer’ of ‘Bestemming’ voor <b>Opslaan als pdf</b> (of ‘Microsoft Print to PDF’).</li>
+      <li>Geef je bestand een naam, bv. <i>Naam_Klas_Taalarena.pdf</i>, en dien het in zoals je leerkracht vraagt.</li>
+    </ol>
+    <div class="exfoot"><button class="btn o" id="exportBtn" type="button">Exporteer als pdf</button><span class="exmsg" id="exportMsg"></span></div>
+  </div>
+  <div class="navrow"><button class="btn light" data-go="7" type="button">← Vorige</button><span></span></div>
+</section>
+</main>
+
+<!-- ===================== LEERKRACHTENHOEK ===================== -->
+<div class="modal" id="teacher" role="dialog" aria-modal="true" aria-labelledby="tTitle">
+  <div class="modal-box">
+    <button class="btn sm light modal-x" id="closeTeacher" type="button">Sluit ✕</button>
+    <span class="kicker">Leerkrachtenhoek</span>
+    <h2 id="tTitle">Didactische fiche</h2>
+    <p><b>Doelgroep:</b> 3de graad D/A-finaliteit (leerplan Nederlands III-Ned-da, Katholiek Onderwijs Vlaanderen). <b>Tijd:</b> ongeveer 3 lesuren + uitvoering van de praktijkopdracht.</p>
+    <div class="note n"><b>Mogelijke planning.</b> Les 1: station 0–2 · Les 2: station 3–5 · Les 3: station 6 (keuze + voorbereiding) · Les 4: uitvoering in de Arena met observatie, daarna station 7–8 en export.</div>
+
+    <h3>Koppeling met de leerplandoelen</h3>
+    <div class="tablewrap"><table class="lpd">
+      <thead><tr><th>Station</th><th>LPD</th><th>Wat de leerling doet</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Scouting</td><td>LPD 1, 3, 13, 14</td><td>Onderwerp, hoofdgedachte en hoofdpunten bepalen in een tekst met vrij hoge informatiedichtheid (1); een doorlopende samenvatting in eigen woorden schrijven (3); vaktaal in context begrijpen (13); leesstrategieën inzetten (14).</td></tr>
+        <tr><td>2 · Vakjargon</td><td>LPD 13, 11</td><td>Laagfrequente vaktaal (gezichtsbedreigend, mitigatie, prosodie …) inzetten (13); inzicht in taalgebruik verwoorden (11).</td></tr>
+        <tr><td>3 · Tactiekbord</td><td>LPD 12, 13, 11</td><td>Spelling van de gebiedende wijs en van Engelse werkwoorden, betrekkelijke voornaamwoorden dat/wat/die (12); spreekwoorden en figuurlijk taalgebruik (13); u-vorm als register (11).</td></tr>
+        <tr><td>4 · Coachlab</td><td>LPD 11, 10, 4, 7+</td><td>Beleefdheid, gezichtsbescherming en register toepassen (11); het effect van taal op relaties en groepsgevoel illustreren (10); herformuleren (4); een standpunt beargumenteren met tegenargument (7+).</td></tr>
+        <tr><td>5 · Webquest</td><td>LPD 2, 14</td><td>Relevante informatie selecteren en de betrouwbaarheid van bronnen beoordelen (2); zoekstrategieën (14).</td></tr>
+        <tr><td>6 · De Arena</td><td>LPD 4, 5, 6, 10, 11, 12, 13, 14</td><td>Doelgericht spreken/schrijven volgens de minimumvereisten (4); creatief taalgebruik in een fictieve rol (5); interactie in duo’s, het feedbackgesprek met de atleet en online interactie in de Teamchat (6); groepstaal en Engels jargon (10, esports); register (11); bouwstenen spelling (12) en woordenschat (13); planning en draaiboek (14). Observatie: luisteren en kijken (1).</td></tr>
+        <tr><td>7 · Exit ticket</td><td>LPD 1, 11, 12</td><td>Kernbegrippen en kernregels controleren.</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:10px"><b>LPD 14</b> (strategieën) speelt transversaal mee in elk station.<br>
+    <b>Niet gedekt:</b> LPD 8 en 9 (literatuur). LPD 6 (interactie) komt vooral aan bod in disciplines 1, 3 en 6 en tijdens de observatie; overweeg een klassikale nabespreking om dat te versterken.</p>
+
+    <h3>Rubric praktijkopdracht</h3>
+    <div class="tablewrap" id="rubricTeacher"></div>
+
+    <h3 style="margin-top:18px">Inhoudelijke noten</h3>
+    <ul>
+      <li><b>Dat/wat:</b> na <i>alles, iets, het enige</i> en <i>het + overtreffende trap</i> wordt <b>wat</b> als voorkeur aangeleerd, maar <b>dat</b> wordt goed gerekend (Team Taaladvies). Bij een verwijzing naar een hele zin is alleen <i>wat</i> juist.</li>
+      <li><b>Correctie in het oorspronkelijke materiaal:</b> <i>‘de mooiste goal wat’</i> is aangepast naar <b>die</b> (de-woord als antecedent). De beslisboom kreeg een extra tak voor ‘die’.</li>
+      <li><b>Choken:</b> infinitief <i>choken</i> (niet ‘chooken’); stam <i>chook</i> naar analogie van <i>scoren → scoor</i>; verleden tijd <i>chookte</i>. Controleer eventueel in het Groene Boekje.</li>
+      <li><b>Disciplines:</b> de VAR-interventie is vervangen (een VAR adviseert de scheidsrechter en beveelt hem niet). De Drill Sergeant is omgevormd tot een contrastopdracht. De Rustbespreking en de Teamchat zijn nieuw.</li>
+      <li><b>Veiligheid bij de Blinde Hindernisbaan:</b> lage hindernissen, een spotter, een stopwoord, geen bankjes of hoogtes.</li>
+      <li><b>Scores:</b> de eerste controle telt. Open opdrachten worden niet automatisch gescoord, maar staan volledig in de pdf-export.</li>
+    </ul>
+
+    <h3>Bron</h3>
+    <p class="muted">De leestekst is gebaseerd op de literatuurstudie ‘De rol van taal in sportcoaching’ (o.a. Carpentier &amp; Mageau 2013; De Muynck e.a. 2017; Figgins e.a. 2025; File 2022; Groom e.a. 2012; Liao &amp; Masters 2001; Mossman e.a. 2024; Partington &amp; Cushion 2013; Richards e.a. 2012; Schnurr &amp; Patrick 2026; Wilson 2019, 2026). De tactieken en disciplines komen uit het praktijkdossier ‘Welkom in de Taalkundige Arena’.</p>
+
+    <h3>Beheer</h3>
+    <p class="muted">Wis alle antwoorden op dit toestel (bv. bij een gedeelde computer).</p>
+    <button class="btn sm" id="resetAll" type="button" style="background:var(--red)">Alles wissen</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Doelpunt!<small>Station voltooid</small></div>
+<div id="report"></div>
+<script>
+
+/* =====================================================================
+   DATA – De Taalkundige Arena
+   ===================================================================== */
+const STATIONS = [
+  {n:0, s:"Aftrap"}, {n:1, s:"Scouting"}, {n:2, s:"Vakjargon"}, {n:3, s:"Tactiek"},
+  {n:4, s:"Coachlab"}, {n:5, s:"Webquest"}, {n:6, s:"Arena"}, {n:7, s:"Exit"}, {n:8, s:"Eindstand"}
+];
+
+const SCORED = [
+  {key:"mc1",   label:"Leestekst – meerkeuzevragen",            st:1},
+  {key:"match", label:"Vakjargon – matching",                    st:2},
+  {key:"gap",   label:"Vakjargon – gap fill",                    st:2},
+  {key:"t1",    label:"Tactiek 1 – gebiedende wijs",             st:3},
+  {key:"t2",    label:"Tactiek 2 – Engelse werkwoorden",         st:3},
+  {key:"t3",    label:"Tactiek 3 – dat, wat of die",             st:3},
+  {key:"t4",    label:"Tactiek 4 – spreekwoorden",               st:3},
+  {key:"c1",    label:"Coachlab – controlerend of ondersteunend",st:4},
+  {key:"c4",    label:"Coachlab – registerkompas",               st:4},
+  {key:"exit",  label:"Exit ticket",                             st:7}
+];
+
+/* ---------- Station 1: meerkeuzevragen bij de leestekst ---------- */
+const MC1 = [
+ {q:"Wat is de hoofdgedachte van de tekst?",
+  o:["Coaches moeten minder roepen en meer vragen stellen.",
+     "Taal is het belangrijkste instrument waarmee een coach leerprocessen, relaties en leiderschap vormgeeft.",
+     "Autonomie-ondersteunend coachen leidt altijd tot betere prestaties.",
+     "Onderzoek naar coachtaal gebeurt vooral in Engelstalige landen."], a:1,
+  fb:"Deze zin vat de hele tekst samen. A en D zijn deelaspecten; C klopt niet: het verband met prestaties is eerder bescheiden."},
+ {q:"Waarom was het oudere onderzoek naar coachgedrag onvolledig?",
+  o:["Het turfde gedrag, maar toonde niet hoe taal precies werkt in echte gesprekken.",
+     "Het was gebaseerd op te weinig coaches.",
+     "Het onderzocht alleen individuele sporten.",
+     "Het hield geen rekening met de mening van coaches."], a:0,
+  fb:"Observatie-instrumenten telden gedrag, maar de concrete taalmechanismen bleven onzichtbaar (deel 1)."},
+ {q:"Wat stelden onderzoekers vast bij 65 trainingen van topjeugdcoaches?",
+  o:["Coaches stelden vooral open vragen.",
+     "Spelers namen het vaakst het woord.",
+     "Coaches stelden twee keer zo vaak gesloten als open vragen.",
+     "Coaches gaven bijna nooit directe instructies."], a:2,
+  fb:"Directe instructie domineerde, en gesloten vragen kwamen twee keer zo vaak voor als open vragen (sleutel 1)."},
+ {q:"Wat is een ‘gezichtsbedreigende taalhandeling’?",
+  o:["Een grap over het uiterlijk van een speler.",
+     "Een gebaar dat de coach maakt tijdens de wedstrijd.",
+     "Een vraag die de sporter niet kan beantwoorden.",
+     "Een uitspraak, zoals een correctie of een bevel, die het zelfbeeld van de ander kan schaden."], a:3,
+  fb:"‘Gezicht’ staat voor het zelfbeeld. Correcties en bevelen kunnen dat bedreigen (sleutel 2)."},
+ {q:"Welk kenmerk hoort NIET bij sterke verbeterende feedback?",
+  o:["Keuze uit oplossingen aanbieden.",
+     "Een uitspraak over wie de sporter als persoon is.",
+     "Een koppeling aan een duidelijk, haalbaar doel.",
+     "Een respectvolle toon."], a:1,
+  fb:"Sterke feedback richt zich op gedrag, niet op de persoon (kenmerk 6)."},
+ {q:"Een coach roept vanaf de zijlijn: ‘We staan te ver van elkaar!’ Wat doet dat ‘we’ volgens de tekst?",
+  o:["Het toont dat de coach zelf meespeelt.",
+     "Het maakt de boodschap vaag en dus minder effectief.",
+     "Het verzacht de kritiek en wekt een gevoel van samenhorigheid.",
+     "Het benadrukt het statusverschil tussen coach en spelers."], a:2,
+  fb:"Dat is het pseudo-inclusieve wij: de coach bedoelt ‘jullie’, maar ‘we’ verzacht de kritiek en versterkt het groepsgevoel."},
+ {q:"Wat toonde het onderzoek met tafeltennisbeginners aan?",
+  o:["Twaalf technische regels werken beter dan één beeld.",
+     "Een analogie werkt even goed en blijft beter overeind onder druk.",
+     "Beginners leren alleen door te kijken.",
+     "Een analogie werkt alleen bij gevorderde spelers."], a:1,
+  fb:"Beide groepen speelden even goed, maar de analogiegroep viel niet terug wanneer ze tegelijk iets anders moesten onthouden."},
+ {q:"Wat zegt de grote analyse van 131 steekproeven over autonomie-ondersteunend coachen?",
+  o:["Het gaat samen met meer motivatie vanuit jezelf, meer welzijn en minder amotivatie.",
+     "Het zorgt rechtstreeks voor veel betere prestaties.",
+     "Het werkt alleen in westerse landen.",
+     "Het verhoogt vooral de druk die sporters voelen."], a:0,
+  fb:"Het verband geldt over culturen en sporten heen; het verband met objectieve prestaties is wel bescheiden."},
+ {q:"Wanneer is een kort, direct bevel volgens de tekst nuttig?",
+  o:["Tijdens een videobespreking op maandag.",
+     "Bij het aanleren van een nieuwe tactiek op training.",
+     "Wanneer een speler teleurgesteld is na een wissel.",
+     "Tijdens de actie, bijvoorbeeld in een sparringpartij bij het boksen."], a:3,
+  fb:"In volle actie bepalen timing en stem het succes. Op training is er ruimte voor vragen, uitleg en beeldspraak (deel 4)."},
+ {q:"Welke onderzoeksleemte noemt de tekst?",
+  o:["Er is te weinig onderzoek naar humor.",
+     "Er zijn weinig opnames van echte coachgesprekken in het Nederlandse taalgebied.",
+     "Niemand heeft al onderzocht hoe coaches vragen stellen.",
+     "Er bestaat nog geen onderzoek naar motivatie."], a:1,
+  fb:"Het meeste onderzoek gebeurde in Engelstalige landen. Ook digitale coachcommunicatie is nog weinig onderzocht."}
+];
+
+/* ---------- Station 2: vakjargon ---------- */
+const TERMS = [
+ {t:"Autonomie-ondersteunende taal", d:"Uitnodigend formuleren, uitleg geven en keuze laten binnen duidelijke grenzen.", e:"‘Je kunt kiezen: eerst passen of eerst afwerken.’"},
+ {t:"Controlerende taal", d:"Druk zetten met ‘je moet’, dreigen, schuld aanpraten of waardering voorwaardelijk maken.", e:"‘Doe wat ik zeg, of je zit op de bank.’"},
+ {t:"Gezichtsbedreigende taalhandeling", d:"Een uitspraak, zoals een correctie of een bevel, die het zelfbeeld van de ander kan schaden.", e:"‘Dat was weer niks.’"},
+ {t:"Mitigatie", d:"Een boodschap verzachten, bv. met ‘misschien’, ‘even’ of een vraagvorm.", e:"‘Misschien kunnen we iets hoger druk zetten?’"},
+ {t:"Pseudo-inclusief wij", d:"‘Wij’ zeggen terwijl je eigenlijk ‘jullie’ bedoelt.", e:"‘We staan te ver van elkaar!’"},
+ {t:"Beurtwisseling", d:"De manier waarop sprekers om de beurt het woord nemen en doorgeven.", e:"Wie mag wanneer spreken in de videobespreking?"},
+ {t:"Open vraag", d:"Een vraag waarop veel antwoorden mogelijk zijn en die tot nadenken aanzet.", e:"‘Welke opties had je?’"},
+ {t:"Gesloten vraag", d:"Een vraag met één verwacht juist antwoord, of een ja/nee-vraag.", e:"‘Was dat een goede pass?’"},
+ {t:"Prosodie", d:"De melodie van je stem: intonatie, klemtoon, tempo en volume.", e:"‘Rechts. Rechts. RÉCHTS!’"},
+ {t:"Multimodaal", d:"Betekenis maken met woorden én blik, gebaren en lichaamshouding samen.", e:"De coach toont de beweging terwijl hij uitlegt."},
+ {t:"Analogie", d:"Een vergelijking die een ingewikkelde beweging in één beeld samenvat.", e:"‘Volg de schuine zijde van een driehoek.’"},
+ {t:"Gedeeld mentaal model", d:"Een gezamenlijk beeld van de tactiek, met dezelfde termen voor iedereen in het team.", e:"Iedereen weet wat ‘kantelen’ betekent."}
+];
+
+const GAP_BANK = ["framing","wachttijd","rationale","aanspreekvorm","wij-taal","demonstratie","jargon","humor"];
+const GAP = [
+ {s:"Coach Lina noemt de nieuwe oefening geen ‘test’ maar een ‘uitdaging’. Dat is slimme ___.", a:["framing"]},
+ {s:"Na haar open vraag blijft ze vijf seconden stil. Die ___ geeft de spelers tijd om na te denken.", a:["wachttijd"]},
+ {s:"Ze legt uit waarom de oefening belangrijk is. Die ___ maakt de opdracht zinvol.", a:["rationale"]},
+ {s:"Ze spreekt haar spelers aan met ‘gasten’. Die ___ klinkt vertrouwelijk.", a:["aanspreekvorm"]},
+ {s:"Langs de lijn roept ze: ‘We staan te ver van elkaar!’ Met die ___ verzacht ze haar kritiek.", a:["wij-taal","wijtaal","wij taal"]},
+ {s:"Ze toont de juiste houding met haar eigen lichaam: een ___.", a:["demonstratie"]},
+ {s:"Termen als ‘dichtschuiven’ en ‘kantelen’ begrijpt iedereen meteen: het team deelt hetzelfde ___.", a:["jargon","vakjargon"]},
+ {s:"Na een loodzware reeks maakt ze een grapje over haar eigen conditie. Die ___ haalt de spanning weg.", a:["humor","zelfspot"]}
+];
+
+/* ---------- Station 3: tactieken ---------- */
+const T1 = [
+ {s:"___ sneller terug na balverlies!", h:"lopen", a:["loop"], why:"Gebiedende wijs = stam: loop (niet ‘loopt’)."},
+ {s:"___ rustig, ik ben hier.", h:"zijn", a:["wees"], why:"De gebiedende wijs van zijn is altijd ‘wees’."},
+ {s:"___ u plaats op de bank, meneer de afgevaardigde.", h:"nemen", a:["neemt"], why:"‘u’ is het onderwerp: stam + t."},
+ {s:"___ u aan bij het wedstrijdsecretariaat.", h:"zich aanmelden", a:["meld"], why:"‘u’ is hier wederkerend (= uzelf), geen onderwerp: alleen de stam."},
+ {s:"___ je knieën bij de landing!", h:"buigen", a:["buig"], why:"Stam: buig."},
+ {s:"___ lid van onze atletiekclub!", h:"worden", a:["word"], why:"Stam: word (vergelijk: blijf lid)."},
+ {s:"Official, ___ u even naar deze beelden.", h:"kijken", a:["kijkt"], why:"‘u’ is het onderwerp: stam + t."},
+ {s:"___ u aan de regels, alstublieft.", h:"zich houden", a:["houd","hou"], why:"‘u’ is wederkerend: alleen de stam. Bij houden mag de -d wegvallen: houd of hou."}
+];
+const T2 = [
+ {s:"Ik heb de wond ___.", h:"checken – voltooid deelwoord", a:["gecheckt"], why:"Stam check, k zit in ’t kofschip → ge-check-t."},
+ {s:"___ die bal!", h:"scoren – gebiedende wijs", a:["scoor"], why:"Engelse stam score, lange oo → scoor."},
+ {s:"Hij heeft de aanval succesvol ___.", h:"blocken – voltooid deelwoord", a:["geblockt"], why:"Stam block, k zit in ’t kofschip → geblockt."},
+ {s:"In de strafschoppenreeks ___ onze spits helaas.", h:"choken – verleden tijd", a:["chookte"], why:"Stam chook (zoals scoor), k zit in ’t kofschip → chookte."},
+ {s:"De verdediger heeft hem netjes ___.", h:"tacklen – voltooid deelwoord", a:["getackled","getackeld"], why:"Bij -le mag de Engelse én de vernederlandste vorm: getackled of getackeld."},
+ {s:"De sportverzorger heeft de enkel ___.", h:"intapen – voltooid deelwoord", a:["ingetapet"], why:"Stam tape, de klank eindigt op p (’t kofschip) → ingetapet."},
+ {s:"Gisteren ___ de club de wedstrijd live.", h:"streamen – verleden tijd", a:["streamde"], why:"Stam stream, m zit niet in ’t kofschip → streamde."},
+ {s:"De analist heeft alle statistieken ___.", h:"updaten – voltooid deelwoord", a:["geüpdatet"], why:"Stam update, klank eindigt op t → geüpdatet (met trema!)."}
+];
+const T3 = [
+ {s:"Dit is het zwaarste ___ jullie ooit deden!", o:["dat","wat","die"], a:["wat","dat"], best:"wat", why:"Het + overtreffende trap zonder zelfstandig naamwoord: wat (voorkeur) of dat."},
+ {s:"Het enige ___ telt, is mijn stem.", o:["dat","wat","die"], a:["wat","dat"], best:"wat", why:"Na ‘het enige’: wat (voorkeur) of dat."},
+ {s:"Dat is de mooiste goal ___ ik ooit zag!", o:["dat","wat","die"], a:["die"], why:"Je verwijst naar ‘goal’, een de-woord: die."},
+ {s:"Het schema ___ de coach uittekende, werkte perfect.", o:["dat","wat","die"], a:["dat"], why:"‘Het schema’ is een het-woord in het enkelvoud: dat."},
+ {s:"Alles ___ je vandaag leert, gebruik je zaterdag.", o:["dat","wat","die"], a:["wat","dat"], best:"wat", why:"Na ‘alles’: wat (voorkeur) of dat."},
+ {s:"De speelster ___ de penalty nam, bleef ijskoud.", o:["dat","wat","die"], a:["die"], why:"‘De speelster’ is een de-woord: die."},
+ {s:"We verloren met 0-3, ___ niemand had verwacht.", o:["dat","wat","die"], a:["wat"], why:"Je verwijst naar de hele zin: alleen wat is juist."},
+ {s:"Het team ___ het hardst traint, wint niet altijd.", o:["dat","wat","die"], a:["dat"], why:"‘Het team’ is een het-woord: dat."}
+];
+const T4 = [
+ {l:"De aanhouder wint.", r:"Wie blijft volhouden, bereikt uiteindelijk zijn doel."},
+ {l:"Er zit een addertje onder het gras.", r:"Er schuilt een verborgen gevaar of probleem."},
+ {l:"Het over een andere boeg gooien.", r:"Het op een andere manier aanpakken."},
+ {l:"Met de deur in huis vallen.", r:"Meteen zeggen waar het op staat, zonder inleiding."},
+ {l:"Wie niet waagt, die niet wint.", r:"Zonder risico te nemen, behaal je geen succes."},
+ {l:"De kat uit de boom kijken.", r:"Eerst afwachten hoe de situatie zich ontwikkelt."},
+ {l:"Eendracht maakt macht.", r:"Samen sta je sterker dan alleen."},
+ {l:"Oefening baart kunst.", r:"Door veel te oefenen word je er goed in."}
+];
+
+/* ---------- Station 4: coachlab ---------- */
+const AO = "Autonomie-ondersteunend", CT = "Controlerend";
+const C1 = [
+ {s:"‘Je moet nu eindelijk eens luisteren, anders zit je zaterdag op de bank.’", o:[AO,CT], a:[CT], why:"Dwang (‘je moet’) en een dreiging."},
+ {s:"‘Je kunt kiezen: eerst de pass oefenen of eerst de afwerking. Wat lijkt jou het nuttigst?’", o:[AO,CT], a:[AO], why:"Keuze binnen grenzen en een open vraag."},
+ {s:"‘We doen deze sprintjes omdat je in de laatste tien minuten nog fris moet zijn.’", o:[AO,CT], a:[AO], why:"Een rationale: de coach legt uit waarom."},
+ {s:"‘Als je zo blijft spelen, hoef je niet meer te komen.’", o:[AO,CT], a:[CT], why:"Intimidatie en dreiging."},
+ {s:"‘Ik zie dat je gefrustreerd bent, dat snap ik. Wat zou jou nu helpen?’", o:[AO,CT], a:[AO], why:"De coach erkent het gevoel van de sporter."},
+ {s:"‘Ik ben pas tevreden over jou als je drie goals maakt.’", o:[AO,CT], a:[CT], why:"Voorwaardelijke waardering."},
+ {s:"‘Ik nodig je uit om vandaag eens de linkerkant te proberen.’", o:[AO,CT], a:[AO], why:"Uitnodigende formulering."},
+ {s:"‘Na alles wat ik voor dit team doe, laten jullie me zo in de steek?’", o:[AO,CT], a:[CT], why:"Schuldinductie: de coach praat de spelers een schuldgevoel aan."},
+ {s:"‘Doe het gewoon zoals ik zeg, punt.’", o:[AO,CT], a:[CT], why:"Dwang zonder uitleg of ruimte."},
+ {s:"‘Hoe zou je die situatie volgende keer anders aanpakken?’", o:[AO,CT], a:[AO], why:"Een open vraag die de sporter zelf laat nadenken."}
+];
+const KORT = "Kort, direct bevel", VRAAG = "Vraag, uitleg en keuze";
+const C4 = [
+ {s:"Je gidst een klimmer met een visuele beperking: de volgende greep zit net rechts van zijn hand.", o:[KORT,VRAAG], a:[KORT], why:"In volle actie tellen timing, herhaling en stem."},
+ {s:"Maandag bekijk je met je team de video van de verloren match.", o:[KORT,VRAAG], a:[VRAAG], why:"Er is tijd voor reflectie: open vragen en wachttijd."},
+ {s:"Je bokser moet in de sparring nú wegduiken voor een hoekslag.", o:[KORT,VRAAG], a:[KORT], why:"Een scherp getimed bevel is hier functioneel."},
+ {s:"Je introduceert op training een nieuwe manier van druk zetten.", o:[KORT,VRAAG], a:[VRAAG], why:"Uitleg, een rationale en eventueel een analogie helpen leren."},
+ {s:"Een speler loopt tijdens de opwarming recht op een losliggende horde af.", o:[KORT,VRAAG], a:[KORT], why:"Veiligheid eerst: kort en duidelijk."},
+ {s:"Een speelster baalt zichtbaar nadat ze gewisseld is.", o:[KORT,VRAAG], a:[VRAAG], why:"Erken haar gevoel en stel een open vraag."}
+];
+
+/* ---------- Station 5: webquest ---------- */
+const WEB = [
+ {id:"w1", kind:"taal", org:"Team Taaladvies · Vlaamse overheid", t:"Spelling van de gebiedende wijs",
+  url:"https://www.vlaanderen.be/team-taaladvies/spellingregels/werkwoorden-vervoegen/werkwoorden-vervoegen-4-spelling-van-de-gebiedende-wijs-imperatief",
+  zoek:"Welke vorm gebruik je voor de gebiedende wijs? Wat is de gebiedende wijs van ‘zijn’?",
+  extra:{t:"Spellingtest: -d of -dt in de gebiedende wijs", url:"https://www.vlaanderen.be/team-taaladvies/spellingtests/d-of-dt-in-de-gebiedende-wijs"}},
+ {id:"w2", kind:"taal", org:"Team Taaladvies · Vlaamse overheid", t:"Spelling van Engelse werkwoorden",
+  url:"https://www.vlaanderen.be/team-taaladvies/spellingregels/werkwoorden-vervoegen/werkwoorden-vervoegen-5-spelling-van-engelse-werkwoorden",
+  zoek:"Hoe bepaal je de stam van een Engels werkwoord? Hoe vervoeg je scoren en tacklen?",
+  extra:{t:"Spellingtest: de stam van Engelse werkwoorden", url:"https://www.vlaanderen.be/team-taaladvies/spellingtests/de-stam-van-engelse-werkwoorden"}},
+ {id:"w3", kind:"taal", org:"Team Taaladvies · Vlaamse overheid", t:"dat / wat",
+  url:"https://www.vlaanderen.be/team-taaladvies/taaladviezen/dat-wat",
+  zoek:"Wanneer gebruik je ‘dat’ en wanneer ‘wat’? Na welke woorden zijn beide mogelijk?"},
+ {id:"w4", kind:"coach", org:"Sport Vlaanderen", t:"Coachprofielen in Vlaanderen (het coachkompas)",
+  url:"https://www.vlaanderen.be/publicaties/coachprofielen-in-vlaanderen",
+  zoek:"Wat is het coachkompas? Welke coachstijlen onderscheidt het, en welke herken je uit de leestekst?"},
+ {id:"w5", kind:"coach", org:"Sport Vlaanderen · Vlaamse Trainersschool", t:"Coachen is de mooiste sport",
+  url:"https://www.sport.vlaanderen/coachenisdemooistesport",
+  zoek:"Wat wil deze campagne bereiken? Welke tips of ondersteuning vind je voor (nieuwe) trainers?"},
+ {id:"w6", kind:"coach", org:"Allesoversport (Nederland)", t:"Factsheet feedback",
+  url:"https://auteurs.allesoversport.nl/wp-content/uploads/2020/03/Factsheet-feedback.pdf",
+  zoek:"Hoe geef je feedback voor het beste resultaat? Wat zegt de factsheet over positieve feedback en autonomie?"},
+ {id:"w7", kind:"coach", org:"KNVB (Nederlandse voetbalbond)", t:"Het belang van positief coachen",
+  url:"https://www.knvb.nl/assist-trainers/ontwikkel-je-vereniging/pedagogisch-beleid/het-belang-van-positief-coachen",
+  zoek:"Welke tips voor positief coachen geeft de KNVB? Welke basisbehoeften uit de leestekst herken je?"},
+ {id:"w8", kind:"coach", org:"KNVB (Nederlandse voetbalbond)", t:"De rol van de trainer tijdens de wedstrijd",
+  url:"https://www.knvb.nl/assist/trainersdashboard/kennisbank/144/de-rol-van-de-trainer-tijdens-de-wedstrijd",
+  zoek:"Wat doet een trainer tijdens de wedstrijd? Wat is het verschil tussen stimulerend en begeleidend coachen?"},
+ {id:"w9", kind:"coach", org:"KNBSB (Nederlandse honkbal- en softbalbond)", t:"4 inzichten over trainerschap",
+  url:"https://www.knbsb.nl/media/uploads/4_inzichten_over_trainerschap.pdf",
+  zoek:"Welke vier inzichten bespreekt de brochure? Wat zegt ze over vragen stellen en feedback uitstellen?"},
+ {id:"w10", kind:"coach", ch:true, org:"Wetenschappelijk artikel (Engels)", t:"Mageau & Vallerand (2003): The coach–athlete relationship",
+  url:"https://selfdeterminationtheory.org/wp-content/uploads/2014/04/2003_MageauVallerand_Coach.pdf",
+  zoek:"Uitdaging: zoek welke autonomie-ondersteunende gedragingen de auteurs opsommen."},
+ {id:"w11", kind:"coach", ch:true, org:"Wetenschappelijk artikel (Engels)", t:"Figgins e.a. (2025): Promote “we” to inspire me",
+  url:"https://www.tandfonline.com/doi/full/10.1080/1612197X.2023.2300001",
+  zoek:"Uitdaging: lees de samenvatting (abstract). Waarom inspireert een wij-gevoel volgens de auteurs?"}
+];
+const MAKERS = ["— kies —","Overheid","Sportfederatie","Kenniscentrum of kennisplatform","Wetenschappelijke publicatie","Commercieel bedrijf","Weet ik niet"];
+
+/* ---------- Station 6: disciplines ---------- */
+const DISC = [
+ {id:"d1", t:"De Blinde Hindernisbaan", tease:"Leid een geblinddoekte atleet feilloos door het parcours, alleen met je stem.",
+  pills:["Spreken","Duo + spotter","Training"],
+  situatie:"Op de G-sportdag van je club begeleid je als gids een atleet met een (gesimuleerde) visuele beperking door een parcours van kegels, touwen en lage hindernissen. Je mag de atleet niet aanraken: alleen jouw stem leidt.",
+  rol:"Gids (coach)", publiek:"Een atleet die niets ziet en volledig op jouw stem vertrouwt.", register:"Kort, direct en kalm. Standaardtaal, jij-vorm.",
+  bouw:["Minstens acht korte bevelen in de gebiedende wijs: Stap! Buig! Draai!",
+        "‘Wees’ in plaats van ‘ben’: Wees rustig, ik ben bij je.",
+        "Eén correcte dat/wat-zin: Het enige wat telt, is mijn stem.",
+        "Eén spreekwoord als waarschuwing: Er zit een addertje onder het gras!"],
+  missie:["Herhaling en timing: herhaal kernwoorden op het juiste moment (Stap – stap – stáp!).",
+          "Gedeeld jargon: spreek vooraf vaste commando’s af (bv. ‘klok drie’ = scherp rechts).",
+          "Nabespreking met twee open vragen aan je atleet."],
+  product:["Openingszin waarmee je vertrouwen opbouwt","Commandolijst: minstens tien vaste commando’s met hun betekenis","Drie mogelijke probleemsituaties en hoe je reageert","Twee open vragen voor de nabespreking"],
+  duur:"3 min parcours + 2 min nabespreking", materiaal:"Blinddoek, kegels, touwen, lage hindernissen",
+  veilig:"Geen bankjes, kasten of hoogtes. Een spotter loopt mee en mag ingrijpen. Stopwoord ‘STOP!’ = de atleet blijft meteen staan. Alleen de spotter mag de atleet aanraken, en enkel in nood.",
+  link:"Leestekst, sleutel 3: klimmen met visueel beperkte atleten.",
+  ph:"1. Openingszin\n…\n\n2. Commandolijst (commando = betekenis)\n- Stap! = …\n\n3. Probleemsituaties\n- Als mijn atleet … dan zeg ik: …\n\n4. Nabespreking (open vragen)\n- …"},
+ {id:"d2", t:"Van Drill Sergeant naar Motivator", tease:"Speel dezelfde bootcamp twee keer: eerst als drill sergeant, dan als motiverende coach.",
+  pills:["Spreken","Individueel","Contrast"],
+  situatie:"Je geeft een bootcampsessie met drie oefeningen (bv. squats, push-ups, planken). Je speelt de sessie twee keer: eerst als overdreven controlerende drill sergeant (parodie, 30 seconden), daarna als motiverende coach (60–90 seconden).",
+  rol:"Lead sergeant → motivator", publiek:"Je bootcampgroep (je klasgenoten).", register:"Versie 1: overdreven streng (parodie). Versie 2: energiek, uitnodigend, standaardtaal.",
+  bouw:["Stamvormen knallen: Word fit! Houd je rug recht! (geen onnodige -t)",
+        "Wees krachtig in je bewegingen! (nooit ‘ben’)",
+        "Overtreffende trap + wat: Dit is het zwaarste wat jullie ooit deden!",
+        "Eén spreekwoord: De aanhouder wint!"],
+  missie:["Versie 2 bevat een rationale: ‘We doen dit omdat …’",
+          "Versie 2 biedt keuze binnen grenzen: ‘Kies: tien of vijftien herhalingen.’",
+          "Versie 2 gebruikt wij-taal en framing (‘uitdaging’ in plaats van ‘test’).",
+          "Analyse: vier taalverschillen tussen versie 1 en versie 2."],
+  product:["Uitgeschreven tekst van versie 1 (parodie)","Uitgeschreven tekst van versie 2 (motivator)","Analysetabel: vier taalverschillen + het verwachte effect op de groep"],
+  duur:"3 min", materiaal:"Matjes (optioneel)",
+  veilig:"Spelregel: de parodie richt zich op de oefening, nooit op het uiterlijk of de persoon van een klasgenoot. Geen scheldwoorden.",
+  link:"Leestekst, deel 3: uitnodigen of dwingen?",
+  ph:"VERSIE 1 – Drill sergeant (parodie)\n…\n\nVERSIE 2 – Motivator\n…\n\nANALYSE: vier verschillen\n1. Versie 1: … / Versie 2: … → effect: …"},
+ {id:"d3", t:"Eerste Hulp op het Veld", tease:"Zet paniek om in rust, en praat daarna met de coach en een ouder.",
+  pills:["Spreken","Trio","Registerwissel"],
+  situatie:"Tijdens een jeugdwedstrijd valt een speler met een verzwikte enkel. Als sportverzorger vang je de speler op, informeer je de coach en bel je een ouder.",
+  rol:"Sportverzorger", publiek:"Drie publieken: de geschrokken speler, de gehaaste coach en een ongeruste ouder aan de telefoon.", register:"Speler: kalm en warm, jij-vorm. Coach: kort en zakelijk. Ouder: beleefd en geruststellend, u-vorm.",
+  bouw:["Wees rustig, ik ben hier. (wees, nooit ben)",
+        "Engels jargon correct vervoegd: Ik heb de wond gecheckt en de enkel ingetapet.",
+        "U-vorm bij de ouder: Komt u naar het veld? Maakt u zich geen zorgen.",
+        "Eén spreekwoord voor perspectief: De aanhouder wint, ook tijdens de revalidatie."],
+  missie:["Open vragen en wachttijd: ‘Waar voel je het precies?’",
+          "Gezichtsbescherming: geen verwijten, geen paniek, geen schuld.",
+          "Multimodaal: beschrijf in regieaanwijzingen je houding, oogcontact en stem.",
+          "Registerwissel: dezelfde informatie, drie keer anders verwoord."],
+  product:["Script in drie scènes: speler – coach – ouder","Regieaanwijzingen tussen [haakjes] voor stem, houding en oogcontact","Korte verantwoording: wat verandert er in je taal per publiek?"],
+  duur:"3–4 min", materiaal:"Eventueel een ijszak en een telefoon als rekwisiet",
+  veilig:"Beperk je tot de eerste opvang: rust, koelen, niet verder spelen en hulp inschakelen. Verzin geen medische behandelingen.",
+  link:"Leestekst, sleutel 2: feedback zonder gezichtsverlies en psychologische veiligheid.",
+  ph:"SCÈNE 1 – De speler\n[ik zak door mijn knieën, rustige stem]\n…\n\nSCÈNE 2 – De coach\n…\n\nSCÈNE 3 – De ouder (telefoon)\n…\n\nVERANTWOORDING\n…"},
+ {id:"d4", t:"De Esports Coach: comms", tease:"Vuur foutloze callouts af in een flitsende digitale arena.",
+  pills:["Spreken","Individueel of duo","Wedstrijd"],
+  situatie:"Jouw team speelt de finale van een (fictieve) online teamcompetitie. Tijdens de rondes geef je korte callouts. Tussen twee rondes heb je een time-out van 60 seconden.",
+  rol:"Esportscoach. Geen shoutcaster: je spreekt je spelers aan, niet het publiek.", publiek:"Je vijf spelers met headset, onder hoge druk.", register:"Razendsnel en precies tijdens de ronde; rustig en motiverend tijdens de time-out.",
+  bouw:["Engelse werkwoorden correct: Scoor! Chook niet! Hij heeft de aanval geblockt.",
+        "Gebiedende wijs zonder onnodige -t.",
+        "Correcte dat/wat/die: Dat was de beste ronde die we ooit speelden.",
+        "Eén spreekwoord in de time-out: Gooi het over een andere boeg!"],
+  missie:["Gedeeld jargon: leg een callout-lexicon van acht termen vast, met hun betekenis.",
+          "Pseudo-inclusief wij in de time-out.",
+          "Eén analogie of metafoor die je tactiek samenvat.",
+          "Reflectie: wat doen Engelse termen met wie er wel of niet bij hoort?"],
+  product:["Callout-lexicon: acht termen + betekenis","Zes callouts tijdens de ronde","Uitgeschreven time-outspeech van ongeveer 60 seconden","Reflectie (3–4 zinnen) over Engels jargon en groepsidentiteit"],
+  duur:"2–3 min", materiaal:"Eventueel een korte gameclip als decor",
+  link:"Leestekst, sleutel 4: een gedeelde taal.",
+  ph:"CALLOUT-LEXICON\n1. … = …\n\nCALLOUTS TIJDENS DE RONDE\n- …\n\nTIME-OUTSPEECH (±60 s)\n…\n\nREFLECTIE\n…"},
+ {id:"d5", t:"De Rustbespreking", tease:"0-2 achter bij de rust. Je hebt twee minuten om het tij te keren.",
+  pills:["Spreken","Individueel","Wedstrijd"],
+  situatie:"Rust in de bekerfinale. Jouw team staat 0-2 achter. Je hebt twee minuten in de kleedkamer om het tij te keren. Kies zelf de sport: voetbal, basket, volley, hockey, handbal …",
+  rol:"Hoofdcoach", publiek:"Je team (de klas), teleurgesteld en moe.", register:"Standaardtaal, emotioneel maar beheerst.",
+  bouw:["Minstens vier bevelen in de gebiedende wijs.",
+        "‘Wees’ in plaats van ‘ben’.",
+        "Eén correcte dat/wat-zin.",
+        "Eén spreekwoord: Gooi het over een andere boeg!"],
+  missie:["Wij-taal die het groepsgevoel versterkt.",
+          "Eén metafoor of analogie.",
+          "Eén concrete tactische aanpassing mét rationale.",
+          "Prosodie: markeer in je tekst pauzes (/) en klemtoon (HOOFDLETTERS)."],
+  product:["Speech van 250–350 woorden in vier delen: erkennen – analyse – plan – oproep","Prosodische markeringen in de tekst","Twee zinnen: welke emotie wil je overbrengen en waarom?"],
+  duur:"2 min", materiaal:"Geen (eventueel een tactiekbord)",
+  link:"Leestekst, deel 3: humor, emotie en stem; wij in plaats van jullie.",
+  ph:"1. ERKENNEN\n…\n\n2. ANALYSE\n…\n\n3. PLAN (met rationale)\n…\n\n4. OPROEP\n…\n\nEMOTIE: …"},
+ {id:"d6", t:"De Teamchat", tease:"Drie lastige berichten in de groepschat van je jeugdploeg.",
+  pills:["Schrijven","Individueel","Online"],
+  situatie:"Je bent trainer van een U13-ploeg. In de WhatsApp-groep met spelers én ouders stuur je drie berichten: (a) de selectie voor zaterdag, waarbij twee spelers niet geselecteerd zijn; (b) een motiverend bericht op vrijdagavond; (c) een bericht na respectloos gedrag tegenover de scheidsrechter tijdens de match.",
+  rol:"Trainer", publiek:"Een gemengd publiek: spelers van 12–13 jaar én hun ouders.", register:"Vriendelijk, helder en correct. Standaardtaal, emoji spaarzaam.",
+  bouw:["Gebiedende wijs: Wees om 9 uur aanwezig. Neem je drinkbus mee.",
+        "U-vorm voor ouders correct: Meldt u een afwezigheid vóór donderdag?",
+        "Correcte dat/wat/die.",
+        "Eén spreekwoord: Eendracht maakt macht!"],
+  missie:["Gezichtsbescherming: wat zet je in de groep en wat stuur je privé? Leg uit.",
+          "Een rationale bij je beslissingen.",
+          "Wij-taal en positieve framing.",
+          "Mitigatie bij het moeilijke bericht (c), zonder vaag te worden."],
+  product:["Drie uitgeschreven berichten (a, b, c)","Bij elk bericht twee zinnen verantwoording: waarom deze formulering, en groep of privé?","Eventueel één privébericht aan een niet-geselecteerde speler"],
+  duur:"Schrijfopdracht", materiaal:"Geen",
+  link:"Leestekst: gezichtsbedreigende taalhandelingen en de open vraag over digitale coachcommunicatie.",
+  ph:"BERICHT A – Selectie\n…\nVerantwoording: …\n\nBERICHT B – Motivatie\n…\nVerantwoording: …\n\nBERICHT C – Na de match\n…\nVerantwoording: …"}
+];
+
+const RUBRIC = {
+  levels:["1 · Opwarming","2 · Basis","3 · Sterk","4 · Topcoach"],
+  rows:[
+   {c:"Taalcorrectheid", d:["Meerdere fouten tegen gebiedende wijs, Engelse werkwoorden of dat/wat/die; bouwstenen ontbreken.","De meeste bouwstenen zijn aanwezig; enkele fouten.","Alle bouwstenen zijn aanwezig en grotendeels correct.","Alle bouwstenen zijn foutloos en natuurlijk ingezet."]},
+   {c:"Gepast register", d:["Het register past niet bij het publiek (bv. ‘ben’, jij en u door elkaar).","Het register is meestal gepast, met af en toe een misser.","Het register is consequent afgestemd op publiek en situatie.","Je schakelt bewust tussen registers waar de situatie dat vraagt."]},
+   {c:"Strategieën uit de literatuur", d:["Geen strategie herkenbaar.","Eén strategie, eerder toevallig.","De literatuurmissie is volledig en zichtbaar uitgevoerd.","Je combineert strategieën doelbewust en overtuigend, en kunt ze verantwoorden."]},
+   {c:"Effect op het publiek", d:["De boodschap is onduidelijk; het publiek weet niet wat te doen.","De boodschap is begrijpelijk, maar weinig overtuigend.","Helder en overtuigend; stem, lichaam en timing (of lay-out bij schrijven) ondersteunen.","Het publiek reageert precies zoals bedoeld; sterke stem, timing en uitstraling."]}
+  ]
+};
+
+const TALLY = ["Bevel (gebiedende wijs)","Open vraag","Gesloten vraag","Positieve feedback","Verbeterende feedback","Wij-taal","Beeldspraak of spreekwoord","Humor"];
+
+/* ---------- Station 7: exit ticket ---------- */
+const EXIT = [
+ {q:"Welke rol speelt taal in coaching volgens de literatuurstudie?",
+  o:["Taal is een neutraal doorgeefluik voor technische tips.","Taal is het belangrijkste instrument waarmee een coach leerprocessen, relaties en leiderschap vormgeeft.","Taal is minder belangrijk dan lichaamstaal.","Taal is alleen belangrijk tijdens wedstrijden."], a:1,
+  fb:"Dat is de kern van de hele tekst."},
+ {q:"Welke uitspraak is autonomie-ondersteunend?",
+  o:["‘Je moet die linkerkant gewoon beter verdedigen.’","‘Als je zo blijft spelen, zit je zaterdag op de bank.’","‘Probeer eens langs links te komen, zo trek je hun verdediging uit elkaar. Of zie jij een betere optie?’","‘Ik ben pas tevreden als je scoort.’"], a:2,
+  fb:"Uitnodigend, met een rationale en ruimte voor de mening van de sporter."},
+ {q:"Welke zin is correct?",
+  o:["Ben rustig, ik ben hier.","Wees rustig, ik ben hier.","Weest rustig, ik ben hier.","Bent rustig, ik ben hier."], a:1,
+  fb:"De gebiedende wijs van zijn is ‘wees’."},
+ {q:"Welke vorm is correct?",
+  o:["Ik heb de enkel gecheckd.","Ik heb de enkel gechecked.","Ik heb de enkel gecheckt.","Ik heb de enkel gechekt."], a:2,
+  fb:"Stam check + ’t kofschip → gecheckt."},
+ {q:"Welke zin is correct?",
+  o:["Dat is de mooiste goal wat ik ooit zag.","Dat is de mooiste goal dat ik ooit zag.","Dat is de mooiste goal die ik ooit zag.","Dat is de mooiste goal wie ik ooit zag."], a:2,
+  fb:"‘Goal’ is een de-woord: die."},
+ {q:"Waarom gebruiken coaches vaak een pseudo-inclusief ‘wij’?",
+  o:["Om kritiek te verzachten en het groepsgevoel te versterken.","Om te verbergen wie de fout maakte.","Omdat ‘jullie’ grammaticaal fout is.","Om te tonen dat de coach de baas is."], a:0,
+  fb:"‘We staan te ver van elkaar’ klinkt minder aanvallend en verbindt."},
+ {q:"Wanneer werkt een kort, scherp getimed bevel het best?",
+  o:["Tijdens een rustige videobespreking.","Bij het uitleggen van een nieuwe tactiek.","Tijdens snelle actie waarin timing alles bepaalt.","Na een teleurstellende wissel."], a:2,
+  fb:"Het register hangt af van de context: in volle actie is kort en direct functioneel."},
+ {q:"Wat maakt verbeterende feedback sterk?",
+  o:["Ze is kort en zegt wat de sporter als persoon fout doet.","Ze geeft een concrete tip, laat keuze, richt zich op gedrag en koppelt aan een haalbaar doel.","Ze komt altijd onmiddellijk en luid.","Ze vermijdt elke vorm van kritiek."], a:1,
+  fb:"Dat zijn de kenmerken van sterke verbeterende feedback."}
+];
+
+/* =====================================================================
+   ENGINE – De Taalkundige Arena
+   ===================================================================== */
+const KEY = "taalarena_sportcoaching_v1";
+function defState(){ return {station:0, txt:{}, ex:{}, disc:null, obs:[], obsCur:{counts:{}}, done:{}}; }
+let S = (function(){
+  try{ const r = localStorage.getItem(KEY); if(r){ const o = Object.assign(defState(), JSON.parse(r)); if(!o.obsCur || !o.obsCur.counts) o.obsCur = {counts:{}}; return o; } }catch(e){}
+  return defState();
+})();
+let saveTimer = null;
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} refreshProgress(); }
+function debSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(save, 350); }
+
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+function esc(s){ return String(s==null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function norm(s){ return String(s||"").normalize("NFC").toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g," ").replace(/^[\s.,!?;:]+|[\s.,!?;:]+$/g,"").trim(); }
+function wc(s){ const m = String(s||"").trim().match(/[A-Za-zÀ-ÿ0-9’'\-]+/g); return m ? m.length : 0; }
+function L(i){ return String.fromCharCode(65+i); }
+function exState(key, max){ if(!S.ex[key]) S.ex[key] = {ans:{}, checked:false, score:0}; S.ex[key].max = max; return S.ex[key]; }
+function maxOf(key){ return {mc1:MC1.length, match:TERMS.length, gap:GAP.length, t1:T1.length, t2:T2.length, t3:T3.length, t4:T4.length, c1:C1.length, c4:C4.length, exit:EXIT.length}[key]; }
+function seededShuffle(arr, seed){ const a = arr.slice(); let s = seed; for(let i=a.length-1; i>0; i--){ s = (s*9301 + 49297) % 233280; const j = Math.floor(s/233280*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+
+/* ---------- velden automatisch bewaren ---------- */
+function bindFields(root){
+  $$("[data-save]", root).forEach(el => {
+    if(el.dataset.bound) return; el.dataset.bound = "1";
+    const k = el.dataset.save;
+    if(el.type === "checkbox"){
+      el.checked = !!S.txt[k];
+      el.addEventListener("change", () => { S.txt[k] = el.checked; save(); });
+    } else {
+      if(S.txt[k] != null) el.value = S.txt[k];
+      const h = () => { S.txt[k] = el.value; onField(k); debSave(); };
+      el.addEventListener("input", h); el.addEventListener("change", () => { S.txt[k] = el.value; onField(k); save(); });
+    }
+  });
+}
+function onField(k){
+  if(k === "samenvatting") updSam();
+  if(k === "prep") runScanner();
+  if(/^w\d+_/.test(k)) updWeb();
+}
+function updSam(){
+  const n = wc(S.txt.samenvatting), c = $("#samCount");
+  c.textContent = n + " woorden" + (n<80 ? " · nog te kort" : n>120 ? " · te lang, schrap" : " · prima lengte");
+  c.className = "counter " + (n>=80 && n<=120 ? "ok" : "warn");
+}
+
+/* ---------- badges ---------- */
+function setBadge(key){
+  const b = $("#badge-"+key); if(!b) return;
+  const e = S.ex[key], m = maxOf(key);
+  if(key === "mc1" || key === "exit"){
+    b.textContent = e.checked ? `${e.score}/${m} ✔` : `${e.score}/${m} · ${Object.keys(e.ans).length} beantwoord`;
+  } else b.textContent = e.checked ? `${e.score}/${m} ✔` : `–/${m}`;
+  b.classList.toggle("ok", !!e.checked);
+}
+function footHTML(){ return `<div class="exfoot"><button type="button" class="btn chk">Controleer</button><span class="exmsg" aria-live="polite"></span></div>`; }
+function msg(el, t){ const m = $(".exmsg", el); if(m) m.textContent = t; }
+
+/* ---------- meerkeuze (directe feedback) ---------- */
+function renderMC(id, key, qs){
+  const el = $("#"+id), st = exState(key, qs.length);
+  el.innerHTML = qs.map((q,i) => `<div class="mcq" data-i="${i}"><p class="qtext"><span class="qnum">${i+1}</span>${esc(q.q)}</p>
+    <div class="opts">${q.o.map((o,j) => `<button type="button" class="opt" data-i="${i}" data-j="${j}">${L(j)}. ${esc(o)}</button>`).join("")}</div>
+    <div class="fb" aria-live="polite"></div></div>`).join("");
+  el.addEventListener("click", e => {
+    const b = e.target.closest(".opt"); if(!b) return;
+    const i = +b.dataset.i, j = +b.dataset.j;
+    if(st.ans[i] !== undefined) return;
+    st.ans[i] = j;
+    st.score = qs.reduce((s,q,k) => s + (st.ans[k] === q.a ? 1 : 0), 0);
+    st.checked = Object.keys(st.ans).length === qs.length;
+    save(); paintMC(el, key, qs);
+  });
+  paintMC(el, key, qs);
+}
+function paintMC(el, key, qs){
+  const st = S.ex[key];
+  $$(".mcq", el).forEach(box => {
+    const i = +box.dataset.i, q = qs[i], a = st.ans[i];
+    if(a === undefined) return;
+    $$(".opt", box).forEach(b => { const j = +b.dataset.j; b.disabled = true; if(j === q.a) b.classList.add("right"); else if(j === a) b.classList.add("wrong"); });
+    const ok = a === q.a, fb = $(".fb", box);
+    fb.className = "fb " + (ok ? "ok" : "no");
+    fb.innerHTML = `<b>${ok ? "Juist!" : "Helaas. Het juiste antwoord is " + L(q.a) + "."}</b><span class="why">${esc(q.fb)}</span>`;
+  });
+  setBadge(key);
+}
+
+/* ---------- invuloefening (getypt) ---------- */
+function isOK(it, v){ return it.a.map(norm).includes(norm(v)); }
+function renderGap(id, key, items){
+  const el = $("#"+id), st = exState(key, items.length);
+  el.innerHTML = `<ol class="items">${items.map((it,i) => { const p = it.s.split("___");
+    return `<li data-i="${i}">${esc(p[0])}<input type="text" class="gapin" data-i="${i}" aria-label="Invulplek ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false">${esc(p[1]||"")}${it.h ? ` <span class="hint">(${esc(it.h)})</span>` : ""}<span class="sol"></span></li>`; }).join("")}</ol>` + footHTML();
+  $$(".gapin", el).forEach(inp => { const i = +inp.dataset.i; if(st.ans[i] != null) inp.value = st.ans[i];
+    inp.addEventListener("input", () => { st.ans[i] = inp.value; debSave(); }); });
+  $(".chk", el).addEventListener("click", () => {
+    if(st.checked) return;
+    if(items.some((_,i) => !norm(st.ans[i]))){ msg(el, "Vul eerst alle open plekken in."); return; }
+    st.score = items.reduce((s,it,i) => s + (isOK(it, st.ans[i]) ? 1 : 0), 0); st.checked = true;
+    save(); paintGap(el, key, items);
+  });
+  paintGap(el, key, items);
+}
+function paintGap(el, key, items){
+  const st = S.ex[key];
+  if(st.checked){
+    $$("li[data-i]", el).forEach(li => {
+      const i = +li.dataset.i, it = items[i], inp = $(".gapin", li), ok = isOK(it, st.ans[i]);
+      inp.disabled = true; inp.classList.add(ok ? "right" : "wrong");
+      const sol = $(".sol", li); sol.className = "sol " + (ok ? "ok" : "no");
+      sol.textContent = (ok ? "✔ " : "✘ Juist: " + it.a.join(" / ") + ". ") + (it.why || "");
+    });
+    $(".chk", el).disabled = true; msg(el, `Score: ${st.score}/${items.length}`);
+  }
+  setBadge(key);
+}
+
+/* ---------- keuzeknoppen ---------- */
+function renderChoice(id, key, items){
+  const el = $("#"+id), st = exState(key, items.length);
+  el.innerHTML = `<ol class="items">${items.map((it,i) => `<li data-i="${i}"><div>${esc(it.s)}</div>
+    <div class="choices">${it.o.map(o => `<button type="button" class="choice" data-i="${i}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+    <span class="sol"></span></li>`).join("")}</ol>` + footHTML();
+  el.addEventListener("click", e => {
+    const b = e.target.closest(".choice"); if(!b || st.checked) return;
+    st.ans[+b.dataset.i] = b.dataset.v; debSave(); paintChoice(el, key, items);
+  });
+  $(".chk", el).addEventListener("click", () => {
+    if(st.checked) return;
+    if(items.some((_,i) => st.ans[i] == null)){ msg(el, "Maak eerst bij elke zin een keuze."); return; }
+    st.score = items.reduce((s,it,i) => s + (it.a.includes(st.ans[i]) ? 1 : 0), 0); st.checked = true;
+    save(); paintChoice(el, key, items);
+  });
+  paintChoice(el, key, items);
+}
+function paintChoice(el, key, items){
+  const st = S.ex[key];
+  $$("li[data-i]", el).forEach(li => {
+    const i = +li.dataset.i, it = items[i], v = st.ans[i];
+    $$(".choice", li).forEach(b => {
+      b.classList.toggle("sel", b.dataset.v === v && !st.checked);
+      if(st.checked){
+        b.disabled = true;
+        if(b.dataset.v === v) b.classList.add(it.a.includes(v) ? "right" : "wrong");
+        else if(!it.a.includes(v) && b.dataset.v === it.a[0]) b.classList.add("right");
+      }
+    });
+    if(st.checked){
+      const ok = it.a.includes(v), sol = $(".sol", li);
+      sol.className = "sol " + (ok ? "ok" : "no");
+      let t = ok ? "✔ " : "✘ Juist: " + it.a.join(" of ") + ". ";
+      if(ok && it.best && v !== it.best) t = "✔ Correct, maar ‘" + it.best + "’ is de voorkeur. ";
+      sol.textContent = t + (it.why || "");
+    }
+  });
+  if(st.checked){ $(".chk", el).disabled = true; msg(el, `Score: ${st.score}/${items.length}`); }
+  setBadge(key);
+}
+
+/* ---------- matching (keuzelijst) ---------- */
+function renderMatch(id, key, items, lk, rk){
+  const el = $("#"+id), st = exState(key, items.length);
+  const opts = seededShuffle(items.map(x => x[rk]), key.length*17 + items.length);
+  el.innerHTML = items.map((it,i) => `<div class="matchrow c-item" data-i="${i}"><div class="left">${i+1}. ${esc(it[lk])}</div>
+    <div><select data-i="${i}" aria-label="Kies bij: ${esc(it[lk])}"><option value="">— kies —</option>${opts.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select><span class="sol"></span></div></div>`).join("") + footHTML();
+  $$("select", el).forEach(sel => { const i = +sel.dataset.i; if(st.ans[i]) sel.value = st.ans[i];
+    sel.addEventListener("change", () => { st.ans[i] = sel.value; debSave(); }); });
+  $(".chk", el).addEventListener("click", () => {
+    if(st.checked) return;
+    if(items.some((_,i) => !st.ans[i])){ msg(el, "Maak eerst bij elk item een keuze."); return; }
+    st.score = items.reduce((s,it,i) => s + (st.ans[i] === it[rk] ? 1 : 0), 0); st.checked = true;
+    save(); paintMatch(el, key, items, rk);
+  });
+  paintMatch(el, key, items, rk);
+}
+function paintMatch(el, key, items, rk){
+  const st = S.ex[key];
+  if(st.checked){
+    $$(".matchrow", el).forEach(row => {
+      const i = +row.dataset.i, it = items[i], ok = st.ans[i] === it[rk], sel = $("select", row);
+      sel.disabled = true; sel.classList.add(ok ? "right" : "wrong");
+      const sol = $(".sol", row); sol.className = "sol " + (ok ? "ok" : "no");
+      sol.textContent = ok ? "✔ Juist" : "✘ Juist: " + it[rk];
+    });
+    $(".chk", el).disabled = true; msg(el, `Score: ${st.score}/${items.length}`);
+  }
+  setBadge(key);
+}
+
+/* ---------- spelerskaarten ---------- */
+function renderFlips(){
+  $("#flips").innerHTML = TERMS.map(t => `<button type="button" class="flip" aria-label="Spelerskaart ${esc(t.t)}, tik om te draaien">
+    <div class="flip-inner"><div class="face front">${esc(t.t)}<small>tik om te draaien</small></div>
+    <div class="face back"><div><b>${esc(t.d)}</b><br><i>${esc(t.e)}</i></div></div></div></button>`).join("");
+  $("#flips").addEventListener("click", e => { const f = e.target.closest(".flip"); if(f) f.classList.toggle("on"); });
+}
+
+/* ---------- webquest ---------- */
+function renderWeb(){
+  $("#web").innerHTML = WEB.map(w => `<div class="webcard" id="wc-${w.id}">
+    <div class="org">${esc(w.org)}<span class="tag">${w.kind === "taal" ? "taal" : "coachen"}</span>${w.ch ? '<span class="tag ch">uitdaging</span>' : ""}</div>
+    <h4>${esc(w.t)}</h4>
+    <div class="zoek"><b>Zoek:</b> ${esc(w.zoek)}</div>
+    <a class="golink" href="${w.url}" target="_blank" rel="noopener noreferrer">Open de site ↗</a>
+    ${w.extra ? `<a href="${w.extra.url}" target="_blank" rel="noopener noreferrer" style="font-size:.9rem;margin-left:8px">${esc(w.extra.t)} ↗</a>` : ""}
+    <label class="f" for="${w.id}_tip1">Tip of kenmerk 1</label><input type="text" id="${w.id}_tip1" data-save="${w.id}_tip1">
+    <label class="f" for="${w.id}_tip2">Tip of kenmerk 2</label><input type="text" id="${w.id}_tip2" data-save="${w.id}_tip2">
+    <div class="grid2"><div><label class="f" for="${w.id}_maker">Wie maakt deze bron?</label><select id="${w.id}_maker" data-save="${w.id}_maker">${MAKERS.map((m,i) => `<option value="${i ? esc(m) : ""}">${esc(m)}</option>`).join("")}</select></div>
+    <div><label class="f" for="${w.id}_betr">Betrouwbaar en bruikbaar? Waarom?</label><input type="text" id="${w.id}_betr" data-save="${w.id}_betr"></div></div>
+  </div>`).join("");
+}
+function webDone(){ return WEB.filter(w => (S.txt[w.id+"_tip1"]||"").trim().length > 2 && (S.txt[w.id+"_tip2"]||"").trim().length > 2); }
+function updWeb(){
+  const d = webDone();
+  WEB.forEach(w => { const c = $("#wc-"+w.id); if(c) c.classList.toggle("done", d.includes(w)); });
+  const taal = d.filter(w => w.kind === "taal").length, coach = d.filter(w => w.kind === "coach").length;
+  const ok = d.length >= 4 && taal >= 2 && coach >= 2, n = $("#webstatus");
+  n.className = "note " + (ok ? "n" : "o");
+  n.innerHTML = ok ? `✔ ${d.length} sites uitgewerkt (${taal} over taal, ${coach} over coachen). Sterk scoutingswerk!`
+                   : `${d.length} van de minimaal 4 sites uitgewerkt · taal: ${Math.min(taal,2)}/2 · coachen: ${Math.min(coach,2)}/2`;
+}
+
+/* ---------- arena ---------- */
+function renderDiscs(){
+  $("#discs").innerHTML = DISC.map((d,i) => `<button type="button" class="disc${S.disc === d.id ? " sel" : ""}" data-id="${d.id}" aria-pressed="${S.disc === d.id}">
+    <div class="top"><small>Discipline ${i+1}</small><span>${esc(d.t)}</span></div>
+    <div class="body">${esc(d.tease)}</div>
+    <div class="meta">${d.pills.map((p,k) => `<span class="pill${k === 0 ? " o" : ""}">${esc(p)}</span>`).join("")}</div></button>`).join("");
+}
+function chooseDisc(id){
+  if(S.disc && S.disc !== id && wc(S.txt.prep) > 20 && !confirm("Je kiest een andere discipline. Je voorbereiding blijft staan. Past ze nog bij je nieuwe keuze?")) return;
+  S.disc = id; save(); renderDiscs(); renderDetail();
+  $("#discDetail").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function renderDetail(){
+  const box = $("#discDetail"), d = DISC.find(x => x.id === S.disc);
+  if(!d){ box.innerHTML = `<div class="note n" style="margin-top:22px">Kies hierboven een discipline. Daarna verschijnen de opdracht, je voorbereidingsfiche en de taalscanner.</div>`; return; }
+  const idx = DISC.indexOf(d) + 1;
+  box.innerHTML = `
+  <div class="card tape"><span class="lbl o">Discipline ${idx}</span><h3>${esc(d.t)}</h3><p>${esc(d.situatie)}</p>
+    <div class="grid3"><div><span class="lbl">Jouw rol</span><p>${esc(d.rol)}</p></div><div><span class="lbl">Doelpubliek</span><p>${esc(d.publiek)}</p></div><div><span class="lbl">Register</span><p>${esc(d.register)}</p></div></div>
+    <div class="grid2">
+      <div><h4>Taalbouwstenen</h4><div class="checks">${d.bouw.map((b,i) => `<label><input type="checkbox" data-save="${d.id}_b${i}">${esc(b)}</label>`).join("")}</div></div>
+      <div><h4>Literatuurmissie</h4><div class="checks">${d.missie.map((b,i) => `<label><input type="checkbox" data-save="${d.id}_m${i}">${esc(b)}</label>`).join("")}</div><p class="muted" style="margin-top:6px">Steun: ${esc(d.link)}</p></div>
+    </div>
+    <h4 style="margin-top:12px">Wat lever je in?</h4><ul>${d.product.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+    <p><b>Duur:</b> ${esc(d.duur)} · <b>Materiaal:</b> ${esc(d.materiaal)}</p>
+    ${d.veilig ? `<div class="note o"><b>Spelregels en veiligheid:</b> ${esc(d.veilig)}</div>` : ""}
+  </div>
+  <div class="card"><h3>Voorbereidingsfiche</h3>
+    <div class="grid2">
+      <div><label class="f" for="f_situatie">De situatie in mijn eigen woorden</label><textarea id="f_situatie" data-save="f_situatie" style="min-height:80px"></textarea></div>
+      <div><label class="f" for="f_doel">Wat wil ik bereiken bij mijn publiek?</label><textarea id="f_doel" data-save="f_doel" style="min-height:80px"></textarea></div>
+    </div>
+    <div class="grid2">
+      <div><label class="f" for="f_register">Welk register kies ik?</label><select id="f_register" data-save="f_register"><option value="">— kies —</option><option>Formeel (u-vorm, met afstand)</option><option>Informeel maar correct (jij-vorm, standaardtaal)</option><option>Ik wissel bewust van register</option></select></div>
+      <div><label class="f" for="f_samen">Met wie werk ik samen? (duo, trio, spotter)</label><input type="text" id="f_samen" data-save="f_samen"></div>
+    </div>
+    <label class="f" for="prep" style="font-size:1.15rem;margin-top:20px">Vraag 1 · Plaats hier je volledig uitgeschreven voorbereiding.</label>
+    <p class="muted">Bij een improvisatie (zoals de Blinde Hindernisbaan) schrijf je een volledig draaiboek; bij een speech of chat de volledige tekst. Volg de structuur van ‘Wat lever je in?’.</p>
+    <textarea id="prep" class="big" data-save="prep" placeholder="${esc(d.ph)}"></textarea>
+    <div class="counter" id="prepCount">0 woorden</div>
+  </div>
+  <div class="card navy-shadow"><div class="ex-head"><h3>Taalscanner</h3><span class="badge">live</span></div>
+    <p class="muted">De scanner telt automatisch enkele taalkenmerken in je voorbereiding. Hij is een hulpmiddel en geen verbetersleutel: controleer altijd zelf!</p>
+    <div class="grid2"><div class="statbox" id="scanBars"></div><div class="statbox"><h4>Aandachtspunten</h4><ul class="warnlist" id="scanWarn"></ul></div></div>
+  </div>`;
+  bindFields(box); runScanner();
+}
+const PROVERBS = [/aanhouder wint/i, /addertje onder het gras/i, /andere boeg/i, /deur in huis/i, /niet waagt/i, /kat uit de boom/i, /eendracht maakt macht/i, /oefening baart kunst/i];
+function runScanner(){
+  const t = S.txt.prep || "";
+  const pc = $("#prepCount");
+  if(pc){ const n = wc(t); pc.textContent = n + " woorden" + (n < 80 ? " · minimaal 80" : ""); pc.className = "counter " + (n >= 80 ? "ok" : "warn"); }
+  const bars = $("#scanBars"); if(!bars) return;
+  const sentences = (t.match(/[^.!?\n]+[.!?]+/g) || []).map(s => s.trim());
+  const cnt = re => (t.match(re) || []).length;
+  const bevel = sentences.filter(s => /!$/.test(s)).length;
+  const vragen = sentences.filter(s => /\?$/.test(s));
+  const open = vragen.filter(s => /^[^A-Za-zÀ-ÿ]*(wat|hoe|waarom|welke|welk|wanneer|waar|wie|waarover|waarmee|waardoor|waaraan)\b/i.test(s)).length;
+  const wij = cnt(/\b(we|wij|ons|onze)\b/gi), u = cnt(/\bu\b/gi), wees = cnt(/\bwees\b/gi);
+  const spreek = PROVERBS.filter(r => r.test(t)).length, n = wc(t);
+  const rows = [["Bevelen / uitroepen", bevel, 10], ["Open vragen", open, 5], ["Wij-taal", wij, 10], ["U-vormen", u, 8], ["‘Wees’", wees, 4], ["Spreekwoorden", spreek, 3], ["Woorden", n, 350]];
+  bars.innerHTML = "<h4>Stat box</h4>" + rows.map(r => `<div class="sb-row"><span>${r[0]}</span><div class="sb-bar"><div style="width:${Math.min(100, r[1]/r[2]*100)}%"></div></div><b>${r[1]}</b></div>`).join("");
+  const w = [];
+  const ben = sentences.filter(s => !/\?$/.test(s) && /^[^A-Za-zÀ-ÿ]*ben\s+(?!ik\b|je\b|jij\b|u\b|jullie\b|we\b|wij\b)/i.test(s));
+  if(ben.length) w.push(["no", `‘${ben[0].length>40?ben[0].slice(0,40)+'…':ben[0]}’: is dat een bevel? Gebruik dan ‘Wees …’, nooit ‘Ben …’.`]);
+  const tImp = sentences.filter(s => /!$/.test(s) && /^[^A-Za-zÀ-ÿ]*(wordt|loopt|blijft|houdt|vindt|speelt|neemt|kijkt|staat|gaat|komt|denkt|zet|duwt)\b(?!\s+(u|je|jij|hij|zij|ze|het|we|jullie)\b)/i.test(s));
+  if(tImp.length) w.push(["no", `Let op de -t in ‘${tImp[0].slice(0,40)}’: een bevel zonder ‘u’ als onderwerp is alleen de stam.`]);
+  const deWat = t.match(/\bde\s+[A-Za-zÀ-ÿ]+ste\s+[A-Za-zÀ-ÿ]+\s+wat\b/i);
+  if(deWat) w.push(["no", `Controleer ‘${deWat[0]}’: verwijs je naar een de-woord? Dan wordt het ‘die’.`]);
+  const moet = cnt(/\b(je|jij|jullie)\s+moet(en)?\b|\bmoet(en)?\s+(je|jij|jullie)\b/gi);
+  if(moet >= 2) w.push(["no", `${moet}× ‘je moet / jullie moeten’. Klinkt dat controlerend? Probeer ‘je kunt’, een rationale of een keuze.`]);
+  if(/chooken/i.test(t)) w.push(["no", "Schrijf ‘choken’, niet ‘chooken’."]);
+  if(/\bge[a-z]+(ckd|cked|ked)\b/i.test(t)) w.push(["no", "Controleer je Engelse werkwoorden: het voltooid deelwoord eindigt hier op -t (gecheckt, geblockt)."]);
+  if(vragen.length > 0 && open === 0) w.push(["no", "Je stelt alleen gesloten vragen. Voeg een open vraag toe (wat, hoe, welke …)."]);
+  if(n >= 40){
+    if(spreek) w.push(["ok", "✔ Spreekwoord gevonden."]);
+    if(wij) w.push(["ok", "✔ Wij-taal gevonden."]);
+    if(open) w.push(["ok", "✔ Open vraag gevonden."]);
+    if(wees) w.push(["ok", "✔ ‘Wees’ correct gebruikt."]);
+  }
+  if(!w.length) w.push(["", "Begin te schrijven: hier verschijnen tips over je taalgebruik."]);
+  $("#scanWarn").innerHTML = w.map(x => `<li class="${x[0]}">${esc(x[1])}</li>`).join("");
+}
+function rubricHTML(){
+  return `<table class="rubric"><thead><tr><th>Criterium</th>${RUBRIC.levels.map(l => `<th>${esc(l)}</th>`).join("")}</tr></thead>
+  <tbody>${RUBRIC.rows.map(r => `<tr><th>${esc(r.c)}</th>${r.d.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+/* ---------- observatie / turflijst ---------- */
+function initTally(){
+  $("#obsDisc").innerHTML = `<option value="">— kies —</option>` + DISC.map(d => `<option value="${esc(d.t)}">${esc(d.t)}</option>`).join("");
+  $("#tally").innerHTML = TALLY.map((c,i) => `<div class="tcell"><span>${esc(c)}</span><b id="tc${i}">0</b>
+    <div class="tb"><button type="button" data-t="${i}" data-d="-1" aria-label="${esc(c)}: min één">−</button><button type="button" class="plus" data-t="${i}" data-d="1" aria-label="${esc(c)}: plus één">+</button></div></div>`).join("");
+  $("#tally").addEventListener("click", e => {
+    const b = e.target.closest("button[data-t]"); if(!b) return;
+    const i = +b.dataset.t; S.obsCur.counts[i] = Math.max(0, (S.obsCur.counts[i]||0) + (+b.dataset.d));
+    $("#tc"+i).textContent = S.obsCur.counts[i]; debSave();
+  });
+  ["obsNaam","obsDisc","obsTop","obsTip"].forEach(id => {
+    const el = $("#"+id), h = () => { S.obsCur[id] = el.value; debSave(); };
+    el.addEventListener("input", h); el.addEventListener("change", h);
+  });
+  $("#obsSave").addEventListener("click", () => {
+    if(!(S.obsCur.obsNaam||"").trim()){ $("#obsMsg").textContent = "Vul de naam van de presentator in."; return; }
+    S.obs.push({naam:S.obsCur.obsNaam, disc:S.obsCur.obsDisc||"", counts:TALLY.map((_,i) => S.obsCur.counts[i]||0), top:S.obsCur.obsTop||"", tip:S.obsCur.obsTip||""});
+    S.obsCur = {counts:{}}; save(); paintTally(); renderObsList();
+    $("#obsMsg").textContent = "✔ Observatie bewaard. Klaar voor de volgende presentator.";
+  });
+  $("#obsList").addEventListener("click", e => {
+    const b = e.target.closest("[data-del]"); if(!b) return;
+    if(confirm("Deze observatie verwijderen?")){ S.obs.splice(+b.dataset.del, 1); save(); renderObsList(); }
+  });
+  paintTally();
+}
+function paintTally(){
+  TALLY.forEach((_,i) => { $("#tc"+i).textContent = S.obsCur.counts[i] || 0; });
+  ["obsNaam","obsDisc","obsTop","obsTip"].forEach(id => { $("#"+id).value = S.obsCur[id] || ""; });
+}
+function renderObsList(){
+  $("#obsList").innerHTML = S.obs.length ? `<h4 style="margin-top:16px">Mijn observaties (${S.obs.length})</h4>` + S.obs.map((o,k) => `<div class="o">
+    <b>${esc(o.naam)}</b>${o.disc ? " · " + esc(o.disc) : ""}<br>${TALLY.map((c,i) => `${esc(c)}: <b>${o.counts[i]}</b>`).join(" · ")}<br>
+    <b>Top:</b> ${esc(o.top) || "—"}<br><b>Tip:</b> ${esc(o.tip) || "—"}
+    <button type="button" class="btn sm light" data-del="${k}" style="margin-left:8px">Verwijder</button></div>`).join("") : "";
+}
+
+/* ---------- voortgang ---------- */
+function filled(k, m){ return (S.txt[k]||"").trim().length >= (m||8); }
+function exDone(k){ return !!(S.ex[k] && S.ex[k].checked); }
+function webOK(){ const d = webDone(); return d.length >= 4 && d.filter(w => w.kind === "taal").length >= 2 && d.filter(w => w.kind === "coach").length >= 2; }
+function stationDone(n){
+  switch(n){
+    case 0: return filled("naam",2) && filled("klas",1);
+    case 1: return exDone("mc1") && wc(S.txt.samenvatting) >= 60;
+    case 2: return exDone("match") && exDone("gap");
+    case 3: return ["t1","t2","t3","t4"].every(exDone);
+    case 4: return exDone("c1") && exDone("c4") && ["c2_1","c2_2","c2_3","c3_1","c3_2","c5_standpunt","c5_arg1","c5_arg2","c5_tegen"].every(k => filled(k));
+    case 5: return webOK();
+    case 6: return !!S.disc && wc(S.txt.prep) >= 80;
+    case 7: return exDone("exit") && filled("exitzin",5);
+    case 8: return [0,1,2,3,4,5,6,7].every(stationDone);
+  }
+  return false;
+}
+function units(){
+  const wd = webDone().length;
+  return [filled("naam",2) && filled("klas",1), ...SCORED.map(s => exDone(s.key)), wc(S.txt.samenvatting) >= 60,
+    filled("c2_1"), filled("c2_2"), filled("c2_3"), filled("c3_1"), filled("c3_2"),
+    filled("c5_standpunt"), filled("c5_arg1"), filled("c5_arg2"), filled("c5_tegen"),
+    wd >= 1, wd >= 2, wd >= 3, webOK(), !!S.disc, wc(S.txt.prep) >= 80, filled("exitzin",5)];
+}
+function pctDone(){ const u = units(); return Math.round(u.filter(Boolean).length / u.length * 100); }
+function refreshProgress(){
+  const p = pctDone();
+  $("#pct").textContent = p + "%"; $("#progbar").style.width = p + "%";
+  $$(".seg").forEach(b => { const n = +b.dataset.go; b.classList.toggle("done", stationDone(n)); b.classList.toggle("active", n === S.station); });
+  goalCheck();
+}
+function goalCheck(){
+  for(let n=0; n<=8; n++){
+    if(stationDone(n) && !S.done[n]){ S.done[n] = true; toast(n); try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+  }
+}
+let toastT;
+function toast(n){
+  const el = $("#toast");
+  el.innerHTML = n === 8 ? "Eindsignaal!<small>Alle stations voltooid · exporteer je pdf</small>" : `Doelpunt!<small>Station ${n} · ${STATIONS[n].s} voltooid</small>`;
+  el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+/* ---------- navigatie ---------- */
+function renderBoard(){
+  $("#board").innerHTML = STATIONS.map(s => `<button type="button" class="seg" data-go="${s.n}" title="Station ${s.n}: ${s.s}"><i>${s.n}</i><em>${s.s}</em></button>`).join("");
+}
+function go(n){
+  n = Math.max(0, Math.min(8, n|0)); S.station = n;
+  $$(".station").forEach(x => x.classList.toggle("show", x.id === "st"+n));
+  if(n === 8) renderEnd();
+  save(); window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---------- eindstand ---------- */
+function scoreTotals(){
+  let tot = 0, max = 0;
+  SCORED.forEach(s => { const m = maxOf(s.key); max += m; if(exDone(s.key)) tot += S.ex[s.key].score; });
+  return {tot, max};
+}
+function openTasks(){
+  const d = S.disc ? DISC.find(x => x.id === S.disc) : null;
+  return [
+    ["Samenvatting (80–120 woorden)", wc(S.txt.samenvatting) >= 60, wc(S.txt.samenvatting) + " woorden"],
+    ["Van gesloten naar open vraag", ["c2_1","c2_2","c2_3"].every(k => filled(k)), ""],
+    ["Feedback herschrijven", ["c3_1","c3_2"].every(k => filled(k)), ""],
+    ["Debat: drill sergeant-stijl", ["c5_standpunt","c5_arg1","c5_arg2","c5_tegen"].every(k => filled(k)), ""],
+    ["Webquest", webOK(), webDone().length + " sites"],
+    ["Arena: voorbereiding", stationDone(6), d ? d.t + " · " + wc(S.txt.prep) + " woorden" : "nog geen discipline gekozen"],
+    ["Observaties van klasgenoten", S.obs.length > 0, S.obs.length + " bewaard"],
+    ["Exit ticket: één zin", filled("exitzin",5), ""]
+  ];
+}
+function renderEnd(){
+  const {tot, max} = scoreTotals();
+  const rows = SCORED.map(s => { const m = maxOf(s.key), sc = exDone(s.key) ? S.ex[s.key].score : null;
+    return `<tr><td>${esc(s.label)}</td><td>Station ${s.st}</td><td style="width:28%"><div class="minibar"><div style="width:${sc == null ? 0 : sc/m*100}%"></div></div></td><td class="num">${sc == null ? "–" : sc}/${m}</td></tr>`; }).join("");
+  $("#scoretable").innerHTML = `<table class="scoretable"><thead><tr><th>Oefening</th><th>Station</th><th>Score</th><th style="text-align:right">Punten</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="3">Totaal</td><td class="num">${tot}/${max}</td></tr></tfoot></table>`;
+  const checked = SCORED.filter(s => exDone(s.key)).length;
+  $("#bigscore").innerHTML = `<div class="stat"><b>${tot}/${max}</b><span>punten op de oefeningen</span></div>
+    <div class="stat"><b>${max ? Math.round(tot/max*100) : 0}%</b><span>scorepercentage</span></div>
+    <div class="stat"><b>${checked}/${SCORED.length}</b><span>oefeningen gecontroleerd</span></div>
+    <div class="stat"><b>${pctDone()}%</b><span>van het traject afgewerkt</span></div>`;
+  $("#openstatus").innerHTML = `<table class="scoretable"><tbody>${openTasks().map(o => `<tr><td>${esc(o[0])}</td><td class="muted">${esc(o[2])}</td><td class="num" style="color:${o[1] ? "var(--green)" : "var(--orange)"}">${o[1] ? "✔ klaar" : "nog open"}</td></tr>`).join("")}</tbody></table>`;
+}
+
+/* ---------- pdf-rapport ---------- */
+function buildReport(){
+  const t = S.txt, A = s => `<div class="ans">${esc((s||"").trim() || "—")}</div>`;
+  const date = new Date().toLocaleDateString("nl-BE", {day:"numeric", month:"long", year:"numeric"});
+  const {tot, max} = scoreTotals();
+  const mcT = (key, qs) => { const e = S.ex[key] || {ans:{}};
+    return `<table><tr><th>#</th><th>Vraag</th><th>Jouw antwoord</th><th>Sleutel</th></tr>${qs.map((q,i) => { const a = e.ans[i];
+      return `<tr><td>${i+1}</td><td>${esc(q.q)}</td><td class="${a == null ? "" : a === q.a ? "ok" : "no"}">${a == null ? "—" : L(a) + ". " + esc(q.o[a])}</td><td>${L(q.a)}</td></tr>`; }).join("")}</table>`; };
+  const itT = (key, items, disp, corr, okf) => { const e = S.ex[key] || {ans:{}};
+    return `<p>Score: ${exDone(key) ? e.score + "/" + items.length : "niet gecontroleerd"}</p><table><tr><th>#</th><th>Item</th><th>Jouw antwoord</th><th>Juist</th></tr>${items.map((it,i) => { const v = e.ans[i], empty = v == null || v === "";
+      return `<tr><td>${i+1}</td><td>${esc(disp(it))}</td><td class="${empty ? "" : okf(it,v) ? "ok" : "no"}">${empty ? "—" : esc(v)}</td><td>${esc(corr(it))}</td></tr>`; }).join("")}</table>`; };
+  const chk = keys => keys.map(([k,l]) => `${t[k] ? "☑" : "☐"} ${esc(l)}`).join("<br>");
+  const d = S.disc ? DISC.find(x => x.id === S.disc) : null;
+  const web = webDone().concat(WEB.filter(w => !webDone().includes(w) && (t[w.id+"_tip1"]||t[w.id+"_betr"])));
+  return `
+  <div class="rhead"><div><h1>De Taalkundige Arena</h1><div>Taal en communicatie in sportcoaching · 3de graad Nederlands</div></div>
+    <div style="text-align:right"><b>${esc(t.naam || "—")}</b><br>Klas: ${esc(t.klas || "—")}<br>${date}</div></div>
+  <h2>Scorebord</h2>
+  <table><tr><th>Oefening</th><th>Punten</th></tr>${SCORED.map(s => `<tr><td>${esc(s.label)}</td><td>${exDone(s.key) ? S.ex[s.key].score : "–"}/${maxOf(s.key)}</td></tr>`).join("")}
+  <tr><th>Totaal</th><th>${tot}/${max}</th></tr></table>
+  <p>Traject afgewerkt: ${pctDone()}%</p>
+  <table><tr><th>Opdracht zonder punten</th><th>Status</th></tr>${openTasks().map(o => `<tr><td>${esc(o[0])}</td><td>${o[1] ? "klaar" : "nog open"} ${o[2] ? "· " + esc(o[2]) : ""}</td></tr>`).join("")}</table>
+
+  <h2>Station 1 · Scouting</h2><h3>Meerkeuzevragen bij de leestekst</h3>${mcT("mc1", MC1)}
+  <h3>Samenvatting (${wc(t.samenvatting)} woorden)</h3>${A(t.samenvatting)}
+  <p>${chk([["sam_c1","Hoofdgedachte in de eerste zin"],["sam_c2","Minstens drie hoofdpunten"],["sam_c3","Eigen woorden"],["sam_c4","Signaalwoorden"],["sam_c5","80–120 woorden"]])}</p>
+
+  <h2>Station 2 · Vakjargon</h2><h3>Matching</h3>${itT("match", TERMS, it => it.t, it => it.d, (it,v) => v === it.d)}
+  <h3>Gap fill</h3>${itT("gap", GAP, it => it.s, it => it.a[0], (it,v) => isOK(it,v))}
+
+  <h2>Station 3 · Tactiekbord</h2>
+  <h3>Tactiek 1 · Gebiedende wijs</h3>${itT("t1", T1, it => it.s + " (" + it.h + ")", it => it.a.join(" / "), (it,v) => isOK(it,v))}
+  <h3>Tactiek 2 · Engelse werkwoorden</h3>${itT("t2", T2, it => it.s + " (" + it.h + ")", it => it.a.join(" / "), (it,v) => isOK(it,v))}
+  <h3>Tactiek 3 · Dat, wat of die</h3>${itT("t3", T3, it => it.s, it => it.a.join(" / "), (it,v) => it.a.includes(v))}
+  <h3>Tactiek 4 · Spreekwoorden</h3>${itT("t4", T4, it => it.l, it => it.r, (it,v) => v === it.r)}
+
+  <h2>Station 4 · Coachlab</h2>
+  <h3>A · Controlerend of autonomie-ondersteunend</h3>${itT("c1", C1, it => it.s, it => it.a[0], (it,v) => it.a.includes(v))}
+  <h3>B · Van gesloten naar open vraag</h3>
+  <p>1. ‘Was dat een goede pass?’</p>${A(t.c2_1)}<p>2. ‘Begrijp je de nieuwe opstelling?’</p>${A(t.c2_2)}<p>3. ‘Was je moe in de tweede helft?’</p>${A(t.c2_3)}
+  <h3>C · Feedback herschrijven</h3>
+  <p>1. ‘Je bent echt een ramp in de verdediging. Je moet beter opletten!’</p>${A(t.c3_1)}
+  <p>2. ‘Waarom mis je altijd die vrije worpen? Dat is toch niet moeilijk.’</p>${A(t.c3_2)}
+  <p>${chk([["c3k1","empathische houding"],["c3k2","respectvolle toon"],["c3k3","keuze uit oplossingen"],["c3k4","concrete verbetertip"],["c3k5","duidelijk, haalbaar doel"],["c3k6","focus op gedrag"]])}</p>
+  <h3>D · Registerkompas</h3>${itT("c4", C4, it => it.s, it => it.a[0], (it,v) => it.a.includes(v))}
+  <h3>E · Debat: is een drill sergeant-stijl ooit verantwoord?</h3>
+  <p><b>Standpunt</b></p>${A(t.c5_standpunt)}<p><b>Argument 1</b></p>${A(t.c5_arg1)}<p><b>Argument 2</b></p>${A(t.c5_arg2)}
+  <p><b>Tegenargument en weerlegging</b></p>${A(t.c5_tegen)}<p><b>Besluit</b></p>${A(t.c5_besluit)}
+
+  <h2>Station 5 · Webquest</h2>
+  ${web.length ? `<table><tr><th>Bron</th><th>Tip 1</th><th>Tip 2</th><th>Maker</th><th>Betrouwbaarheid</th></tr>${web.map(w => `<tr><td>${esc(w.t)}<br><small>${esc(w.url)}</small></td><td>${esc(t[w.id+"_tip1"]||"—")}</td><td>${esc(t[w.id+"_tip2"]||"—")}</td><td>${esc(t[w.id+"_maker"]||"—")}</td><td>${esc(t[w.id+"_betr"]||"—")}</td></tr>`).join("")}</table>` : "<p>Nog geen sites uitgewerkt.</p>"}
+
+  <h2>Station 6 · De Arena</h2>
+  ${d ? `<h3>Gekozen discipline: ${esc(d.t)}</h3>
+    <p><b>Situatie in eigen woorden</b></p>${A(t.f_situatie)}<p><b>Doel bij het publiek</b></p>${A(t.f_doel)}
+    <p><b>Register:</b> ${esc(t.f_register || "—")} · <b>Samenwerking:</b> ${esc(t.f_samen || "—")}</p>
+    <p><b>Taalbouwstenen</b><br>${chk(d.bouw.map((b,i) => [d.id+"_b"+i, b]))}</p>
+    <p><b>Literatuurmissie</b><br>${chk(d.missie.map((b,i) => [d.id+"_m"+i, b]))}</p>
+    <h3>Vraag 1 · Volledig uitgeschreven voorbereiding (${wc(t.prep)} woorden)</h3>${A(t.prep)}` : "<p>Nog geen discipline gekozen.</p>"}
+  <h3>Observaties van klasgenoten</h3>
+  ${S.obs.length ? `<table><tr><th>Presentator</th>${TALLY.map(c => `<th>${esc(c)}</th>`).join("")}<th>Top</th><th>Tip</th></tr>${S.obs.map(o => `<tr><td>${esc(o.naam)}<br><small>${esc(o.disc)}</small></td>${o.counts.map(c => `<td>${c}</td>`).join("")}<td>${esc(o.top)}</td><td>${esc(o.tip)}</td></tr>`).join("")}</table>` : "<p>Geen observaties bewaard.</p>"}
+
+  <h2>Station 7 · Exit ticket</h2>${mcT("exit", EXIT)}
+  <h3>Wat neem ik mee?</h3>${A(t.exitzin)}`;
+}
+function doExport(){
+  if(!filled("naam",2) || !filled("klas",1)){
+    $("#exportMsg").textContent = "Vul eerst je naam en klas in bij station 0.";
+    return;
+  }
+  $("#report").innerHTML = buildReport();
+  $("#exportMsg").textContent = "Kies ‘Opslaan als pdf’ in het printvenster.";
+  setTimeout(() => window.print(), 80);
+}
+
+/* ---------- init ---------- */
+function init(){
+  renderBoard(); renderFlips();
+  $("#gapbank").innerHTML = seededShuffle(GAP_BANK, 11).map(w => `<span>${esc(w)}</span>`).join("");
+  renderMC("mc1", "mc1", MC1);
+  renderMatch("match", "match", TERMS, "t", "d");
+  renderGap("gap", "gap", GAP);
+  renderGap("t1", "t1", T1);
+  renderGap("t2", "t2", T2);
+  renderChoice("t3", "t3", T3);
+  renderMatch("t4", "t4", T4, "l", "r");
+  renderChoice("c1", "c1", C1);
+  renderChoice("c4", "c4", C4);
+  renderWeb();
+  renderDiscs(); renderDetail();
+  $("#discs").addEventListener("click", e => { const b = e.target.closest(".disc"); if(b) chooseDisc(b.dataset.id); });
+  $("#rubricStudent").innerHTML = rubricHTML(); $("#rubricTeacher").innerHTML = rubricHTML();
+  initTally(); renderObsList();
+  renderMC("exit", "exit", EXIT);
+  bindFields(document);
+  updSam(); updWeb();
+
+  document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if(b) go(+b.dataset.go); });
+  const modal = $("#teacher");
+  $("#openTeacher").addEventListener("click", () => { modal.classList.add("show"); $("#closeTeacher").focus(); });
+  $("#closeTeacher").addEventListener("click", () => modal.classList.remove("show"));
+  modal.addEventListener("click", e => { if(e.target === modal) modal.classList.remove("show"); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape") modal.classList.remove("show"); });
+  $("#resetAll").addEventListener("click", () => {
+    if(confirm("Weet je zeker dat je ALLE antwoorden op dit toestel wilt wissen? Dit kan niet ongedaan worden.")){
+      try{ localStorage.removeItem(KEY); }catch(e){}
+      location.reload();
+    }
+  });
+  $("#exportBtn").addEventListener("click", doExport);
+  window.addEventListener("beforeunload", () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} });
+
+  // stations die al klaar waren, niet opnieuw vieren
+  for(let n=0; n<=8; n++) if(stationDone(n)) S.done[n] = true;
+  go(S.station || 0);
+}
+init();
+</script>
+</body>
+</html>

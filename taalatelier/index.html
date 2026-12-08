@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taalatelier · Taalredactie 3de graad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14213d; --ink2:#2b3a5c; --muted:#5b6477; --line:#e3e7ef; --bg:#f5f7fb; --card:#ffffff;
+  --navy:#1e3a8a; --navy-soft:#e8edfb;
+  --f:#0f766e; --f-soft:#e3f3f1; --f-deep:#0b5952;
+  --g:#d4553f; --g-soft:#fcebe7; --g-deep:#a63a27;
+  --w:#b7791f; --w-soft:#fbf2df; --w-deep:#8a5a12;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#b91c1c; --bad-soft:#fdeaea;
+  --radius:14px; --shadow:0 1px 2px rgba(20,33,61,.06),0 6px 20px rgba(20,33,61,.06);
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6}
+a{color:var(--navy)}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.25;margin:0 0 .5em;color:var(--ink)}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.55rem;font-weight:650}
+h3{font-size:1.2rem;font-weight:650}
+h4{font-size:1.02rem;font-family:var(--sans);font-weight:700}
+p{margin:.4em 0 .8em}
+button{font-family:inherit}
+:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 20px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.3rem;font-weight:700;white-space:nowrap;cursor:pointer}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--f) 0 33%,var(--g) 33% 66%,var(--w) 66%);display:grid;place-items:center;font-family:var(--sans);font-size:.9rem;font-weight:800}
+.brand small{display:block;font-family:var(--sans);font-size:.7rem;font-weight:500;opacity:.75;letter-spacing:.04em;text-transform:uppercase}
+.progresswrap{flex:1;max-width:520px;margin-left:auto}
+.progresslabel{display:flex;justify-content:space-between;font-size:.78rem;opacity:.85;margin-bottom:4px}
+.progress{height:10px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.progress>span{display:block;height:100%;background:linear-gradient(90deg,#5eead4,#fbbf24);border-radius:99px;transition:width .5s}
+.scorepill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 14px;font-size:.85rem;white-space:nowrap;cursor:pointer;color:#fff}
+.menubtn{display:none;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:6px 10px;font-size:1rem}
+
+/* layout */
+.layout{display:grid;grid-template-columns:280px 1fr;min-height:calc(100vh - 58px)}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto}
+.navgroup{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin:14px 10px 6px}
+.navitem{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:10px;color:var(--ink);font-size:.93rem;cursor:pointer;margin-bottom:2px}
+.navitem:hover{background:var(--bg)}
+.navitem.active{background:var(--navy-soft);color:var(--navy);font-weight:600}
+.navitem .nr{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--bg);font-size:.78rem;font-weight:700;margin-right:8px;color:var(--ink2)}
+.navitem.active .nr{background:var(--navy);color:#fff}
+.navitem .mini{display:block;height:4px;border-radius:9px;background:var(--line);margin:6px 0 0 32px;overflow:hidden}
+.navitem .mini span{display:block;height:100%;background:var(--f)}
+.main{padding:28px clamp(16px,4vw,48px) 80px;max-width:1080px;width:100%}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#14213d,#1e3a8a);color:#fff;border-radius:22px;padding:34px clamp(20px,4vw,44px);margin-bottom:26px;position:relative;overflow:hidden}
+.hero h1,.hero h2{color:#fff}
+.hero p{opacity:.92;max-width:680px}
+.hero .tag{display:inline-block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:99px;margin-bottom:12px}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.hero .meta span{background:rgba(255,255,255,.12);border-radius:10px;padding:6px 12px;font-size:.85rem}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.pillarcard{border-top:5px solid var(--c);}
+.pillarcard .ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--cs);color:var(--c);font-weight:800;font-size:1.1rem;margin-bottom:10px}
+.routecard{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.routecard:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(20,33,61,.12)}
+.routecard .vak{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--f),var(--w));transition:width .4s}
+
+/* pillar sections */
+.pillar{border-radius:18px;margin:34px 0 14px;padding:16px 22px;display:flex;align-items:center;gap:14px;background:var(--cs);border:1px solid color-mix(in srgb,var(--c) 25%,transparent)}
+.pillar .ico{width:44px;height:44px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.2rem;flex-shrink:0}
+.pillar h2{margin:0;color:var(--cd)}
+.pillar p{margin:2px 0 0;color:var(--ink2);font-size:.92rem}
+.pf{--c:var(--f);--cs:var(--f-soft);--cd:var(--f-deep)}
+.pg{--c:var(--g);--cs:var(--g-soft);--cd:var(--g-deep)}
+.pw{--c:var(--w);--cs:var(--w-soft);--cd:var(--w-deep)}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.subnav a{text-decoration:none;font-size:.85rem;font-weight:600;padding:7px 14px;border-radius:99px;background:var(--cs);color:var(--cd);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+
+/* theory */
+.theory{border-left:5px solid var(--c);}
+.theory h3::before{content:"Theorie";display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--c);font-weight:700;margin-bottom:4px}
+.theory table,.tbl{border-collapse:collapse;width:100%;margin:10px 0 14px;font-size:.92rem}
+.theory th,.theory td,.tbl th,.tbl td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.theory th,.tbl th{background:var(--bg);font-weight:700}
+.tip{background:var(--navy-soft);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:.93rem}
+.tip b:first-child{color:var(--navy)}
+.warn{background:#fff7e6;border-radius:12px;padding:12px 16px;margin:12px 0;font-size:.93rem;border:1px solid #fde4b0}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.links a{font-size:.84rem;text-decoration:none;background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:99px;color:var(--navy);font-weight:600}
+.links a::before{content:"↗ "}
+.links a:hover{border-color:var(--navy)}
+.ex-mark{display:inline-block;background:var(--g);color:#fff;border-radius:6px;padding:0 7px;font-size:.78rem;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:.84rem}
+
+/* negotiation diagram */
+.range{display:grid;grid-template-columns:1fr 2.2fr 1fr;margin:14px 0;font-size:.85rem;text-align:center;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.range div{padding:12px 8px}
+.range .r1{background:var(--bad-soft);color:var(--bad)}
+.range .r2{background:var(--ok-soft);color:var(--ok);font-weight:700}
+.range .r3{background:var(--navy-soft);color:var(--navy)}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.phase{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:.9rem;position:relative}
+.phase b{display:block;font-family:var(--serif);font-size:1.02rem;margin-bottom:4px}
+.phase .n{position:absolute;right:12px;top:10px;font-weight:800;color:var(--line);font-size:1.6rem}
+
+/* reading text */
+.reading{background:#fffdf8;border:1px solid #efe4cc;border-radius:var(--radius);padding:24px 28px;margin-bottom:18px;font-family:Georgia,serif;font-size:1.03rem;line-height:1.75}
+.reading h3{font-family:var(--serif)}
+.reading .src{font-family:var(--sans);font-size:.78rem;color:var(--muted);margin-top:12px}
+.reading b.v{background:var(--w-soft);border-bottom:2px solid var(--w);font-weight:600;padding:0 2px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;margin:10px 0 16px}
+.doc .docbar{background:#f0f2f7;padding:7px 12px;font-size:.78rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+.doc .docbar i{width:10px;height:10px;border-radius:50%;background:#d6dae3;display:inline-block}
+.doc .docbody{padding:18px 24px;font-family:Georgia,serif;line-height:1.85}
+.doc .docbody h4{font-family:var(--serif);font-size:1.15rem}
+.err{border-bottom:2px wavy var(--bad);color:var(--bad);font-weight:600}
+.err sup{font-family:var(--sans);font-size:.65rem;background:var(--bad);color:#fff;border-radius:4px;padding:0 4px;margin-left:2px}
+
+/* chat */
+.chatwrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0}
+.phone{background:#eef1f6;border-radius:22px;padding:14px;border:1px solid var(--line)}
+.phone .who{font-weight:700;font-size:.85rem;margin-bottom:8px;color:var(--ink2)}
+.msg{max-width:85%;padding:8px 12px;border-radius:16px;margin:6px 0;font-size:.92rem;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+.msg.me{margin-left:auto;background:#d8f3dc}
+.msg small{display:block;text-align:right;font-size:.68rem;color:var(--muted)}
+
+/* exercise */
+.ex{border-left:5px solid var(--c)}
+.exhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.exhead h3{margin-bottom:2px}
+.extype{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--c);font-weight:700}
+.instr{color:var(--ink2);font-size:.95rem}
+.badge{font-size:.82rem;font-weight:700;border-radius:99px;padding:5px 12px;background:var(--bg);color:var(--muted);white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.mid{background:#fff4dc;color:#92600a}
+.badge.low{background:var(--bad-soft);color:var(--bad)}
+.badge.done{background:var(--navy-soft);color:var(--navy)}
+.items{list-style:none;padding:0;margin:14px 0 0;counter-reset:it}
+.items>li{padding:10px 12px;border-radius:10px;margin-bottom:6px;background:var(--bg);counter-increment:it;position:relative;padding-left:42px}
+.items>li::before{content:counter(it);position:absolute;left:12px;top:11px;width:22px;height:22px;border-radius:6px;background:#fff;border:1px solid var(--line);font-size:.75rem;font-weight:700;display:grid;place-items:center;color:var(--muted)}
+.items>li.ok{background:var(--ok-soft)}
+.items>li.bad{background:var(--bad-soft)}
+.items input[type=text],.items select{font:inherit;font-size:.95rem;padding:5px 9px;border:1.5px solid #c9d0dd;border-radius:8px;background:#fff;min-width:140px;color:var(--ink)}
+.items input[type=text]:focus,.items select:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px #dbe4ff}
+.items li.ok input,.items li.ok select{border-color:var(--ok)}
+.items li.bad input,.items li.bad select{border-color:var(--bad)}
+.fb{display:block;font-size:.86rem;margin-top:5px}
+.fb.ok{color:var(--ok)}
+.fb.bad{color:var(--bad)}
+.fb .why{color:var(--ink2)}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.opts label{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.95rem}
+.opts label:hover{border-color:#b9c3d6}
+.opts input{margin-top:4px;accent-color:var(--navy)}
+.opts label.sel{border-color:var(--navy);background:#f6f8ff}
+.opts label.right{border-color:var(--ok);background:var(--ok-soft)}
+.opts label.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.q{font-weight:500}
+.matchrow{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;align-items:center}
+.matchrow .left{font-weight:600}
+.matchrow select{width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.btn{border:0;border-radius:10px;padding:10px 18px;font-weight:600;font-size:.93rem;cursor:pointer;background:var(--navy);color:#fff}
+.btn:hover{filter:brightness(1.1)}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sec:hover{border-color:#b9c3d6;filter:none}
+.btn.big{padding:13px 24px;font-size:1rem}
+.btn.danger{background:#fff;color:var(--bad);border:1.5px solid #f3c2c2}
+.result{font-weight:700}
+.field{margin:12px 0}
+.field label.lbl{display:block;font-weight:600;font-size:.93rem;margin-bottom:5px}
+.field input[type=text],.field textarea{width:100%;font:inherit;font-size:.95rem;padding:9px 12px;border:1.5px solid #c9d0dd;border-radius:10px;background:#fff;color:var(--ink)}
+.field textarea{min-height:90px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px #dbe4ff}
+.field .help{font-size:.82rem;color:var(--muted);margin-top:3px}
+.checkrow{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:9px;background:var(--bg);margin-bottom:5px;cursor:pointer;font-size:.94rem}
+.checkrow input{margin-top:5px;accent-color:var(--ok);width:17px;height:17px}
+.wc{font-size:.85rem;font-weight:600;margin-top:4px}
+.wc.ok{color:var(--ok)} .wc.bad{color:var(--bad)}
+.savehint{font-size:.8rem;color:var(--muted)}
+.fixlist .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fixlist .wrongw{text-decoration:line-through;color:var(--bad);font-weight:600}
+.fixlist .arrow{color:var(--muted)}
+
+/* tables & scores */
+.scoretable{width:100%;border-collapse:collapse;font-size:.92rem}
+.scoretable th,.scoretable td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+.scoretable th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.scoretable tr.routehead td{background:var(--bg);font-weight:700;font-family:var(--serif)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.stat{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 18px}
+.stat div{flex:1;min-width:160px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat b{display:block;font-family:var(--serif);font-size:1.8rem}
+.stat span{font-size:.82rem;color:var(--muted)}
+.lpd td:first-child{font-weight:700;white-space:nowrap}
+.matrix td,.matrix th{text-align:center}
+.matrix td:first-child,.matrix th:first-child{text-align:left}
+.yes{color:var(--ok);font-weight:800}
+.navfoot{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.nameform{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.teacheronly{background:repeating-linear-gradient(135deg,#fff,#fff 12px,#f7f8fb 12px,#f7f8fb 24px)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:.9rem;z-index:99;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+
+#printArea{display:none}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:58px;width:290px;z-index:40;transform:translateX(-100%);transition:transform .25s;box-shadow:4px 0 20px rgba(0,0,0,.12)}
+  .sidebar.open{transform:none}
+  .menubtn{display:block}
+  .grid3,.grid2,.chatwrap,.phases,.nameform{grid-template-columns:1fr}
+  .matchrow{grid-template-columns:1fr}
+  .progresswrap{display:none}
+  .brand small{display:none}
+}
+
+@media print{
+  @page{margin:16mm 14mm}
+  body{background:#fff;font-size:11pt}
+  .topbar,.layout,.toast{display:none!important}
+  #printArea{display:block!important}
+  #printArea h1{font-size:20pt;margin-bottom:4pt}
+  #printArea h2{font-size:14pt;margin-top:16pt;border-bottom:2px solid #14213d;padding-bottom:3pt;page-break-after:avoid}
+  #printArea h3{font-size:11.5pt;margin:12pt 0 4pt;page-break-after:avoid}
+  #printArea .pblock{page-break-inside:avoid;margin-bottom:8pt}
+  #printArea table{border-collapse:collapse;width:100%;font-size:9.5pt}
+  #printArea td,#printArea th{border:1px solid #ccd;padding:3pt 6pt;text-align:left;vertical-align:top}
+  #printArea th{background:#eef1f6}
+  #printArea .ok{color:#15803d} #printArea .bad{color:#b91c1c}
+  #printArea .muted{color:#666}
+  #printArea .ans{white-space:pre-wrap}
+}
+
+</style>
+<style id="printcss">
+#printArea h1,.rep h1{font-size:22px;margin:0 0 6px}
+#printArea h2{font-size:16px;margin:18px 0 6px;border-bottom:2px solid #14213d;padding-bottom:3px}
+#printArea h3{font-size:13px;margin:12px 0 4px}
+#printArea table{border-collapse:collapse;width:100%;font-size:12px;margin-bottom:6px}
+#printArea td,#printArea th{border:1px solid #ccd;padding:4px 6px;text-align:left;vertical-align:top}
+#printArea th{background:#eef1f6}
+#printArea .ok{color:#15803d} #printArea .bad{color:#b91c1c} #printArea .muted{color:#666}
+#printArea .ans{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="menubtn" id="menubtn" aria-label="Menu">☰</button>
+  <div class="brand" role="button" tabindex="0"><span class="logo">Ta</span><span>Taalatelier<small>Foutloos · In gesprek · Woordkracht</small></span></div>
+  <div class="progresswrap" aria-label="Voortgang">
+    <div class="progresslabel"><span id="plabel"></span><span id="ppct"></span></div>
+    <div class="progress"><span id="pbar" style="width:0%"></span></div>
+  </div>
+  <button class="scorepill" id="spill" title="Naar de scorelijst">Score 0/0</button>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="side" aria-label="Navigatie"></nav>
+  <main class="main" id="main"></main>
+</div>
+<div id="printArea"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const L = {
+  wl:["Woordenlijst (Groene Boekje)","https://woordenlijst.org"],
+  ta:["Taaladvies.net","https://taaladvies.net"],
+  tt:["Team Taaladvies (Vlaamse overheid)","https://www.vlaanderen.be/team-taaladvies"],
+  ot:["Onze Taal – taaladvies","https://onzetaal.nl/taaladvies"],
+  anw:["Algemeen Nederlands Woordenboek","https://anw.ivdnt.org"]
+};
+
+const ROUTES = [];
+
+/* =========================================================
+   ROUTE 1 – Deal or no deal
+   ========================================================= */
+ROUTES.push({
+  id:"r1", nr:1, title:"Deal or no deal",
+  vak:"Economie & ondernemerschap",
+  ho:"Je onderhandelt in het hoger onderwijs voortdurend: over de taakverdeling in een groepswerk, over je uurloon bij een studentenjob of over de huurprijs van je kot.",
+  intro:"In deze route oefen je de werkwoordspelling in de tegenwoordige tijd, leer je hoe je een onderhandeling stap voor stap aanpakt en breid je je woordenschat uit met woorden uit de mode- en marketingwereld.",
+  f:{ title:"Foutloos", sub:"Werkwoorden in de o.t.t. · inprentwoorden · verwarrende woorden", blocks:[
+    {k:"theory", title:"De tegenwoordige tijd: denk aan wérken", html:`
+      <p>Twijfel je bij een werkwoord in de onvoltooid tegenwoordige tijd (o.t.t.)? Vervang het in gedachten door <b>werken</b>. Hoor je bij <i>werken</i> een <b>-t</b>, dan schrijf je die ook bij het andere werkwoord. Dat noemen we de <b>analogiestrategie</b>.</p>
+      <table>
+        <tr><th>Persoon</th><th>werken</th><th>Regel</th><th>Zo ook …</th></tr>
+        <tr><td>ik</td><td>werk</td><td>stam</td><td>ik antwoord · ik verhuis · ik raad</td></tr>
+        <tr><td>jij / je</td><td>werkt</td><td>stam + t</td><td>jij antwoordt · jij verhuist · jij raadt</td></tr>
+        <tr><td>werk jij? (inversie)</td><td>werk</td><td>stam</td><td>antwoord jij? · vind je?</td></tr>
+        <tr><td>u</td><td>werkt</td><td>stam + t (ook bij inversie)</td><td>u vindt · vindt u?</td></tr>
+        <tr><td>hij / zij / het</td><td>werkt</td><td>stam + t</td><td>hij antwoordt · het wordt</td></tr>
+        <tr><td>wij / jullie / zij</td><td>werken</td><td>stam + en</td><td>wij antwoorden · zij verhuizen</td></tr>
+      </table>
+      <p>Eindigt de stam al op <b>-t</b> (wachten → wacht), dan komt er geen tweede t bij: <i>jij wacht, hij wacht</i>.</p>
+      <h4>Werkwoorden uit het Engels</h4>
+      <p>De stam van een Engels werkwoord is meestal gewoon de Engelse vorm: <i>timen → time, racen → race, uploaden → upload, deleten → delete</i>. Daarna volg je dezelfde regels als bij werken: <i>hij timet, jij uploadt, zij deletet, de chauffeur racet</i>.</p>
+      <p>Een dubbele medeklinker in de stam behoud je alleen als je die nodig hebt om de klinker ervoor goed uit te spreken: <i>ik baseball, hij baseballt</i>. Bij <i>stressen</i> is dat niet nodig: <i>ik stres, hij strest</i>.</p>
+      <div class="tip"><b>Ezelsbruggetje:</b> staat <i>jij/je</i> achter het werkwoord, dan valt de -t weg (<i>Vind jij …?</i>). Bij <i>u</i> blijft de -t altijd staan (<i>Vindt u …?</i>).</div>`,
+      links:[L.wl,L.ta,L.tt]},
+    {k:"theory", title:"Woordbeelden inprenten en verwarring vermijden", html:`
+      <p>Voor sommige woorden bestaat er geen handige regel: je moet het <b>woordbeeld inprenten</b>. Lees het woord bewust, bedek het, schrijf het en controleer. Let vooral op dubbele medeklinkers.</p>
+      <div class="chips"><span>faillissement</span><span>onmiddellijk</span><span>agressief</span><span>acclimatiseren</span><span>anciënniteit</span><span>onverbiddelijk</span><span>missionaris</span><span>dromedaris</span><span>omelet</span><span>fascisme</span><span>pakket</span></div>
+      <h4>Woorden die je snel verwart</h4>
+      <table>
+        <tr><th>Woord</th><th>Vormen</th><th>Betekenis</th></tr>
+        <tr><td>slaan</td><td>sloeg – geslagen</td><td>met kracht treffen (ook: verslaan, aanslaan)</td></tr>
+        <tr><td>ontslaan</td><td>ontsloeg – ontslagen</td><td>iemand zijn job afnemen</td></tr>
+        <tr><td>slagen</td><td>slaagde – geslaagd</td><td>lukken, een examen halen; <i>erin slagen</i> iets te doen</td></tr>
+        <tr><td>kritisch</td><td>bijvoeglijk naamwoord</td><td>beoordelend, met een scherp oog: <i>een kritische lezer</i></td></tr>
+        <tr><td>kritiek</td><td>bijvoeglijk of zelfstandig naamwoord</td><td>(bn) gevaarlijk, beslissend: <i>in kritieke toestand</i>; (zn) afkeurend oordeel: <i>veel kritiek krijgen</i></td></tr>
+      </table>`, links:[L.wl,L.anw]},
+    {k:"ex", id:"r1f1", type:"fix", title:"Redactie: verbeter het krantenbericht",
+      instr:"Je leerkracht heeft de fouten in je krantenbericht genummerd. Schrijf telkens de correcte vorm.",
+      doc:{title:"Ongewenst bezoek bij De Sprint", body:`Sportzaak De Sprint in Geel heeft het zwaar. In zes weken tijd hebben inbrekers de etalage al drie keer [[1|beschadigt]]. Vorige nacht probeerden ze het opnieuw, maar dit keer [[2|sloeg]] de uitbaatster erin de daders weg te jagen. Door het verlies aan fietsen en sportkledij heeft ze al twee medewerkers moeten [[3|ontslagen]]. ‘De toestand is [[4|kritisch]]: als dit zo doorgaat, dreigt een [[5|failissement]]’, zegt ze. Overmorgen [[6|vind]] er een gesprek met de verzekeraar plaats. Of die [[7|onmiddelijk]] zal uitbetalen, is nog onzeker.`},
+      items:[
+        {a:["beschadigd"],h:"Voltooid deelwoord van beschadigen: de stam eindigt op g (niet in ’t kofschip) → -d. Verleng: de beschadigde etalage."},
+        {a:["slaagde"],h:"Erin slagen = lukken. Slagen → slaagde → geslaagd."},
+        {a:["ontslaan"],h:"Na ‘moeten’ volgt een infinitief: moeten ontslaan."},
+        {a:["kritiek"],h:"Kritiek (bn) = gevaarlijk, op het beslissende punt. Kritisch = beoordelend."},
+        {a:["faillissement"],h:"Inprentwoord: dubbele l én dubbele s."},
+        {a:["vindt"],h:"Onderwerp = ‘een gesprek’ (hij-vorm) → stam + t."},
+        {a:["onmiddellijk"],h:"Inprentwoord: dubbele d én dubbele l."}
+      ]},
+    {k:"ex", id:"r1f2", type:"gap", title:"De juiste vorm in de o.t.t.",
+      instr:"Vul de correcte vorm van het werkwoord in de onvoltooid tegenwoordige tijd in.",
+      items:[
+        {q:"Je (antwoorden) ___ nooit op mijn berichten.",a:["antwoordt"],h:"jij + stam + t: antwoord + t."},
+        {q:"Wanneer (antwoorden) ___ je eindelijk?",a:["antwoord"],h:"Inversie met je: de t valt weg."},
+        {q:"Mijn broer (verhuizen) ___ volgende maand naar Leuven.",a:["verhuist"],h:"Stam = verhuis (je schrijft geen z aan het eind van de stam) + t."},
+        {q:"Het (worden) ___ steeds later.",a:["wordt"],h:"Het = hij-vorm → stam word + t."},
+        {q:"Jij (wachten) ___ altijd tot de laatste minuut.",a:["wacht"],h:"De stam eindigt al op t: geen tweede t."},
+        {q:"(vinden) ___ u dit voorstel redelijk?",a:["vindt"],h:"Bij u blijft de t, ook bij inversie."},
+        {q:"(vinden) ___ jij dit voorstel redelijk?",a:["vind"],h:"Inversie met jij: geen t."},
+        {q:"De verkoper (uploaden) ___ elke ochtend nieuwe foto's.",a:["uploadt"],h:"Stam upload + t (net als: hij werkt)."},
+        {q:"Zij (timen) ___ haar pitch tot op de seconde.",a:["timet"],h:"Stam = time (Engelse vorm) + t."},
+        {q:"(deleten) ___ jij die oude bestanden?",a:["delete"],h:"Inversie met jij: alleen de stam delete."},
+        {q:"Hij (stressen) ___ voor elk sollicitatiegesprek.",a:["strest"],h:"Geen dubbele s nodig voor de uitspraak: ik stres, hij strest."},
+        {q:"Onze coach (racen) ___ elke zondag op het circuit.",a:["racet"],h:"Stam race + t."},
+        {q:"Mijn neef (baseballen) ___ in een Nederlandse club.",a:["baseballt"],h:"De dubbele l blijft (uitspraak): baseball + t."},
+        {q:"Jij (raden) ___ nooit wat die jas kost.",a:["raadt"],h:"Stam raad + t."}
+      ]},
+    {k:"ex", id:"r1f3", type:"mc", title:"Slaan, slagen of ontslaan? Kritisch of kritiek?",
+      instr:"Kies telkens het juiste woord.",
+      items:[
+        {q:"Na drie pogingen is Ines eindelijk ___ voor haar rijexamen.",o:["geslagen","geslaagd","ontslagen"],c:1,h:"Slagen voor een examen → geslaagd."},
+        {q:"Het bedrijf heeft na de overname veertig werknemers ___.",o:["ontslaan","ontslagen","geslaagd"],c:1,h:"Voltooid deelwoord van ontslaan: ontslagen."},
+        {q:"Ik ___ er gisteren niet in om de printer aan de praat te krijgen.",o:["sloeg","slaagde","sloot"],c:1,h:"Erin slagen → slaagde."},
+        {q:"De Rode Duivels werden in de halve finale ___.",o:["verslaagd","verslagen","geslaagd"],c:1,h:"Verslaan (afgeleid van slaan) → verslagen."},
+        {q:"Met die opmerking ___ je de spijker op de kop.",o:["slaagde","sloeg","slagen"],c:1,h:"Uitdrukking met slaan: de spijker op de kop slaan."},
+        {q:"De patiënt ligt in ___ toestand op intensieve zorg.",o:["kritische","kritieke"],c:1,h:"Kritiek = gevaarlijk."},
+        {q:"Een goede consument staat ___ tegenover reclame.",o:["kritiek","kritisch"],c:1,h:"Kritisch = beoordelend, niet zomaar aannemend."},
+        {q:"Op het voorstel van de directie kwam heel wat ___.",o:["kritiek","kritisch"],c:0,h:"Hier een zelfstandig naamwoord: afkeurende opmerkingen."}
+      ]},
+    {k:"ex", id:"r1f4", type:"mc", title:"Inprentwoorden: kies het juiste woordbeeld", inline:true,
+      instr:"Welke spelling is correct? Kijk goed naar de dubbele medeklinkers.",
+      items:[
+        {q:"Het bedrijf ging failliet:",o:["faillisement","failissement","faillissement"],c:2},
+        {q:"Hij reageerde erg …",o:["agressief","aggressief","agresief"],c:0},
+        {q:"Planten moeten even …",o:["aclimatiseren","acclimatiseren","acclimattiseren"],c:1},
+        {q:"De scheidsrechter was …",o:["onverbidelijk","onverbiddelijk","onverbiddellijk"],c:1},
+        {q:"Je loon stijgt met je …",o:["anciënniteit","anciëniteit","ancienniteit"],c:0},
+        {q:"Een kameel met één bult:",o:["drommedaris","dromedarris","dromedaris"],c:2},
+        {q:"Ik bak een …",o:["omelet","ommelet","omellet"],c:0},
+        {q:"De koerier brengt een …",o:["postpaket","postpakket","postpakkett"],c:1},
+        {q:"Een extreemrechtse ideologie:",o:["fasisme","facisme","fascisme"],c:2},
+        {q:"Een geloofsverkondiger:",o:["missionaris","misionaris","missionarris"],c:0}
+      ]}
+  ]},
+  g:{ title:"In gesprek", sub:"Onderhandelen: streefdoel, weerstandspunt en drie fasen", blocks:[
+    {k:"theory", title:"Onderhandelen: samen naar een deal", html:`
+      <p>Je <b>onderhandelt</b> wanneer je met iemand van mening verschilt, maar jullie toch samen tot een overeenkomst willen komen. Beide partijen willen daarbij een zo gunstig mogelijk resultaat. Denk aan politieke partijen die een regering vormen, maar ook aan jou en je ouders die praten over je uitgaansuren.</p>
+      <div class="range"><div class="r1">Weerstandspunt<br><small>het minimum dat je wilt halen</small></div><div class="r2">Onderhandelingsruimte<br><small>hier ligt een mogelijk compromis</small></div><div class="r3">Streefdoel<br><small>het beste haalbare resultaat</small></div></div>
+      <ul>
+        <li><b>Streefdoel</b>: het maximale resultaat dat je realistisch wilt binnenhalen.</li>
+        <li><b>Weerstandspunt</b>: je ondergrens. Haal je dat niet, dan ga je niet akkoord.</li>
+        <li><b>Onderhandelingsruimte</b>: alles tussen streefdoel en weerstandspunt.</li>
+      </ul>
+      <h4>Drie fasen</h4>
+      <div class="phases">
+        <div class="phase"><span class="n">1</span><b>Beeldvorming</b>Je stelt vragen en luistert: wat wil de ander precies, en waarom?<br><i>‘Wat is voor jou het belangrijkste?’</i></div>
+        <div class="phase"><span class="n">2</span><b>Oordeelvorming</b>Jullie doen voorstellen, wegen argumenten af en zoeken opties die voor beiden gunstig zijn.<br><i>‘Wat als we …? Dan kan jij …’</i></div>
+        <div class="phase"><span class="n">3</span><b>Besluitvorming</b>Jullie sluiten een compromis, vatten de afspraken samen en schaven bij tot beiden tevreden zijn.<br><i>‘Dus we spreken af dat …’</i></div>
+      </div>
+      <div class="tip"><b>Toon:</b> wees assertief, maar niet agressief. Geef niet te snel toe, maar hou ook rekening met de belangen van de ander. Een goede deal is er een waarbij jullie daarna nog vrienden of collega’s kunnen blijven.</div>`},
+    {k:"ex", id:"r1g1", type:"open", title:"Jouw laatste onderhandeling",
+      instr:"Denk aan een recente onderhandeling met je ouders, een leerkracht, je trainer of vrienden. Beantwoord de vragen individueel en bespreek ze daarna in de klas.",
+      fields:[
+        {id:"onderwerp",l:"Waarover ging het en met wie?",t:"text"},
+        {id:"sd1",l:"Wat was jouw streefdoel?",t:"text"},
+        {id:"wp1",l:"Wat was jouw weerstandspunt?",t:"text"},
+        {id:"sd2",l:"Wat was het streefdoel van de ander?",t:"text"},
+        {id:"wp2",l:"Wat was het weerstandspunt van de ander?",t:"text"},
+        {id:"afloop",l:"Hoe liep het af (compromis, ruzie, nog geen akkoord …)?",t:"area"}
+      ]},
+    {k:"reading", title:"Casus: Interrail met z’n tweeën", html:`
+      <p>Noor en Ilias zijn net afgestudeerd en beginnen in september aan het hoger onderwijs. Eerst trekken ze drie weken met de trein door Europa. Ze hebben elk ongeveer 950 euro en willen alles samen doen. Over de invulling zijn ze het alleen helemaal niet eens.</p>
+      <p><b>Noor</b> wil zoveel mogelijk steden zien, want wie weet wanneer ze nog eens zo lang vrij is. Ze slaapt zonder problemen in jeugdherbergen en kookt graag zelf, zodat er meer geld overblijft voor activiteiten. Twee dingen staan met stip op haar lijst: een rondleiding in de Sagrada Família in Barcelona (40 euro) en een tweedaagse kajaktocht in Slovenië (220 euro). Desnoods doet ze een week vrijwilligerswerk in een hostel in ruil voor gratis overnachtingen.</p>
+      <p><b>Ilias</b> wil vooral genieten. Elke dag in de trein zitten, ziet hij niet zitten: vier of vijf steden is voor hem genoeg. Hij heeft zijn zinnen gezet op een muziekfestival in Boedapest (190 euro). Hij slaapt liever in een hotel met een eigen badkamer en wil ’s avonds af en toe op restaurant. Werken tijdens de vakantie? Geen sprake van. De kajaktocht vindt hij veel te duur.</p>`},
+    {k:"ex", id:"r1g2", type:"mc", title:"Analyseer de onderhandeling",
+      instr:"Lees de casus en beantwoord de vragen.",
+      items:[
+        {q:"Wat is het doel van dit onderhandelingsgesprek?",o:["Bepalen wie de reis betaalt","Een overeenkomst sluiten over het programma en het budget van hun reis","Beslissen of ze wel samen op reis gaan"],c:1},
+        {q:"Wat hoort bij het streefdoel van Noor?",o:["een hotel met eigen badkamer","de kajaktocht in Slovenië","het festival in Boedapest"],c:1},
+        {q:"Wat hoort bij het streefdoel van Ilias?",o:["zelf koken","vrijwilligerswerk in een hostel","het muziekfestival"],c:2},
+        {q:"Wat is waarschijnlijk het weerstandspunt van Ilias?",o:["Hij wil absoluut niet werken tijdens de vakantie.","Hij wil minstens tien steden zien.","Hij wil per se in jeugdherbergen slapen."],c:0,h:"Hij zegt letterlijk: ‘Geen sprake van.’ Dat is een harde grens."},
+        {q:"Welk compromis ligt in de onderhandelingsruimte van allebei?",o:["Twaalf steden, elke nacht in een hotel.","Zes steden, afwisselend jeugdherberg en hotel, met zowel de rondleiding als het festival.","Noor gaat alleen kajakken en Ilias alleen naar het festival."],c:1,h:"Optie 3 botst met hun afspraak om alles samen te doen."},
+        {q:"‘Wat is voor jou het allerbelangrijkste aan deze reis?’ In welke fase hoort deze vraag?",o:["beeldvorming","oordeelvorming","besluitvorming"],c:0},
+        {q:"‘Als we twee nachten in een hostel slapen, past het festivalticket in ons budget.’ Welke fase?",o:["beeldvorming","oordeelvorming","besluitvorming"],c:1},
+        {q:"‘Dus we spreken af: zes steden, het festival en de rondleiding.’ Welke fase?",o:["beeldvorming","oordeelvorming","besluitvorming"],c:2}
+      ]},
+    {k:"ex", id:"r1g3", type:"match", title:"Begrippen koppelen",
+      instr:"Koppel elk begrip aan de juiste omschrijving.",
+      pairs:[
+        ["streefdoel","het beste resultaat dat je wilt behalen"],
+        ["weerstandspunt","de grens waaronder je niet akkoord gaat"],
+        ["onderhandelingsruimte","de zone waarin een akkoord mogelijk is"],
+        ["compromis","een oplossing waarbij beide partijen iets toegeven"],
+        ["beeldvorming","nagaan wat de ander precies wil"],
+        ["oordeelvorming","voorstellen afwegen en opties zoeken"],
+        ["besluitvorming","de afspraak vastleggen en bijschaven"]
+      ]},
+    {k:"ex", id:"r1g4", type:"open", title:"Rollenspel: bereid je voor",
+      instr:"Speel per twee het gesprek tussen Noor en Ilias. Doorloop de drie fasen en eindig met een compromis. Bereid je rol hier voor.",
+      fields:[
+        {id:"rol",l:"Mijn rol (Noor of Ilias)",t:"text"},
+        {id:"sd",l:"Mijn streefdoel",t:"text"},
+        {id:"wp",l:"Mijn weerstandspunt",t:"text"},
+        {id:"arg",l:"Drie overtuigende argumenten",t:"area"},
+        {id:"open",l:"Mijn openingsvraag (beeldvorming)",t:"text"},
+        {id:"voorstel",l:"Een eerste voorstel (oordeelvorming)",t:"text"},
+        {id:"deal",l:"Ons compromis na het gesprek (besluitvorming)",t:"area"}
+      ]},
+    {k:"ex", id:"r1g5", type:"open", title:"Feedback voor de spelers",
+      instr:"Wie niet speelt, geeft constructieve feedback. Vink aan wat goed lukte en motiveer met een concreet voorbeeld.",
+      fields:[
+        {id:"wie",l:"Wie heb je beoordeeld?",t:"text"},
+        {id:"c1",l:"Ze maakten oogcontact.",t:"check"},
+        {id:"c2",l:"Ze waren bereid tot een compromis.",t:"check"},
+        {id:"c3",l:"Ze hielden rekening met de ander.",t:"check"},
+        {id:"c4",l:"Ze gebruikten overtuigende argumenten.",t:"check"},
+        {id:"c5",l:"Ze waren assertief, maar niet agressief.",t:"check"},
+        {id:"c6",l:"Ze waren niet te passief en gingen niet te snel akkoord.",t:"check"},
+        {id:"c7",l:"Ze spraken correct Standaardnederlands met een verzorgde uitspraak.",t:"check"},
+        {id:"vb",l:"Concreet voorbeeld van wat goed ging",t:"area"},
+        {id:"tip",l:"Tip voor een volgende keer",t:"text"}
+      ]}
+  ]},
+  w:{ title:"Woordkracht", sub:"Woorden uit mode en marketing · afleidingen · dierenuitdrukkingen", blocks:[
+    {k:"reading", id:"t1", title:"Een boodschap op je schouder", html:`
+      <p>Je ziet ze in elke stationshal en in elke aula: stoffen draagtassen met een korte <b class="v">slogan</b>. ‘Ik ben hier alleen voor de koffie’, staat er op de ene, ‘Plan B is ook een plan’ op de andere. Volgens trendwatchers zijn <b class="v">slagzinnen</b> op kledij al decennia populair, maar valt de huidige <b class="v">trend</b> op door teksten die tegelijk heel persoonlijk en volstrekt <b class="v">irrelevant</b> zijn.</p>
+      <p>Een klein Gents <b class="v">label</b> bracht de tassen twee jaar geleden op de markt en zag ze <b class="v">haast</b> meteen uitgroeien tot een statussymbool voor studenten. Toch is het niet <b class="v">evident</b> om met zo’n tas nog op te vallen: iedereen wil uniek zijn, en daardoor draagt bijna iedereen hetzelfde. Critici spreken van een <b class="v">pittige</b> paradox. Wat begon als verzet tegen de <b class="v">mainstream</b>, is er nu zelf een deel van geworden.</p>
+      <p>De ontwerpers wuiven die <b class="v">scepsis</b> weg. Volgens hen vormen hun tassen net een tegengewicht voor een al te <b class="v">homogene</b> modewereld, waarin elke etalage op de andere lijkt.</p>`, src:"Oefentekst geschreven voor deze module."},
+    {k:"ex", id:"r1w1", type:"mc", title:"Leestest", instr:"Beantwoord de vragen over de tekst.",
+      items:[
+        {q:"Wat is het onderwerp van de tekst?",o:["de geschiedenis van slagzinnen","de populariteit van draagtassen met slogans","een nieuw Gents modelabel"],c:1},
+        {q:"Wat is de hoofdgedachte?",o:["Tassen met slogans zijn razend populair, maar het is de vraag of je er nog mee opvalt.","Studenten kopen steeds minder kledij.","Slagzinnen op kledij zijn een recente uitvinding."],c:0},
+        {q:"Welke paradox bedoelen de critici?",o:["De tassen zijn duur maar van slechte kwaliteit.","Wie wil opvallen, gaat net op in de massa.","De teksten zijn grappig en toch ernstig."],c:1},
+        {q:"Hoe reageren de ontwerpers op de kritiek?",o:["Ze geven de critici gelijk.","Ze vinden dat hun tassen de mode net gevarieerder maken.","Ze stoppen met de productie."],c:1}
+      ]},
+    {k:"ex", id:"r1w2", type:"match", title:"Woordenschat: koppel woord en betekenis", instr:"Kies bij elk woord uit de tekst de juiste betekenis.",
+      pairs:[["slogan","slagzin"],["irrelevant","onbelangrijk, niet ter zake"],["haast","bijna"],["label","merk"],["evident","vanzelfsprekend"],["pittig","heftig, scherp"],["trend","mode, tendens"],["scepsis","twijfel aan iets"],["homogeen","overal gelijk, eenvormig"],["mainstream","wat de grote massa doet of denkt"]]},
+    {k:"ex", id:"r1w3", type:"gap", title:"Van zelfstandig naar bijvoeglijk naamwoord", instr:"Maak van het zelfstandig naamwoord tussen haakjes een bijvoeglijk naamwoord in de juiste vorm. De betekenis zie je na het controleren.",
+      items:[
+        {q:"België is een (constitutie) ___ monarchie.",a:["constitutionele"],h:"constitutioneel = grondwettelijk"},
+        {q:"De speurders ontdekten (fraude) ___ praktijken in de boekhouding.",a:["frauduleuze"],h:"frauduleus = bedrieglijk"},
+        {q:"De wielrenner leverde een (fabel) ___ prestatie.",a:["fabuleuze"],h:"fabuleus = fabelachtig, ongelooflijk goed"},
+        {q:"Je mag deze (confidentie) ___ informatie niet doorsturen.",a:["confidentiële","confidentiele"],h:"confidentieel = vertrouwelijk"},
+        {q:"De sfeer in de start-up was heel (familie) ___: iedereen tutoyeerde elkaar.",a:["familiair"],h:"familiair = ongedwongen, vertrouwelijk (≠ familiaal = met de familie te maken)"},
+        {q:"Een (innovatie) ___ onderneming won de prijs voor jong ondernemerschap.",a:["innovatieve"],h:"innovatief = vernieuwend"},
+        {q:"Na een (tumult) ___ vergadering werd de begroting toch goedgekeurd.",a:["tumultueuze"],h:"tumultueus = rumoerig, bewogen"}
+      ]},
+    {k:"ex", id:"r1w4", type:"gap", title:"Uitdrukkingen met dieren", instr:"Vul het passende dier in. Na het controleren zie je de betekenis.",
+      items:[
+        {q:"Na twintig jaar hard werken heeft ze haar ___ op het droge.",a:["schaapjes"],h:"genoeg geld hebben om zorgeloos te leven"},
+        {q:"Begin niet over die oude ruzie: je moet geen slapende ___ wakker maken.",a:["honden"],h:"geen problemen oproepen die er (nog) niet zijn"},
+        {q:"Ik kijk eerst de ___ uit de boom voor ik een voorstel doe.",a:["kat"],h:"eerst afwachten hoe de situatie evolueert"},
+        {q:"Tussen al die ingenieurs was de kunstenares een vreemde ___ in de bijt.",a:["eend"],h:"iemand die niet in de groep past"},
+        {q:"Je klaagt over je cadeau? Een gegeven ___ moet je niet in de bek kijken.",a:["paard"],h:"wees niet te kritisch over wat je krijgt"},
+        {q:"Als je dat kleine foutje niet meldt, zal er geen ___ naar kraaien.",a:["haan"],h:"niemand zal er aandacht aan besteden"},
+        {q:"Het probleem sleept al maanden aan: tijd om de ___ bij de hoorns te vatten.",a:["koe","stier"],h:"een moeilijke zaak vastberaden aanpakken"},
+        {q:"Hij oogt stoer, maar hij doet geen ___ kwaad.",a:["vlieg"],h:"heel goedaardig zijn"},
+        {q:"Ze dreigt altijd met straffen, maar blaffende ___ bijten niet.",a:["honden"],h:"wie veel dreigt, doet meestal weinig"},
+        {q:"Laat hem: elk ___ zingt zoals het gebekt is.",a:["vogeltje"],h:"iedereen drukt zich op zijn eigen manier uit"}
+      ]},
+    {k:"ex", id:"r1w5", type:"summary", title:"Samenvatten", textTitle:"Een boodschap op je schouder", min:60, max:80,
+      instr:"Vat de tekst ‘Een boodschap op je schouder’ samen in een doorlopende tekst van 60 tot 80 woorden. Gebruik je eigen woorden."}
+  ]}
+});
+
+/* =========================================================
+   ROUTE 2 – Online en offline
+   ========================================================= */
+ROUTES.push({
+  id:"r2", nr:2, title:"Online en offline",
+  vak:"Mediawijsheid & politiek",
+  ho:"Een mail aan een docent, een studiebegeleider of een stagementor vraagt een heel ander register dan een chatbericht aan je vrienden.",
+  intro:"Je oefent de verleden tijd met ’t kofschip, woorden die je snel verwart (als/dan, u/uw, toen/als), de kenmerken van chattaal en woorden om over politiek en sociale media te praten.",
+  f:{ title:"Foutloos", sub:"O.v.t. met ’t kofschip · als/dan · u/uw · jou/jouw · toen/als", blocks:[
+    {k:"theory", title:"De onvoltooid verleden tijd: soort zoekt soort", html:`
+      <p>Bij regelmatige werkwoorden kijk je naar de <b>laatste klank</b> van de stam. Hoort die klank bij <b>’t kofschip + /(t)sj/</b> (t, k, f, s, ch, p en de sj- of tsj-klank), dan is ze <b>stemloos</b> en schrijf je <b>-te/-ten</b>. Anders schrijf je <b>-de/-den</b>. Een stemloze klank wordt dus gevolgd door een stemloze uitgang: soort zoekt soort.</p>
+      <table>
+        <tr><th></th><th>Regel</th><th>Voorbeelden</th></tr>
+        <tr><td>klank uit ’t kofschip</td><td>stam + te / ten</td><td>werkte · kookte · loste · bofte · wachtte · vergrootte</td></tr>
+        <tr><td>andere klank</td><td>stam + de / den</td><td>voelde · vleide · raadde · antwoordde · verhuisde · erfde</td></tr>
+      </table>
+      <div class="warn"><b>Let op:</b><br>· Het gaat om de <b>klank</b>, niet om de letter: <i>mixen</i> klinkt als /miks/ → <i>mixte</i>.<br>· Kijk bij twijfel naar de infinitief: <i>verhuizen</i> (z) → verhuisde, <i>erven</i> (v) → erfde.<br>· Eindigt de stam al op t of d, dan krijg je een dubbele t of d: <i>wachtte, raadde</i>.</div>
+      <h4>Engelse werkwoorden</h4>
+      <p>Ook werkwoorden uit het Engels zijn regelmatig. Je luistert naar de uitgesproken slotklank:</p>
+      <table>
+        <tr><th>stemloos → -te</th><th>stemhebbend → -de</th></tr>
+        <tr><td>deletete · breakdancete · chatte · crashte · switchte · updatete</td><td>timede · upgradede · facetimede · forwardde · grilde</td></tr>
+      </table>
+      <p>Soms zijn twee vormen correct: <i>leasete/leasede, briefte/briefde</i>. Let ook op <i>promootte</i> (promoten) en <i>grilde</i> (grillen).</p>`, links:[L.wl,L.ta]},
+    {k:"theory", title:"Als of dan? U of uw? Toen of als?", html:`
+      <div class="grid2">
+        <div><h4>Als of dan</h4>
+        <p>Je schrijft <b>dan</b>:</p>
+        <ul><li>na een vergrotende trap: <i>groter dan</i>, <i>meer dan</i></li>
+        <li>na <i>anders</i> of <i>ander(e)</i>: <i>anders dan ik dacht</i></li>
+        <li>na <i>niemand, niets, geen, nooit …</i> als je er <i>anders</i> kunt bijdenken: <i>niets (anders) dan ellende</i></li></ul>
+        <p>In alle andere gevallen schrijf je <b>als</b>: <i>even groot als, net als, dezelfde als</i>.</p></div>
+        <div><h4>U/uw en jou/jouw</h4>
+        <p><b>U</b> en <b>jou</b> zijn persoonlijke voornaamwoorden. Je kunt ze vervangen door <i>mij</i> of <i>hem</i>: <i>Ik bel u morgen.</i></p>
+        <p><b>Uw</b> en <b>jouw</b> zijn bezittelijke voornaamwoorden. Je kunt ze vervangen door <i>mijn</i>: <i>Wat is uw naam? Jouw fiets staat buiten.</i> In plaats van <i>jouw</i> kun je ook <i>je</i> gebruiken.</p>
+        <h4>Toen of als</h4>
+        <p><b>Toen</b> gebruik je voor iets wat één keer gebeurde of voor een afgelopen periode: <i>Toen ik klein was …</i></p>
+        <p><b>Als</b> gebruik je voor iets wat herhaaldelijk gebeurde (je kunt er <i>telkens</i> voor zetten) of voor de toekomst: <i>(Telkens) als het regende …</i> <b>Wanneer</b> is een synoniem van <i>als</i> in de schrijftaal.</p></div>
+      </div>`, links:[L.ta,L.ot]},
+    {k:"ex", id:"r2f1", type:"fix", title:"Redactie: de blunder van de schoolkrant", instr:"Verbeter de genummerde fouten in dit artikel.",
+      doc:{title:"Blunder op de redactie", body:`Vorige week [[1|heerstte]] er grote paniek op de redactie van schoolkrant ‘De Bel’. Een nieuw redactielid [[2|delete]] per vergissing alle foto’s van de schoolfuif. Ze [[3|downloade]] nochtans alles eerst op haar laptop, dacht ze tenminste. De schade bleek veel groter [[4|als]] iedereen had gedacht. [[5|Als]] de hoofdredacteur de fout ontdekte, was het kwaad al [[6|gebeurt]]. Erg pijnlijk, want de krant [[7|promote]] vorige maand nog haar ‘foutloze werking’ op Instagram. De twee verantwoordelijken waren [[8|beide]] zwaar onder de indruk.`},
+      items:[
+        {a:["heerste"],h:"Stam heers (s uit ’t kofschip) + te. Er komt geen extra t bij."},
+        {a:["deletete"],h:"Stam delete, slotklank /t/ → + te."},
+        {a:["downloadde"],h:"Stam download, slotklank /d/ → + de."},
+        {a:["dan"],h:"Na een vergrotende trap (groter) schrijf je dan."},
+        {a:["toen"],h:"Eenmalige gebeurtenis in het verleden → toen."},
+        {a:["gebeurd"],h:"Voltooid deelwoord: o.v.t. gebeurde → gebeurd."},
+        {a:["promootte"],h:"Stam promoot (t) + te."},
+        {a:["beiden"],h:"Zelfstandig gebruikt voor personen → beiden."}
+      ]},
+    {k:"ex", id:"r2f2", type:"gap", title:"Schrijf de o.v.t.", instr:"Vul het werkwoord in de onvoltooid verleden tijd in.",
+      items:[
+        {q:"Hij (besteden) ___ veel tijd aan zijn paper.",a:["besteedde"],h:"Stam besteed (d) + de."},
+        {q:"De gemeente (vergroten) ___ vorig jaar het fietspad.",a:["vergrootte"],h:"Stam vergroot (t) + te."},
+        {q:"Wie (verspreiden) ___ die nepnieuwspost?",a:["verspreidde"],h:"Stam verspreid (d) + de."},
+        {q:"We (wachten) ___ een uur op de uitslag.",a:["wachtten"],h:"Meervoud: stam wacht + ten."},
+        {q:"Mijn oom (erven) ___ een oud huis aan zee.",a:["erfde"],h:"Infinitief met v (stemhebbend) → -de."},
+        {q:"De dj (mixen) ___ twee nummers door elkaar.",a:["mixte"],h:"x klinkt als /ks/ → slotklank s → -te."},
+        {q:"Ze (verhuizen) ___ na haar studies naar Gent.",a:["verhuisde"],h:"Infinitief met z → -de."},
+        {q:"Didier (chatten) ___ tot diep in de nacht.",a:["chatte"],h:"Stam chat (t) + te: chatte."},
+        {q:"Lina (updaten) ___ haar profiel.",a:["updatete"],h:"Stam update, slotklank /t/ → + te."},
+        {q:"Jasmijn (forwarden) ___ de mail naar de hele klas.",a:["forwardde"],h:"Stam forward (d) + de."},
+        {q:"Hamza (facetimen) ___ met zijn grootouders.",a:["facetimede"],h:"Slotklank /m/ → + de."},
+        {q:"De website (crashen) ___ tijdens de verkiezingsavond.",a:["crashte"],h:"Slotklank /sj/ is stemloos → + te."},
+        {q:"Gianni (grillen) ___ groenten op de barbecue.",a:["grilde"],h:"Stam gril (geen dubbele l nodig) + de."},
+        {q:"Zij (switchen) ___ snel van onderwerp.",a:["switchte"],h:"Slotklank /tsj/ is stemloos → + te."}
+      ]},
+    {k:"ex", id:"r2f3", type:"mc", title:"Als of dan · u of uw · jou of jouw · toen of als", inline:true, instr:"Kies het juiste woord.",
+      items:[
+        {q:"Nederlanders zijn gemiddeld groter ___ Belgen.",o:["als","dan"],c:1,h:"Vergrotende trap → dan."},
+        {q:"Hij is even oud ___ zijn neef.",o:["als","dan"],c:0,h:"Gelijkheid → als."},
+        {q:"Ze reageerde anders ___ ik had verwacht.",o:["als","dan"],c:1,h:"Na anders → dan."},
+        {q:"We hadden niets ___ problemen met die app.",o:["als","dan"],c:1,h:"Niets (anders) dan → dan."},
+        {q:"Zij draagt dezelfde jas ___ jij.",o:["als","dan"],c:0},
+        {q:"Hoe was ___ vakantie, mevrouw?",o:["u","uw"],c:1,h:"Bezit: vervang door mijn."},
+        {q:"Mag ik ___ morgen bellen, meneer?",o:["u","uw"],c:0,h:"Vervang door hem: persoonlijk vnw."},
+        {q:"Is dat ___ laptop of de mijne?",o:["jou","jouw"],c:1},
+        {q:"Ik heb ___ gisteren nog gezien.",o:["jou","jouw"],c:0},
+        {q:"___ ik in Londen woonde, at ik elke dag fish and chips.",o:["Toen","Als"],c:0,h:"Afgelopen periode → toen."},
+        {q:"___ het regende, speelden we altijd binnen.",o:["Toen","Als"],c:1,h:"Telkens als → herhaling."},
+        {q:"___ ik mijn diploma heb, ga ik op reis.",o:["Toen","Als"],c:1,h:"Toekomst → als."}
+      ]}
+  ]},
+  g:{ title:"In gesprek", sub:"Chattaal, register en identiteit", blocks:[
+    {k:"theory", title:"Chattaal: snel, kort en informeel", html:`
+      <p>Chattaal is <b>informele schrijftaal</b> die dicht bij spreektaal ligt. Je schrijft snel en kort en voegt emotie toe met emoji’s of hoofdletters. Chattaal schept ook een <b>groepsgevoel</b>: met de woorden die je kiest, toon je bij wie je hoort.</p>
+      <div class="chatwrap">
+        <div class="phone"><div class="who">Lotte ↔ Wout</div>
+          <div class="msg">Heyyy! Ga je strakkes mee naar de bib? Moet nog zoveel doen voor geschiedenis 😩<small>16:02</small></div>
+          <div class="msg me">Kweenie, ben echt kapot. Wrm moeten we da eig kennen??<small>16:05</small></div>
+          <div class="msg">idd 😂 ma kmoet slagen hé<small>16:06</small></div>
+          <div class="msg me">ok ok ik kom! cu 🙌<small>16:07</small></div></div>
+        <div class="phone"><div class="who">Amira ↔ Jonas</div>
+          <div class="msg">OMG heb je de nieuwe video van sam gezien?!?! Echt sooo funny<small>21:40</small></div>
+          <div class="msg me">Haha ja!! Btw zijn we nog on voor zaterdag? Succes met je test morge<small>21:44</small></div>
+          <div class="msg">SUPER BEDANKT, gn8 💯<small>21:45</small></div></div>
+      </div>
+      <p>In een <b>formele context</b>, zoals een mail aan een docent, een sollicitatie of een vraag aan het secretariaat, schakel je over naar een ander <b>register</b>: Standaardnederlands, volledige zinnen, de aanspreekvorm <i>u</i>, een aanhef en een afsluiting, zonder afkortingen of emoji’s.</p>`, links:[L.tt]},
+    {k:"ex", id:"r2g1", type:"match", title:"Herken de kenmerken van chattaal", instr:"Welk kenmerk van chattaal zie je in elk voorbeeld uit de chats hierboven?",
+      pairs:[
+        ["wrm (waarom), idd (inderdaad)","samentrekking"],
+        ["kweenie (ik weet het niet)","verkorting"],
+        ["gn8 (goedenacht)","letters vervangen door cijfers of symbolen"],
+        ["Heyyy, sooo","verdubbeling van letters"],
+        ["?!?!","herhaling van leestekens"],
+        ["OMG, btw","beginletters"],
+        ["funny, on, cu","Engelse woorden"],
+        ["morge (morgen)","laatste letter weglaten"],
+        ["sam (Sam)","geen hoofdletters"],
+        ["SUPER BEDANKT","extra hoofdletters om te benadrukken"],
+        ["😩 🙌 💯","emoji’s"],
+        ["strakkes, kmoet, da","spreektaal of tussentaal: schrijven wat je hoort"]
+      ]},
+    {k:"ex", id:"r2g2", type:"open", title:"Jouw eigen voorbeelden", instr:"Geef bij elk kenmerk een of twee voorbeelden die je zelf gebruikt of vaak leest.",
+      fields:[
+        {id:"k1",l:"Schrijven wat je hoort (fonetisch)",t:"text",ph:"bv. oewist"},
+        {id:"k2",l:"Letters vervangen door cijfers of symbolen",t:"text"},
+        {id:"k3",l:"Geen hoofdletters",t:"text"},
+        {id:"k4",l:"Laatste letter weglaten",t:"text"},
+        {id:"k5",l:"Samentrekkingen",t:"text"},
+        {id:"k6",l:"Beginletters",t:"text"},
+        {id:"k7",l:"Emoji’s",t:"text"},
+        {id:"k8",l:"Engelse woorden",t:"text"},
+        {id:"k9",l:"Verkortingen",t:"text"},
+        {id:"k10",l:"Extra hoofdletters",t:"text"},
+        {id:"k11",l:"Verdubbeling van letters",t:"text"},
+        {id:"k12",l:"Herhaling van leestekens",t:"text"},
+        {id:"k13",l:"Een ander kenmerk dat jij opmerkt",t:"text"}
+      ]},
+    {k:"ex", id:"r2g3", type:"open", title:"Van chatbericht naar mail", instr:"Je bent student en mist morgen een werkcollege. Per ongeluk stuurde je dit bericht naar je docent: <i>‘Hey, kan morge ni komen, ben ziek 🤒 kan u de slides doorsturen? thx’</i>. Herschrijf het als een correcte, beleefde mail.",
+      fields:[
+        {id:"onderwerp",l:"Onderwerpregel",t:"text"},
+        {id:"aanhef",l:"Aanhef",t:"text",ph:"bv. Beste mevrouw …"},
+        {id:"kern",l:"Kern van je bericht",t:"area"},
+        {id:"slot",l:"Afsluiting en groet",t:"text"},
+        {id:"c1",l:"Ik gebruik consequent de u-vorm.",t:"check"},
+        {id:"c2",l:"Ik schrijf in Standaardnederlands, in volledige zinnen.",t:"check"},
+        {id:"c3",l:"Ik gebruik geen afkortingen of emoji’s.",t:"check"},
+        {id:"c4",l:"Mijn vraag is beleefd geformuleerd.",t:"check"},
+        {id:"c5",l:"Ik sluit af met een groet en mijn volledige naam (en opleiding).",t:"check"}
+      ]},
+    {k:"ex", id:"r2g4", type:"open", title:"Reflectie: taal en identiteit", instr:"Bespreek eerst in de klas en noteer daarna je eigen antwoord.",
+      fields:[
+        {id:"r1",l:"Waarom gebruiken jongeren onder elkaar chattaal? Wat zegt het over wie je bent of bij wie je hoort?",t:"area"},
+        {id:"r2",l:"In welke situaties schakel jij bewust over naar Standaardnederlands? Waarom?",t:"area"}
+      ]}
+  ]},
+  w:{ title:"Woordkracht", sub:"Politiek op sociale media · vaste woordparen", blocks:[
+    {k:"reading", id:"t2", title:"Politiek in vijftien seconden", html:`
+      <p>Wie door TikTok of Instagram scrolt, botst steeds vaker op politici. Vooral <b class="v">provocerende</b> filmpjes doen het goed: ze worden massaal gedeeld en belanden in een mum van tijd in de trendinglijsten. Mediaonderzoekers zien een duidelijk patroon. <b class="v">Radicale</b> partijen scoren het best, omdat een <b class="v">gesimplificeerde</b> boodschap beter werkt dan een <b class="v">genuanceerde</b> uitleg. Ze knippen een fel moment uit een parlementair debat en posten het als korte clip. Diepgang en complexiteit verdwijnen daarbij naar de achtergrond.</p>
+      <p>Politici <b class="v">zetten</b> ook <b class="v">in op</b> thema’s die online leven, maar in de klassieke media nog nauwelijks aan bod komen. Ze <b class="v">spelen in op</b> hypes en herkenbare situaties, want dat zijn beproefde trucjes om <b class="v">viraal te gaan</b>.</p>
+      <p>Volgens de onderzoekers krijgt wie zich alleen via sociale media informeert een <b class="v">selectief</b> beeld van het politieke debat. Dat kan de <b class="v">polarisatie</b> in de samenleving <b class="v">in de hand werken</b>: groepen komen steeds scherper tegenover elkaar te staan.</p>`, src:"Oefentekst geschreven voor deze module."},
+    {k:"ex", id:"r2w1", type:"mc", title:"Leestest", instr:"Beantwoord de vragen over de tekst.",
+      items:[
+        {q:"Wat is het onderwerp van de tekst?",o:["hoe politici sociale media gebruiken","hoe het parlement werkt","waarom jongeren geen kranten lezen"],c:0},
+        {q:"Wat is de hoofdgedachte?",o:["Korte, ongenuanceerde clips zijn online succesvol, maar geven een eenzijdig beeld van de politiek.","TikTok is de beste nieuwsbron voor jongeren.","Alle partijen zijn even populair op sociale media."],c:0},
+        {q:"Waarom scoren radicale partijen volgens de onderzoekers het best?",o:["Ze hebben het meeste geld.","Een vereenvoudigde boodschap werkt beter dan een genuanceerde.","Ze posten de langste filmpjes."],c:1},
+        {q:"Welk mogelijk gevolg noemt de tekst?",o:["Jongeren gaan minder stemmen.","De tegenstellingen tussen groepen kunnen groter worden.","Politici worden eerlijker."],c:1},
+        {q:"Je ziet een clip van tien seconden waarin een politicus iets schokkends zegt. Welke vraag stel je best om de betrouwbaarheid te checken?",o:["Hoeveel likes heeft de clip?","Is het fragment uit zijn context geknipt, en wat werd er nog gezegd?","Past de muziek goed bij de clip?"],c:1,h:"Kritisch omgaan met bronnen: zoek het volledige fragment op."}
+      ]},
+    {k:"ex", id:"r2w2", type:"match", title:"Woordenschat: koppel woord en betekenis", instr:"Kies bij elk woord de juiste betekenis.",
+      pairs:[["provocerend","uitdagend"],["gesimplificeerd","vereenvoudigd"],["radicaal","extreem"],["genuanceerd","met oog voor verschillen en details"],["inzetten op","streven naar, sterk focussen op"],["inspelen op","handig gebruikmaken van iets wat leeft"],["viraal gaan","zich razendsnel online verspreiden"],["selectief","waarbij een keuze gemaakt wordt"],["polarisatie","het groeien van tegenstellingen"],["in de hand werken","bevorderen"]]},
+    {k:"ex", id:"r2w3", type:"gap", title:"Vaste woordparen", instr:"Vul het ontbrekende woord van het woordpaar in. De betekenis zie je na het controleren.",
+      items:[
+        {q:"Het publiek stond in vuur en ___ toen de band opkwam.",a:["vlam"],h:"zeer enthousiast"},
+        {q:"De supporters verdedigden hun club met man en ___.",a:["macht"],h:"met alle mogelijke middelen"},
+        {q:"Na al dat trainen had ze die medaille dubbel en ___ verdiend.",a:["dwars"],h:"ruimschoots, heel erg"},
+        {q:"Na wat startproblemen is nu alles in kannen en ___.",a:["kruiken"],h:"helemaal in orde"},
+        {q:"Als puntje bij ___ komt, sta je er alleen voor.",a:["paaltje"],h:"als het erop aankomt"},
+        {q:"Het huis stond leeg: de bewoner had kind noch ___.",a:["kraai"],h:"helemaal geen familie"},
+        {q:"De school wil paal en ___ stellen aan het gsm-gebruik in de klas.",a:["perk"],h:"een grens stellen, een einde maken aan"},
+        {q:"De bakker staat elke dag op voor dag en ___.",a:["dauw"],h:"heel vroeg in de ochtend"},
+        {q:"Bij de verkiezingsuitslag stond het hele dorp in rep en ___.",a:["roer"],h:"in grote opwinding"},
+        {q:"Mijn grootvader is geboren en ___ in Brugge.",a:["getogen"],h:"er geboren en opgegroeid"},
+        {q:"Ze delen al vijftig jaar lief en ___.",a:["leed"],h:"goede en slechte tijden"},
+        {q:"De serie volgt het wel en ___ van een ziekenhuisteam.",a:["wee"],h:"hoe het iemand vergaat"}
+      ]},
+    {k:"ex", id:"r2w4", type:"summary", title:"Samenvatten", textTitle:"Politiek in vijftien seconden", min:60, max:80,
+      instr:"Vat de tekst ‘Politiek in vijftien seconden’ samen in 60 tot 80 woorden. Gebruik je eigen woorden en neem het mogelijke gevolg mee."}
+  ]}
+});
+
+/* =========================================================
+   ROUTE 3 – Eerste indruk
+   ========================================================= */
+ROUTES.push({
+  id:"r3", nr:3, title:"Eerste indruk",
+  vak:"Sport & cultuurbeschouwing",
+  ho:"Op een infodag, een netwerkevent of de eerste dag van je stage leg je contact via een vlotte babbel. Dat heet smalltalk.",
+  intro:"Je oefent het voltooid deelwoord (ook bij Engelse werkwoorden en als bijvoeglijk naamwoord) en moeilijke meervouden. Je leert smalltalken en bouwt woordenschat op om over film te praten, met spreekwoorden als extra.",
+  f:{ title:"Foutloos", sub:"Voltooid deelwoord · voltooid deelwoord als bijvoeglijk naamwoord · meervouden", blocks:[
+    {k:"theory", title:"Het voltooid deelwoord: -t of -d?", html:`
+      <p>Bij regelmatige werkwoorden kijk je weer naar de <b>slotklank van de stam</b>. Hoort die bij <b>’t kofschip + /(t)sj/</b>, dan eindigt het voltooid deelwoord op <b>-t</b>. Anders eindigt het op <b>-d</b>. Eindigt de stam al op t of d, dan voeg je niets toe. Vooraan komt <i>ge-</i>, behalve bij werkwoorden die beginnen met <i>be-, ge-, her-, ont-, ver-, er-</i>.</p>
+      <table>
+        <tr><th>-t (o.v.t. op -te)</th><th>-d (o.v.t. op -de)</th></tr>
+        <tr><td>werken → gewerkt · koken → gekookt · lossen → gelost · etsen → geëtst · vergroten → vergroot · wachten → gewacht</td>
+            <td>voelen → gevoeld · openen → geopend · evalueren → geëvalueerd · antwoorden → geantwoord · bereiden → bereid · verhuizen → verhuisd · erven → geërfd</td></tr>
+      </table>
+      <div class="tip"><b>Twee handige tests:</b> (1) Eindigt de o.v.t. op <i>-te</i>, dan eindigt het voltooid deelwoord op <i>-t</i> (werkte → gewerkt). (2) Verleng het deelwoord met een <i>-e</i> en luister: <i>de gekookte eieren</i>, <i>de geopende deur</i>.</div>
+      <h4>Engelse werkwoorden</h4>
+      <p>Die volgen dezelfde regel: <i>gedeletet, geprint, geëdit, ge-sms’t, geliket, gescoord, getackeld, getimed, gedownload, geüpgraded, gerestyled</i>.</p>
+      <h4>Onregelmatige werkwoorden</h4>
+      <p>Daar verandert vaak de klinker. Die vormen moet je kennen of opzoeken: <i>vinden → gevonden, binden → gebonden, snijden → gesneden, uitglijden → uitgegleden</i>.</p>`, links:[L.wl,L.ta]},
+    {k:"theory", title:"Het voltooid deelwoord als bijvoeglijk naamwoord", html:`
+      <p>Een voltooid deelwoord kan voor een zelfstandig naamwoord staan. Dan krijgt het vaak een -e: <i>gekookt → de gekookte aardappelen</i>.</p>
+      <div class="warn"><b>Verwar het niet met de o.v.t.:</b><br><i>ik heb de mail beantwoord → de <b>beantwoorde</b> mail</i> (en niet de o.v.t. <i>ik beantwoordde</i>)<br><i>ik heb het geld besteed → het <b>bestede</b> geld</i> (en niet <i>ik besteedde</i>)</div>
+      <p>Je past dezelfde spellingregels toe als bij gewone bijvoeglijke naamwoorden. Dat is de <b>analogiestrategie</b>:</p>
+      <table>
+        <tr><th>Bijvoeglijk naamwoord</th><th>Voltooid deelwoord</th><th>Als bijvoeglijk naamwoord</th><th>Wat gebeurt er?</th></tr>
+        <tr><td>wit → de witte muur</td><td>gewit</td><td>de gewitte muur</td><td>verdubbeling</td></tr>
+        <tr><td>dood → de dode man</td><td>gedood</td><td>de gedode man</td><td>verenkeling</td></tr>
+        <tr><td>breed → de brede weg</td><td>verbreed</td><td>de verbrede weg</td><td>verenkeling</td></tr>
+      </table>
+      <h4>Meervouden met een addertje</h4>
+      <p>Sommige woorden uit het Latijn of Grieks hebben een eigen meervoud, soms naast een gewoon meervoud: <i>museum → musea/museums, historicus → historici, decennium → decennia, crisis → crises/crisissen, trauma → trauma’s/traumata</i>. Andere woorden zijn onregelmatig: <i>lam → lammeren, gemoed → gemoederen, been → benen (ledematen)/beenderen (botten)</i>. Woorden als <i>aanbod</i> en <i>raad</i> hebben geen gewoon meervoud. Je gebruikt dan <i>aanbiedingen</i> en <i>raadgevingen</i>. Verwar ook <i>stadion → stadions</i> (sportcomplex) niet met <i>stadium → stadia</i> (fase).</p>`, links:[L.wl,L.ta]},
+    {k:"ex", id:"r3f1", type:"fix", title:"Redactie: een sportverslag verbeteren", instr:"Verbeter de genummerde fouten.",
+      doc:{title:"Over het Kanaal", body:`Doelvrouw Lina De Bock, die vorige zomer aan Chelsea werd verkocht, had haar enkels [[1|ingetapetet]] nadat ze op training hard was [[2|getackelt]]. Twee dagen later heeft ze toch de hele wedstrijd [[3|gespeelt]]. In Engeland is alles tot in de puntjes [[4|georganiseert]] en [[5|getimet]]: de wedstrijden worden gespeeld in prachtig [[6|verlichtte]] stadions vol supporters. Haar foto’s werden deze week duizenden keren [[7|geliked]]. Ze kan rekenen op een [[8|vergrootte]] belangstelling van de Britse pers. Een roddelblad heeft haar zelfs al [[9|gekoppelt]] aan een spits van Arsenal.`},
+      items:[
+        {a:["ingetapet"],h:"Stam tape (slotklank /p/) → -t: ingetapet."},
+        {a:["getackeld"],h:"Slotklank /l/ → -d. Verleng: de getackelde speelster."},
+        {a:["gespeeld"],h:"Slotklank /l/ → -d."},
+        {a:["georganiseerd"],h:"Stam organiseer (r) → -d."},
+        {a:["getimed"],h:"Slotklank /m/ → -d."},
+        {a:["verlichte"],h:"Voltooid deelwoord verlicht + e. Er komt geen dubbele t (≠ o.v.t. verlichtte)."},
+        {a:["geliket"],h:"Slotklank /k/ → -t."},
+        {a:["vergrote"],h:"Vergroot + e (verenkeling): vergrote."},
+        {a:["gekoppeld"],h:"Slotklank /l/ → -d."}
+      ]},
+    {k:"ex", id:"r3f2", type:"gap", title:"Schrijf het voltooid deelwoord", instr:"Vul het correcte voltooid deelwoord in.",
+      items:[
+        {q:"Waar heb je die oude foto’s (vinden) ___?",a:["gevonden"],h:"Onregelmatig."},
+        {q:"De kok heeft zich in zijn duim (snijden) ___.",a:["gesneden"],h:"Onregelmatig."},
+        {q:"De schaatser is op het ijs (uitglijden) ___.",a:["uitgegleden"],h:"Onregelmatig, scheidbaar: uit-ge-gleden."},
+        {q:"Wie heeft deze brief (verzenden) ___?",a:["verzonden"],h:"Onregelmatig, zonder ge- (ver-)."},
+        {q:"Heb jij die oude berichten al (deleten) ___?",a:["gedeletet"],h:"Stam delete (slotklank /t/, uit ’t kofschip) + t → gedeletet."},
+        {q:"De club heeft haar nieuwe spits slecht (promoten) ___.",a:["gepromoot"],h:"Stam promoot eindigt op t → geen extra t."},
+        {q:"Ze heeft haar telefoon nog niet (upgraden) ___.",a:["geüpgraded","geupgraded"],h:"Slotklank /d/ → geüpgraded (met trema)."},
+        {q:"De ploeg heeft de hele namiddag (gamen) ___.",a:["gegamed"],h:"Slotklank /m/ → -d."},
+        {q:"Hij heeft al zijn bestanden naar de cloud (back-uppen) ___.",a:["geback-upt"],h:"Slotklank /p/ → -t."},
+        {q:"We hebben een uur lang (brainstormen) ___.",a:["gebrainstormd"],h:"Slotklank /m/ → -d."},
+        {q:"Wie heeft deze affiche (lay-outen) ___?",a:["gelay-out"],h:"Stam lay-out eindigt al op t."},
+        {q:"Ze heeft vijftig berichten (liken) ___.",a:["geliket"],h:"Slotklank /k/ → -t."},
+        {q:"Sari heeft de hele les (sms’en) ___.",a:["ge-sms't","ge-sms’t"],h:"Slotklank /s/ → -t, met koppelteken en apostrof."},
+        {q:"De speler heeft drie keer (scoren) ___.",a:["gescoord"],h:"Slotklank /r/ → -d."},
+        {q:"De trainer heeft zijn spelers goed (briefen) ___.",a:["gebrieft","gebriefd"],h:"Beide vormen zijn correct."},
+        {q:"Kessia heeft haar kamer volledig (restylen) ___.",a:["gerestyled"],h:"Slotklank /l/ → -d."}
+      ]},
+    {k:"ex", id:"r3f3", type:"gap", title:"Inspecteur Dewaele: voltooid deelwoord als bijvoeglijk naamwoord", instr:"Schrijf het voltooid deelwoord als bijvoeglijk naamwoord in de juiste vorm.",
+      items:[
+        {q:"Over de (verbreden) ___ weg reed inspecteur Dewaele naar de villa.",a:["verbrede"],h:"verbreed → verbrede (verenkeling, net als breed → brede)."},
+        {q:"Op zijn bureau lag een (vergroten) ___ foto van de verdachte.",a:["vergrote"],h:"vergroot → vergrote."},
+        {q:"De villa had een pas (witten) ___ gevel.",a:["gewitte"],h:"gewit → gewitte (verdubbeling, net als wit → witte)."},
+        {q:"Op de vensterbank lag een (doden) ___ wesp.",a:["gedode"],h:"gedood → gedode."},
+        {q:"Het (verwachten) ___ telefoontje kwam om middernacht.",a:["verwachte"],h:"verwacht → verwachte."},
+        {q:"De (beantwoorden) ___ brief lag nog op tafel.",a:["beantwoorde"],h:"beantwoord + e (≠ o.v.t. beantwoordde)."},
+        {q:"Het (besteden) ___ geld was nergens terug te vinden.",a:["bestede"],h:"besteed → bestede (≠ besteedde)."},
+        {q:"De (ontmaskeren) ___ dader bood geen verzet.",a:["ontmaskerde"],h:"ontmaskerd + e."},
+        {q:"Zijn (afmatten) ___ assistente viel bijna in slaap.",a:["afgematte"],h:"afgemat → afgematte."},
+        {q:"Terug op kantoor startte hij zijn (updaten) ___ computer op.",a:["geüpdatete","geupdatete"],h:"geüpdatet + e."},
+        {q:"Alle (vereisen) ___ documenten lagen klaar.",a:["vereiste"],h:"vereist + e."},
+        {q:"Het zorgvuldig (smeden) ___ plan was gelukt.",a:["gesmede"],h:"gesmeed → gesmede."}
+      ]},
+    {k:"ex", id:"r3f4", type:"mc", title:"Meervouden met een addertje", inline:true, instr:"Kies het correcte meervoud.",
+      items:[
+        {q:"het museum → de …",o:["musea","museums","beide zijn correct"],c:2},
+        {q:"de historicus → de …",o:["historicussen","historici","historicus’"],c:1},
+        {q:"het decennium → de …",o:["decennia","decenniumen","decenniën"],c:0},
+        {q:"de crisis → de …",o:["crisises","crises","crisi"],c:1,h:"Ook crisissen is correct."},
+        {q:"het lam → de …",o:["lammen","lammeren","lams"],c:1},
+        {q:"het gemoed → de …",o:["gemoeden","gemoederen","gemoeds"],c:1},
+        {q:"De hond knaagt op de … van de slager.",o:["benen","beenderen"],c:1,h:"Botten → beenderen."},
+        {q:"het aanbod → de …",o:["aanboden","aanbiedingen","aanbods"],c:1},
+        {q:"het stadion → de …",o:["stadions","stadiums","stadionnen"],c:0},
+        {q:"het gen → de …",o:["genen","gens","gennen"],c:0}
+      ]}
+  ]},
+  g:{ title:"In gesprek", sub:"Smalltalk: het ijs breken", blocks:[
+    {k:"theory", title:"Smalltalk: klein gesprek, groot effect", html:`
+      <p><b>Smalltalk</b> is een kort, luchtig gesprek over alledaagse onderwerpen. Het hoofddoel is niet informatie uitwisselen, maar <b>verbondenheid creëren</b>: je breekt het ijs, ontspant de sfeer en legt contact. Veel mensen vinden het moeilijk, omdat ze bang zijn voor stiltes of niet weten waarover ze moeten praten.</p>
+      <div class="grid2">
+        <div><h4>Zo lukt het</h4><ul>
+          <li>Stel <b>open vragen</b> (wat, hoe, waarom) in plaats van ja-neevragen.</li>
+          <li>Luister actief: knik, maak oogcontact, glimlach en vraag door.</li>
+          <li>Vertel ook iets over jezelf, maar monopoliseer het gesprek niet.</li>
+          <li>Vermijd bij een eerste contact gevoelige onderwerpen zoals geld, gezondheid of politiek.</li></ul></div>
+        <div><h4>Onderwerpen</h4><div class="chips"><span>familie</span><span>woonplaats</span><span>vrije tijd</span><span>series & films</span><span>actualiteit</span><span>de situatie</span><span>een waarneming</span><span>plannen</span></div>
+        <h4>Beleefd afsluiten</h4><p>Sluit af met een wens, een reden of een compliment: <i>‘Leuk om je te leren kennen, succes met je keuze!’</i> of <i>‘Ik ga nog even naar de infosessie, misschien tot straks!’</i></p></div>
+      </div>`},
+    {k:"ex", id:"r3g1", type:"open", title:"Voor en na de video", instr:"Je leerkracht toont een video over smalltalk. Noteer vooraf drie vragen waarop de video volgens jou een antwoord geeft. Noteer na het kijken het antwoord op minstens twee vragen en vertel het daarna mondeling na.",
+      fields:[
+        {id:"v1",l:"Vraag 1 (vooraf)",t:"text",ph:"bv. Waarom vinden veel mensen smalltalk moeilijk?"},
+        {id:"v2",l:"Vraag 2 (vooraf)",t:"text"},
+        {id:"v3",l:"Vraag 3 (vooraf)",t:"text"},
+        {id:"a1",l:"Antwoord op een eerste vraag (na het kijken)",t:"area"},
+        {id:"a2",l:"Antwoord op een tweede vraag (na het kijken)",t:"area"}
+      ]},
+    {k:"ex", id:"r3g2", type:"mc", title:"Smalltalk-check", instr:"Kies telkens het beste antwoord.",
+      items:[
+        {q:"Wat is het hoofddoel van smalltalk?",o:["informatie uitwisselen","verbondenheid creëren","iemand overtuigen"],c:1},
+        {q:"Welke vraag is het minst geschikt bij een eerste kennismaking op een infodag?",o:["Wat trok jou aan in deze opleiding?","Hoeveel verdienen je ouders?","Ben je hier met de trein gekomen?"],c:1},
+        {q:"Welke vraag houdt het gesprek het best gaande?",o:["Vind je het hier leuk?","Wat vond je tot nu toe het interessantste van de infodag?","Ben je hier alleen?"],c:1,h:"Een open vraag nodigt uit om meer te vertellen."},
+        {q:"Welke lichaamstaal helpt bij smalltalk?",o:["armen gekruist en wegkijken","oogcontact, knikken en een open houding","voortdurend op je gsm kijken"],c:1},
+        {q:"Hoe sluit je een smalltalkgesprek beleefd af?",o:["Je draait je zonder iets te zeggen om.","‘Leuk om je gesproken te hebben, ik ga nog even naar de infosessie.’","‘Ik moet weg, dit is saai.’"],c:1}
+      ]},
+    {k:"ex", id:"r3g3", type:"match", title:"Openers en afsluiters", instr:"Welk soort zin is het?",
+      pairs:[
+        ["Druk hier, hé? Kom jij ook voor verpleegkunde?","opener: de situatie"],
+        ["Doe jij zelf ook aan sport?","opener: vrije tijd"],
+        ["Al plannen voor de zomer?","opener: plannen"],
+        ["Heb je gehoord dat de treinen morgen staken?","opener: actualiteit"],
+        ["Ik zie aan je sjaal dat je voor Club Brugge supportert.","opener: waarneming"],
+        ["Kom je van ver?","opener: woonplaats"],
+        ["Heb jij die nieuwe reeks al gezien?","opener: series & films"],
+        ["Leuk je te leren kennen, succes met je keuze!","afsluiter"]
+      ]},
+    {k:"ex", id:"r3g4", type:"open", title:"Smalltalk in duo", instr:"Smalltalk per twee gedurende ongeveer twee minuten. Kies vooraf een situatie, bijvoorbeeld een infodag, een studentenjob, een receptie of een wachtrij. Bereid je voor en beoordeel daarna een ander duo.",
+      fields:[
+        {id:"sit",l:"Onze situatie",t:"text"},
+        {id:"op",l:"Drie openingsvragen",t:"area"},
+        {id:"door",l:"Een doorvraag die ik kan stellen",t:"text"},
+        {id:"af",l:"Mijn afsluiter",t:"text"},
+        {id:"duo",l:"Beoordeeld duo",t:"text"},
+        {id:"c1",l:"Ze stelden open vragen en vroegen door.",t:"check"},
+        {id:"c2",l:"Hun lichaamstaal was open (oogcontact, glimlach).",t:"check"},
+        {id:"c3",l:"Ze sloten beleefd af.",t:"check"},
+        {id:"verb",l:"Hebben ze verbondenheid gecreëerd? Waaraan merkte je dat?",t:"area"}
+      ]}
+  ]},
+  w:{ title:"Woordkracht", sub:"Een filmrecensie lezen · spreekwoorden", blocks:[
+    {k:"reading", id:"t3", title:"Het stille erf (recensie)", html:`
+      <p>Het is de zomer van 1976, de <b class="v">setting</b> een afgelegen boerderij in het <b class="v">rurale</b> Pajottenland. De moeder is voortdurend <b class="v">geagiteerd</b>, de vader zwijgt en drinkt. Door de ogen van de tienjarige Mira kijken we naar een gezin dat langzaam uit elkaar valt.</p>
+      <p>Het is de eerste langspeelfilm van regisseur Jonas Verhaegen, die al een indrukwekkend <b class="v">palmares</b> aan kortfilms en documentaires heeft. Verhaegen brengt alles <b class="v">minutieus</b> in beeld: een trillend glas, een deur die net niet dichtvalt. De film is <b class="v">fragiel</b> en ingetogen, en toont de stilte als een <b class="v">cocon</b> waarin het meisje zich terugtrekt.</p>
+      <p>Op het filmfestival werd de film <b class="v">lovend</b> onthaald. Wie hem bekijkt, wordt <b class="v">genoopt tot</b> <b class="v">alertheid</b>: wie even wegkijkt, mist de kleine gebaren die eigenlijk alles vertellen.</p>`, src:"Oefentekst over een fictieve film, geschreven voor deze module."},
+    {k:"ex", id:"r3w1", type:"mc", title:"Leestest", instr:"Beantwoord de vragen over de recensie.",
+      items:[
+        {q:"Wat voor tekst is dit?",o:["een interview","een recensie","een nieuwsbericht"],c:1},
+        {q:"Wat is de hoofdgedachte?",o:["Het stille erf is een subtiele, zorgvuldig gefilmde film over een gezin in crisis.","De film speelt zich af in een grote stad.","De regisseur maakt vooral komedies."],c:0},
+        {q:"Waarom moet de kijker alert blijven?",o:["De film duurt erg lang.","Veel betekenis zit in kleine details en gebaren.","De ondertitels gaan snel."],c:1},
+        {q:"Wat betekent ‘de stilte als een cocon’ hier?",o:["Mira slaapt in een tent.","Mira trekt zich in de stilte terug om zich te beschermen.","De film heeft geen geluid."],c:1},
+        {q:"Wat vindt de recensent van de film?",o:["eerder negatief","neutraal, zonder oordeel","duidelijk positief"],c:2}
+      ]},
+    {k:"ex", id:"r3w2", type:"match", title:"Woordenschat: koppel woord en betekenis", instr:"Kies bij elk woord de juiste betekenis.",
+      pairs:[["setting","omgeving waarin het verhaal zich afspeelt"],["ruraal","landelijk"],["geagiteerd","nerveus en opgewonden"],["palmares","lijst van belangrijke prestaties"],["minutieus","uiterst zorgvuldig"],["fragiel","breekbaar"],["cocon","beschermd omhulsel"],["lovend","vol lof"],["nopen tot","ergens toe dwingen"],["alertheid","waakzaamheid"]]},
+    {k:"ex", id:"r3w3", type:"mc", title:"Welk spreekwoord past?", instr:"Kies het spreekwoord of de uitdrukking die bij de situatie past.",
+      items:[
+        {q:"Tom bleef drie maanden solliciteren en kreeg uiteindelijk zijn droomjob.",o:["De aanhouder wint.","Hoge bomen vangen veel wind.","Er zit een addertje onder het gras."],c:0},
+        {q:"Het contract leek perfect, maar in de kleine lettertjes stond een dure verplichting.",o:["De appel valt niet ver van de boom.","Er zit een addertje onder het gras.","Met de deur in huis vallen."],c:1},
+        {q:"Net als haar moeder is Sara een fantastische kok.",o:["De appel valt niet ver van de boom.","Op een blauwe maandag.","De aanhouder wint."],c:0},
+        {q:"Hij verkocht zijn bijna nieuwe fiets voor tien euro.",o:["Het over een andere boeg gooien.","Iets voor een appel en een ei verkopen.","Met zijn gat in de boter vallen."],c:1},
+        {q:"Als minister krijgt ze voortdurend kritiek over zich heen.",o:["Hoge bomen vangen veel wind.","Door de bomen het bos niet meer zien.","De aanhouder wint."],c:0},
+        {q:"Ik heb daar maar heel kort gewerkt.",o:["voor dag en dauw","op een blauwe maandag","met man en macht"],c:1},
+        {q:"Je staart je blind op details en mist het grote probleem.",o:["Door de bomen het bos niet meer zien.","Met de deur in huis vallen.","Hoge bomen vangen veel wind."],c:0},
+        {q:"Onze aanpak werkt niet. We proberen het op een andere manier.",o:["het over een andere boeg gooien","met de deur in huis vallen","de kat uit de boom kijken"],c:0},
+        {q:"Zonder enige inleiding vertelde hij meteen dat hij stopte.",o:["met zijn gat in de boter vallen","met de deur in huis vallen","de koe bij de hoorns vatten"],c:1},
+        {q:"Ze erfde onverwacht een appartement aan zee.",o:["met haar gat in de boter vallen","op een blauwe maandag","voor een appel en een ei"],c:0}
+      ]},
+    {k:"ex", id:"r3w4", type:"summary", title:"Samenvatten", textTitle:"Het stille erf", min:60, max:80,
+      instr:"Vat de recensie samen in 60 tot 80 woorden: waarover gaat de film, wat is er bijzonder aan en wat is het oordeel?"}
+  ]}
+});
+
+/* =========================================================
+   ROUTE 4 – Wat je lichaam zegt
+   ========================================================= */
+ROUTES.push({
+  id:"r4", nr:4, title:"Wat je lichaam zegt",
+  vak:"Geschiedenis & gedragswetenschappen",
+  ho:"Bij een presentatie, een mondeling examen of een sollicitatiegesprek beoordeelt je publiek niet alleen wat je zegt, maar ook hoe je het brengt.",
+  intro:"Je oefent het meervoud op -s of -’s, de bezitsvorm van eigennamen en de keuze tussen dat en wat. Je onderzoekt non-verbale communicatie en leert woorden om over geschiedenis en wetenschap te praten, met homofonen als extra.",
+  f:{ title:"Foutloos", sub:"Meervoud -s/-’s · bezitsvorm van eigennamen · dat of wat", blocks:[
+    {k:"theory", title:"-s, -’s of -’?", html:`
+      <div class="grid2">
+        <div><h4>Meervoud op -s</h4>
+        <ul><li>Normaal schrijf je de <b>-s</b> aan het woord vast: <i>tafels, horloges</i>.</li>
+        <li>Eindigt het woord op een <b>enkele lange klinker</b> (a, i, o, u, y), dan schrijf je <b>-’s</b>, omdat je het anders verkeerd zou lezen: <i>sofa’s, ski’s, foto’s, menu’s</i>.</li>
+        <li>Is er geen leesverwarring mogelijk, dan schrijf je geen apostrof: <i>cafés, taboes, dictees, bureaus, shampoos</i>.</li>
+        <li><b>-y</b> na een medeklinker → <b>-’s</b>: <i>baby’s, hobby’s, pony’s</i>. <b>-y</b> na een klinker → <b>-s</b>: <i>cowboys, jockeys</i>.</li></ul></div>
+        <div><h4>Bezitsvorm van eigennamen</h4>
+        <ul><li>Normaal: <b>-s</b> eraan vast: <i>Jasons laptop, Griets fiets</i>.</li>
+        <li>Lange klinker a, i, o, u, y op het eind: <b>-’s</b>: <i>Tamara’s kat, Kafka’s romans</i>. Bij <i>José</i> is er geen verwarring: <i>Josés boek, Andrés vrouw</i>.</li>
+        <li><b>-y</b> na een medeklinker: <i>Mandy’s</i>. Na een klinker: <i>Tobeys</i>.</li>
+        <li>Eindigt de naam op een <b>sisklank</b> (s, z, x, ce, sch), dan schrijf je alleen een apostrof: <i>Els’ dochter, Felix’ bal, Grace’ job</i>.</li>
+        <li>Dat geldt ook bij een geschreven maar niet uitgesproken s: <i>Louis’ pennenzak</i>.</li></ul></div>
+      </div>
+      <h4>Dat of wat?</h4>
+      <p>Na een het-woord gebruik je <b>dat</b>: <i>het meisje dat won, het boek dat ik las</i>. Je gebruikt <b>wat</b>:</p>
+      <ul><li>na een overtreffende trap zonder zelfstandig naamwoord: <i>het mooiste wat ik ooit zag</i> (maar: <i>het mooiste boek <b>dat</b> …</i>)</li>
+      <li>na onbepaalde woorden zoals <i>iets, niets, alles, veel, weinig, het enige, het eerste</i>: <i>Alles wat je zegt …</i></li>
+      <li>als het verwijst naar een hele zin: <i>Hij kwam te laat, wat ik jammer vond.</i></li></ul>`, links:[L.wl,L.ta,L.tt]},
+    {k:"ex", id:"r4f1", type:"fix", title:"Redactie: het afstudeerfeest", instr:"Verbeter de genummerde fouten.",
+      doc:{title:"Feest tot in de vroege uurtjes", body:`De [[1|diskjockey’s]] Rik en Femke zorgden voor een geweldige sfeer op [[2|Sarah’s]] afstudeerfeest. Dat is het minste [[3|dat]] je ervan kunt zeggen. De hele familie was erbij, zelfs haar beide [[4|opas]]. Sarah kreeg heel wat [[5|cadeau’s]], want ze gaat volgend jaar geschiedenis studeren. Vooral [[6|Louis]] geschenk viel in de smaak: een gesigneerd exemplaar van [[7|Mulisch]] bekendste roman. Jammer dat [[8|Bettys]] beste vriend te veel had gedronken. Het enige [[9|dat]] hij zich van het feest herinnert, is zijn hoofdpijn.`},
+      items:[
+        {a:["diskjockeys"],h:"-y na een klinker (e) → -s."},
+        {a:["sarahs"],h:"Sarah eindigt op een h: geen leesverwarring → Sarahs."},
+        {a:["wat"],h:"Na ‘het minste’ (overtreffende trap zonder zn) → wat."},
+        {a:["opa's","opa’s"],h:"Lange klinker a → -’s."},
+        {a:["cadeaus"],h:"Geen leesverwarring mogelijk → cadeaus."},
+        {a:["louis'","louis’"],h:"Niet-uitgesproken s → alleen een apostrof."},
+        {a:["mulisch'","mulisch’"],h:"Sisklank → alleen een apostrof."},
+        {a:["betty's","betty’s"],h:"-y na een medeklinker → -’s."},
+        {a:["wat"],h:"Na ‘het enige’ → wat."}
+      ]},
+    {k:"ex", id:"r4f2", type:"gap", title:"Schrijf het meervoud", instr:"Schrijf het meervoud.",
+      items:[
+        {q:"de sofa → de ___",a:["sofa's"],h:"lange a → -’s"},
+        {q:"het menu → de ___",a:["menu's"],h:"lange u → -’s"},
+        {q:"het café → de ___",a:["cafés"],h:"geen leesverwarring"},
+        {q:"het taboe → de ___",a:["taboes"]},
+        {q:"het dictee → de ___",a:["dictees"]},
+        {q:"de ski → de ___",a:["ski's"]},
+        {q:"de hobby → de ___",a:["hobby's"],h:"-y na medeklinker"},
+        {q:"de jockey → de ___",a:["jockeys"],h:"-y na klinker"},
+        {q:"het bureau → de ___",a:["bureaus"]},
+        {q:"de spray → de ___",a:["sprays"],h:"-y na klinker"},
+        {q:"de paraplu → de ___",a:["paraplu's"]},
+        {q:"de haiku → de ___",a:["haiku's"]},
+        {q:"de alinea → de ___",a:["alinea's"]},
+        {q:"het decolleté → de ___",a:["decolletés"]}
+      ]},
+    {k:"ex", id:"r4f3", type:"gap", title:"Schrijf de bezitsvorm", instr:"Herschrijf met een bezitsvorm. Schrijf alleen de naam in de bezitsvorm.",
+      items:[
+        {q:"de fiets van Griet → ___ fiets",a:["griets"]},
+        {q:"het boek van José → ___ boek",a:["josés"]},
+        {q:"de kat van Tamara → ___ kat",a:["tamara's"]},
+        {q:"de bloemen van Mandy → ___ bloemen",a:["mandy's"]},
+        {q:"de gsm van Joey → ___ gsm",a:["joeys"],h:"-y na een klinker → -s."},
+        {q:"de dochter van Els → ___ dochter",a:["els'"],h:"Sisklank → ’."},
+        {q:"het schaakbord van Alex → ___ schaakbord",a:["alex'"],h:"x = sisklank."},
+        {q:"de vriend van Thomas → ___ vriend",a:["thomas'"]},
+        {q:"de pennenzak van Louis → ___ pennenzak",a:["louis'"]},
+        {q:"de vrouw van André → ___ vrouw",a:["andrés"]},
+        {q:"de romans van Kafka → ___ romans",a:["kafka's"]},
+        {q:"de job van Grace → ___ job",a:["grace'"],h:"ce = sisklank."},
+        {q:"het huis van Lore → ___ huis",a:["lores"]},
+        {q:"de viool van Bart Vanhee → Bart ___ viool",a:["vanhees"]}
+      ]},
+    {k:"ex", id:"r4f4", type:"mc", title:"Dat of wat?", inline:true, instr:"Kies het juiste betrekkelijk voornaamwoord.",
+      items:[
+        {q:"Het eerste ___ ik me herinner, is de geur van de zee.",o:["dat","wat"],c:1},
+        {q:"Dat is het mooiste ___ ik ooit gezien heb.",o:["dat","wat"],c:1},
+        {q:"Het meisje ___ de wedstrijd won, heet Hira.",o:["dat","wat"],c:0},
+        {q:"Alles ___ je zegt, wordt genoteerd.",o:["dat","wat"],c:1},
+        {q:"Dit is het spannendste boek ___ ik ooit las.",o:["dat","wat"],c:0,h:"Er staat een zelfstandig naamwoord (boek) → dat."},
+        {q:"Er is weinig ___ haar ontgaat.",o:["dat","wat"],c:1},
+        {q:"Hij kwam weer te laat, ___ de leerkracht niet kon appreciëren.",o:["dat","wat"],c:1,h:"Verwijst naar de hele zin."},
+        {q:"Het gebouw ___ instortte, dateerde uit 1903.",o:["dat","wat"],c:0},
+        {q:"Is er iets ___ ik voor je kan doen?",o:["dat","wat"],c:1},
+        {q:"Het enige ___ telt, is je inzet.",o:["dat","wat"],c:1}
+      ]}
+  ]},
+  g:{ title:"In gesprek", sub:"Non-verbale communicatie en lichaamstaal", blocks:[
+    {k:"theory", title:"Je lichaam praat altijd mee", html:`
+      <p>Communicatie is meer dan woorden. Met je <b>lichaamstaal</b> (gezichtsuitdrukking, gebaren, houding, oogcontact en afstand) en je <b>stem</b> (toon, tempo, volume) geef je voortdurend signalen. Non-verbale signalen kunnen je woorden <b>versterken</b>, <b>aanvullen</b> of net <b>tegenspreken</b>.</p>
+      <div class="grid2">
+        <div><h4>Aangeboren of aangeleerd?</h4>
+        <p>Sommige signalen zijn <b>aangeboren</b> en bijna overal ter wereld hetzelfde: lachen, huilen, blozen, geeuwen, zweten, vergrote pupillen. Andere zijn <b>aangeleerd</b> en verschillen per cultuur of groep: knipogen, een hand geven, buigen, de duim opsteken.</p></div>
+        <div><h4>Eén gebaar, meerdere betekenissen</h4>
+        <p>Een ring van duim en wijsvinger betekent bij ons ‘oké’. Duikers bedoelen ermee ‘alles in orde’, in het boeddhisme is het een symbool voor uitleg en discussie, en in sommige landen is het een belediging. De <b>context</b> en de <b>cultuur</b> bepalen wat een gebaar betekent.</p></div>
+      </div>
+      <div class="warn"><b>Leugens ontmaskeren?</b> Afwijkend oogcontact, bewegingen die je woorden tegenspreken of een emotie die niet past, worden vaak genoemd als leugensignalen. Wees kritisch: zulke signalen kunnen ook op zenuwen, verlegenheid of culturele gewoonten wijzen. Lichaamstaal is een aanwijzing, geen bewijs.</div>`},
+    {k:"ex", id:"r4g1", type:"match", title:"Welke indruk geeft deze lichaamstaal?", instr:"Koppel elke beschrijving aan de indruk die ze meestal geeft.",
+      pairs:[
+        ["armen stevig gekruist, blik naar beneden","gesloten"],
+        ["open handpalmen, ontspannen schouders","open en eerlijk"],
+        ["opgeheven wijsvinger richting de ander","terechtwijzend"],
+        ["trommelen met de vingers op tafel","ongeduldig"],
+        ["achteroverleunen met de handen achter het hoofd","zelfingenomen"],
+        ["schouders ophalen en wegkijken","onverschillig"],
+        ["rechtop staan, stevige handdruk, oogcontact","zelfverzekerd"],
+        ["hoofd in de handen, schokkende schouders","wanhopig"],
+        ["met de hand naar een stoel wijzen en glimlachen","uitnodigend"]
+      ]},
+    {k:"ex", id:"r4g2", type:"mc", title:"Aangeboren of aangeleerd?", inline:true, instr:"Is het non-verbale signaal aangeboren of aangeleerd?",
+      items:[
+        {q:"lachen",o:["aangeboren","aangeleerd"],c:0,h:"Vreugde, maar ook zenuwachtigheid."},
+        {q:"knipogen",o:["aangeboren","aangeleerd"],c:1,h:"Een gedeeld geheim, verstandhouding."},
+        {q:"huilen",o:["aangeboren","aangeleerd"],c:0},
+        {q:"blozen",o:["aangeboren","aangeleerd"],c:0,h:"Schaamte; bijna niet te onderdrukken."},
+        {q:"een hand geven",o:["aangeboren","aangeleerd"],c:1},
+        {q:"geeuwen",o:["aangeboren","aangeleerd"],c:0},
+        {q:"vergrote pupillen",o:["aangeboren","aangeleerd"],c:0,h:"Minder licht, opwinding of angst. Je bent je er niet van bewust."},
+        {q:"de duim opsteken",o:["aangeboren","aangeleerd"],c:1},
+        {q:"buigen als begroeting",o:["aangeboren","aangeleerd"],c:1},
+        {q:"zweten",o:["aangeboren","aangeleerd"],c:0}
+      ]},
+    {k:"ex", id:"r4g3", type:"mc", title:"Gebaren en signalen interpreteren", instr:"Kies het beste antwoord.",
+      items:[
+        {q:"Een duiker vormt onder water een ring met duim en wijsvinger. Wat bedoelt hij?",o:["Ik heb geen lucht meer.","Alles is in orde.","Ik wil naar boven."],c:1},
+        {q:"Waarom kan hetzelfde gebaar iets anders betekenen?",o:["Gebaren zijn altijd toevallig.","De betekenis hangt af van cultuur, groep en context.","Alleen woorden hebben echt betekenis."],c:1},
+        {q:"Welk signaal kun je bijna niet onderdrukken?",o:["knipogen","blozen","een hand geven"],c:1},
+        {q:"Iemand zegt ‘Top idee!’, maar schudt licht het hoofd en kijkt weg. Wat valt op?",o:["Verbale en non-verbale signalen spreken elkaar tegen.","Hij is heel enthousiast.","Er is niets aan de hand."],c:0},
+        {q:"Hoe betrouwbaar is lichaamstaal om een leugen te herkennen?",o:["Volledig betrouwbaar: wie wegkijkt, liegt.","Beperkt: wegkijken kan ook op zenuwen of een culturele gewoonte wijzen.","Helemaal niet: lichaamstaal zegt nooit iets."],c:1}
+      ]},
+    {k:"ex", id:"r4g4", type:"open", title:"Kijken zonder geluid", instr:"Je leerkracht toont een filmfragment, bijvoorbeeld uit <i>Enola Holmes</i>, eerst zonder geluid en ondertitels en daarna met. Interpreteer de lichaamstaal.",
+      fields:[
+        {id:"z1",l:"Zonder geluid: wat gebeurt er volgens jou?",t:"area"},
+        {id:"z2",l:"Welke lichaamstaal valt op (houding, positie tegenover elkaar, blik, gebaren)?",t:"area"},
+        {id:"m1",l:"Met geluid: wat weet je nu meer?",t:"area"},
+        {id:"m2",l:"Wat klopte er wel en niet aan je eerste interpretatie?",t:"area"}
+      ]},
+    {k:"ex", id:"r4g5", type:"open", title:"Spel: twee waarheden en een leugen", instr:"Bedenk drie uitspraken over jezelf: twee zijn waar en één is gelogen. De klas raadt welke de leugen is. Let ook op de lichaamstaal van je klasgenoten.",
+      fields:[
+        {id:"u1",l:"Uitspraak 1",t:"text"},
+        {id:"u2",l:"Uitspraak 2",t:"text"},
+        {id:"u3",l:"Uitspraak 3",t:"text"},
+        {id:"leugen",l:"Welke is de leugen? (alleen voor jezelf)",t:"text"},
+        {id:"obs",l:"Bij een klasgenoot: welke signalen deden je twijfelen? Klopte je gok?",t:"area"}
+      ]}
+  ]},
+  w:{ title:"Woordkracht", sub:"Woorden uit wetenschap en geschiedenis · homofonen", blocks:[
+    {k:"reading", id:"t4", title:"Geschiedenis in de spotlights", html:`
+      <p>Geschiedenis is populairder dan ooit. Historische podcasts staan <b class="v">steevast</b> bovenaan de downloadlijsten, documentaires halen hoge kijkcijfers en in praatprogramma’s mag een historicus met een <b class="v">kwinkslag</b> de actualiteit duiden.</p>
+      <p>Toch klinkt er ook kritiek. Sommigen vinden dat de hedendaagse historicus maar <b class="v">een schim is van</b> de grote namen van vroeger, die nog brede overzichtswerken schreven. Aan de universiteit leren studenten vooral kritisch kijken: bronnen toetsen en <b class="v">collectieve</b> verhalen over het verleden <b class="v">debunken</b>, dat wil zeggen aantonen dat ze niet kloppen.</p>
+      <p>Volgens de critici is het <b class="v">academische</b> onderwijs de voorbije <b class="v">decennia</b> ook sterk gericht op zoveel mogelijk studenten vlot laten slagen. De <b class="v">consequentie</b> zou zijn dat er vooral kritische <b class="v">allrounders</b> afstuderen, met een eerder <b class="v">hapsnap</b> kennis van de geschiedenis. Anderen zien dat net als een sterkte: wie leert twijfelen, laat zich minder snel iets wijsmaken.</p>`, src:"Oefentekst geschreven voor deze module."},
+    {k:"ex", id:"r4w1", type:"mc", title:"Leestest", instr:"Beantwoord de vragen over de tekst.",
+      items:[
+        {q:"Wat is het onderwerp?",o:["de rol en opleiding van historici vandaag","de geschiedenis van podcasts","het leven van beroemde historici"],c:0},
+        {q:"Wat bedoelen de critici met ‘een schim van de grote namen van vroeger’?",o:["De historici van nu zijn veel minder indrukwekkend dan die van vroeger.","De historici van nu verschijnen nooit op tv.","De historici van nu werken ’s nachts."],c:0},
+        {q:"Wat leren studenten volgens de tekst vooral?",o:["jaartallen van buiten leren","kritisch omgaan met bronnen en verhalen","zelf podcasts maken"],c:1},
+        {q:"Welke tegenstem geeft de tekst op het einde?",o:["Kritisch denken beschermt je tegen misleiding.","Kritiek op historici is altijd overbodig.","Podcasts zijn onbetrouwbaar."],c:0}
+      ]},
+    {k:"ex", id:"r4w2", type:"match", title:"Woordenschat: koppel woord en betekenis", instr:"Kies bij elk woord de juiste betekenis.",
+      pairs:[["steevast","volgens vaste gewoonte, altijd"],["kwinkslag","geestige opmerking"],["een schim zijn van","veel minder goed zijn dan"],["collectief","gezamenlijk, door velen gedeeld"],["academisch","in verband met de universiteit"],["decennium","periode van tien jaar"],["consequentie","gevolg"],["allrounder","iemand die van alles wat kan"],["hapsnap","willekeurig, zonder samenhang"],["debunken","aantonen dat iets niet klopt"]]},
+    {k:"theory", title:"Homofonen", html:`<p><b>Homofonen</b> zijn woorden met dezelfde uitspraak, maar een andere spelling en betekenis: <i>veilen</i> (verkopen op een veiling) en <i>vijlen</i> (met een vijl bewerken). Bij <b>ei</b> of <b>ij</b> helpt vaak alleen inprenten. Zoek bij twijfel op en maak een eigen zin.</p>`, links:[L.wl,L.anw]},
+    {k:"ex", id:"r4w3", type:"gap", title:"Homofonen in context", instr:"Kies het juiste woord.",
+      items:[
+        {q:"Grootmoeder heeft een prachtige ___ tafel.",o:["eiken","ijken"],a:["eiken"],h:"eiken = van eikenhout"},
+        {q:"De dienst Metrologie moet de weegschalen op de markt ___.",o:["eiken","ijken"],a:["ijken"],h:"ijken = officieel controleren of een meettoestel juist is"},
+        {q:"Het ___ van de rivier stijgt na de regen.",o:["peil","pijl"],a:["peil"],h:"peil = hoogte, niveau"},
+        {q:"De boogschutter schoot zijn ___ midden in de roos.",o:["peil","pijl"],a:["pijl"]},
+        {q:"Deze helling is te ___ voor beginners.",o:["steil","stijl"],a:["steil"]},
+        {q:"Haar ___ van schrijven is helder en direct.",o:["steil","stijl"],a:["stijl"]},
+        {q:"Volgend jaar wil ik door Japan ___.",o:["reizen","rijzen"],a:["reizen"]},
+        {q:"Door de gist zal het deeg ___.",o:["reizen","rijzen"],a:["rijzen"],h:"rijzen = omhooggaan"},
+        {q:"Het veilinghuis gaat het schilderij ___.",o:["veilen","vijlen"],a:["veilen"]},
+        {q:"Hij moet de scherpe randjes van het hout nog ___.",o:["veilen","vijlen"],a:["vijlen"]},
+        {q:"De gids zal de groep door het museum ___.",o:["leiden","lijden"],a:["leiden"]},
+        {q:"De patiënt mag niet onnodig ___.",o:["leiden","lijden"],a:["lijden"]}
+      ]},
+    {k:"ex", id:"r4w4", type:"summary", title:"Samenvatten", textTitle:"Geschiedenis in de spotlights", min:60, max:80,
+      instr:"Vat de tekst samen in 60 tot 80 woorden. Vermeld zowel de kritiek als de tegenstem."}
+  ]}
+});
+
+/* =========================================================
+   ROUTE 5 – Vertel het verhaal
+   ========================================================= */
+const TUS = ["(niets)","e","en","n"];
+ROUTES.push({
+  id:"r5", nr:5, title:"Vertel het verhaal",
+  vak:"Gezondheid & zorg · bedrijfsbeheer",
+  ho:"Met een sterke anekdote open je een presentatie of pitch. In je cursussen kom je bovendien veel academische woorden tegen.",
+  intro:"Je oefent de gebiedende wijs en de tussenletter -e(n) in samenstellingen. Je leert boeiend vertellen met storytellingtechnieken en bouwt academische woordenschat op.",
+  f:{ title:"Foutloos", sub:"Gebiedende wijs · tussenletter -e(n)", blocks:[
+    {k:"theory", title:"De gebiedende wijs (imperatief)", html:`
+      <p>De gebiedende wijs is gelijk aan de <b>ik-vorm</b> (de stam) van het werkwoord: <i>Help me! Wacht hier! Antwoord eens! Word wakker! Hou vol!</i> (ook <i>houd</i> is correct). Het werkwoord <i>zijn</i> heeft een eigen vorm: <b>wees</b> (<i>Wees geduldig!</i>).</p>
+      <h4>Met u erbij</h4>
+      <p>Staat <i>u</i> in de zin, vraag je dan af of <i>u</i> het <b>onderwerp</b> is:</p>
+      <table>
+        <tr><th>u = onderwerp → vorm van de o.t.t. bij u (+t)</th><th>u = geen onderwerp (= ‘uzelf’) → stam (geen t)</th></tr>
+        <tr><td><i>Neemt u plaats.</i> (u neemt)<br><i>Wendt u zich tot de balie.</i> (u wendt zich)<br><i>Meldt u zich aan.</i></td><td><i>Hoed u voor zakkenrollers.</i><br><i>Meld u aan.</i> (meld jezelf aan)<br><i>Kleed u aan.</i></td></tr>
+      </table>
+      <div class="tip"><b>Test:</b> staat er nog een <i>zich</i> in de zin, dan is <i>u</i> het onderwerp en schrijf je een t (<i>Meldt u zich aan</i>). Kun je <i>u</i> vervangen door <i>jezelf</i>, dan is het geen onderwerp en schrijf je geen t (<i>Meld u aan</i>).</div>`, links:[L.ta,L.tt]},
+    {k:"theory", title:"De tussenletter -e(n) in samenstellingen", html:`
+      <p>Kijk eerst naar het <b>meervoud van het linkerdeel</b>.</p>
+      <table>
+        <tr><th>Linkerdeel</th><th>Schrijf</th><th>Voorbeelden</th></tr>
+        <tr><td>zn met alleen een meervoud op -en, of op -en én -s</td><td>-en</td><td>eikenboom · boekenkast · lerarenkamer · pannenkoek</td></tr>
+        <tr><td>persoon met een mannelijke vorm zonder -e en een vrouwelijke met -e</td><td>-en</td><td>agentenuniform · studentenrestaurant</td></tr>
+        <tr><td>zn op -e met alleen een meervoud op -n</td><td>-n</td><td>bejaardenflat · ziekenwagen</td></tr>
+        <tr><td>zn op -e met alleen een meervoud op -s, of op -n én -s</td><td>niets</td><td>aspergesoep · horlogewinkel · lindethee · gedachtegang</td></tr>
+      </table>
+      <h4>Uitzonderingen: je schrijft -e</h4>
+      <table>
+        <tr><th>Wanneer?</th><th>Voorbeelden</th></tr>
+        <tr><td>Het linkerdeel heeft geen meervoud (eindigt het al op -e, dan voeg je niets toe).</td><td>rijstevlaai · tarwebrood</td></tr>
+        <tr><td>Het linkerdeel is uniek in die context.</td><td>zonnebril · maneschijn · Koninginnedag</td></tr>
+        <tr><td>Het linkerdeel versterkt de betekenis (= heel, erg).</td><td>apetrots · reuzeleuk · beresterk</td></tr>
+        <tr><td>Het linkerdeel is een bijvoeglijk naamwoord (op -en: -en).</td><td>rodekool · hogeschool · maar: dronkenlap</td></tr>
+        <tr><td>Het linkerdeel komt van een werkwoord.</td><td>spinnewiel · wiegelied · dwingeland</td></tr>
+        <tr><td>Het woord voelt niet meer als samenstelling (versteend).</td><td>bruidegom · elleboog · ruggespraak · bakkebaard · kinnebak</td></tr>
+      </table>
+      <div class="tip"><b>Let op het verschil:</b> <i>reuzenrad</i> (een rad voor reuzen) tegenover <i>reuzeleuk</i> (heel leuk); <i>ruggengraat</i> tegenover <i>ruggespraak</i> (versteend); <i>wiegendood</i> tegenover <i>wiegelied</i> (wiegen = werkwoord).</div>`, links:[L.wl,L.ta]},
+    {k:"ex", id:"r5f1", type:"fix", title:"Redactie: rumoer in de brasserie", instr:"Verbeter de genummerde fouten.",
+      doc:{title:"Rumoer in de brasserie", body:`Gisteravond zaten zo’n twintig gasten in brasserie De Kromme [[1|Ellenboog]] gezellig te eten. Op het menu stond een [[2|koninginnehapje]], met vooraf een kom [[3|aspergensoep]]. Iedereen vond het [[4|reuzenleuk]]. Plots stormde een [[5|dronkelap]] binnen die luidkeels om bier riep. Toen de eigenaar hem buiten wilde zetten, gaf de man hem een harde klap op zijn [[6|kinnenbak]]. Kort daarna kwam een vrouw in [[7|agente-uniform]] binnen. Ze nam de man mee en zei tegen de eigenaar: ‘[[8|Wend]] u zich morgen tot het politiekantoor, maar [[9|meldt]] u eerst online aan.’`},
+      items:[
+        {a:["elleboog"],h:"Versteende samenstelling → -e."},
+        {a:["koninginnenhapje"],h:"Koningin heeft alleen een meervoud op -en → -en."},
+        {a:["aspergesoep"],h:"Asperge: meervoud alleen op -s → geen tussenletter."},
+        {a:["reuzeleuk"],h:"Versterkend (= heel leuk) → -e."},
+        {a:["dronkenlap"],h:"Bijvoeglijk naamwoord op -en (dronken) → -en."},
+        {a:["kinnebak"],h:"Versteend → -e."},
+        {a:["agentenuniform"],h:"Agent/agente → -en."},
+        {a:["wendt"],h:"Er staat ‘zich’: u is het onderwerp → wendt."},
+        {a:["meld"],h:"U = uzelf, geen onderwerp → meld."}
+      ]},
+    {k:"ex", id:"r5f2", type:"gap", title:"Schrijf de gebiedende wijs", instr:"Schrijf het werkwoord in de gebiedende wijs.",
+      items:[
+        {q:"(aanvaarden) ___ u mijn excuses, alstublieft.",a:["aanvaardt"],h:"U is onderwerp (u aanvaardt)."},
+        {q:"(antwoorden) ___ op de vraag!",a:["antwoord"],h:"Stam."},
+        {q:"(houden) ___ je notities goed bij!",a:["hou","houd"],h:"Beide vormen zijn correct."},
+        {q:"(draaien) ___ u even om, dan zie ik uw rug.",a:["draai"],h:"U = uzelf (draai jezelf om) → stam."},
+        {q:"(draaien) ___ u zich even om.",a:["draait"],h:"Met ‘zich’: u is onderwerp."},
+        {q:"(kleden) ___ u zich maar aan.",a:["kleedt"]},
+        {q:"(kleden) ___ u maar aan.",a:["kleed"]},
+        {q:"(worden) ___ toch eens wakker!",a:["word"]},
+        {q:"(zijn) ___ geduldig!",a:["wees"],h:"Aparte vorm van zijn."},
+        {q:"(wenden) ___ u tot de balie.",a:["wend"],h:"U = uzelf → stam."},
+        {q:"(melden) ___ u zich aan voor de cursus.",a:["meldt"]},
+        {q:"(nemen) ___ u plaats.",a:["neemt"],h:"U neemt plaats → u is onderwerp."},
+        {q:"(hoeden) ___ u voor valse e-mails!",a:["hoed"]}
+      ]},
+    {k:"ex", id:"r5f3", type:"gap", title:"Tussenletter -e(n)?", instr:"Kies wat er op de open plek komt: niets, -e, -en of -n.",
+      items:[
+        {q:"boek___kast",o:TUS,a:["en"],h:"boekenkast"},
+        {q:"lerar___kamer",o:TUS,a:["en"],h:"lerarenkamer"},
+        {q:"agent___uniform",o:TUS,a:["en"],h:"agentenuniform"},
+        {q:"bejaarde___flat",o:TUS,a:["n"],h:"bejaardenflat"},
+        {q:"asperge___soep",o:TUS,a:["(niets)"],h:"aspergesoep"},
+        {q:"linde___thee",o:TUS,a:["(niets)"],h:"lindethee"},
+        {q:"rijst___vlaai",o:TUS,a:["e"],h:"rijstevlaai: geen meervoud"},
+        {q:"zonn___bril",o:TUS,a:["e"],h:"zonnebril: uniek"},
+        {q:"ap___trots",o:TUS,a:["e"],h:"apetrots: versterkend"},
+        {q:"rod___kool",o:TUS,a:["e"],h:"rodekool: bijvoeglijk naamwoord"},
+        {q:"spinn___wiel",o:TUS,a:["e"],h:"spinnewiel: werkwoord"},
+        {q:"rugg___spraak",o:TUS,a:["e"],h:"ruggespraak: versteend"},
+        {q:"rugg___graat",o:TUS,a:["en"],h:"ruggengraat"},
+        {q:"reuz___rad",o:TUS,a:["en"],h:"reuzenrad"},
+        {q:"reuz___leuk",o:TUS,a:["e"],h:"reuzeleuk: versterkend"},
+        {q:"pann___koek",o:TUS,a:["en"],h:"pannenkoek"},
+        {q:"padd___stoel",o:TUS,a:["en"],h:"paddenstoel"},
+        {q:"wieg___lied",o:TUS,a:["e"],h:"wiegelied: werkwoord wiegen"},
+        {q:"wieg___dood",o:TUS,a:["en"],h:"wiegendood"},
+        {q:"bij___korf",o:TUS,a:["en"],h:"bijenkorf"}
+      ]}
+  ]},
+  g:{ title:"In gesprek", sub:"Storytelling: vertel een boeiende anekdote", blocks:[
+    {k:"theory", title:"Zo houd je je publiek aan je lippen", html:`
+      <div class="grid2">
+        <div><h4>1 · Humor</h4><p>Een grappig detail of een zelfrelativerende opmerking houdt de aandacht vast.</p>
+        <h4>2 · Directe rede</h4><p>Laat personen letterlijk spreken. Niet <i>‘De conducteur zei dat ik moest blijven staan’</i>, maar <i>‘De conducteur riep: “Blijf staan!”’</i></p>
+        <h4>3 · De regel van drie</h4><p>Zeg drie keer hetzelfde, telkens anders, zodat de zinnen elkaar versterken: <i>‘Het was laat. Iedereen was moe. Achteraan zat iemand met open mond te slapen.’</i></p></div>
+        <div><h4>4 · Zintuigen</h4><p>Laat je publiek zien, horen, ruiken en voelen: <i>‘Ik rook verbrande toast en hoorde ergens een alarm piepen.’</i></p>
+        <h4>5 · Maak het persoonlijk</h4><p>Cijfers boeien weinig mensen. Vertel je eigen verhaal of een verhaal waar je bij betrokken bent, zodat het publiek zich kan inleven.</p>
+        <h4>Opbouw</h4><p>Een pakkende opening, een spannend verloop en een slot met een pointe.</p></div>
+      </div>`},
+    {k:"ex", id:"r5g1", type:"match", title:"Welke techniek herken je?", instr:"Koppel elke zin aan de storytellingtechniek.",
+      pairs:[
+        ["‘Blijf staan!’, riep de conducteur, maar ik sprong al.","directe rede"],
+        ["Het was laat. Iedereen was op. De chauffeur zat te knikkebollen.","regel van drie"],
+        ["Ik rook verbrande toast en hoorde ergens een brandalarm piepen.","zintuigen"],
+        ["Natuurlijk droeg ik net die dag mijn T-shirt met ‘Ik ben nooit te laat’.","humor"],
+        ["Het was de eerste keer dat ik mijn opa zag huilen.","persoonlijke betrokkenheid"],
+        ["Weet je wat er gebeurt als je om drie uur ’s nachts een koe tegenkomt?","pakkende opening"]
+      ]},
+    {k:"ex", id:"r5g2", type:"open", title:"Plan je anekdote (3 minuten)", instr:"Bereid een persoonlijke anekdote voor die je aan de klas vertelt. Kies een situatie: je laatste vakantie, je kindertijd, iets uit de klas of je studentenjob. Gebruik de technieken.",
+      fields:[
+        {id:"sit",l:"Mijn situatie",t:"text"},
+        {id:"open",l:"Pakkende openingszin",t:"text"},
+        {id:"kern",l:"Verloop in kernwoorden",t:"area"},
+        {id:"drie",l:"Mijn regel van drie (drie zinnen)",t:"area"},
+        {id:"zin",l:"Zintuiglijke details",t:"text"},
+        {id:"cit",l:"Een citaat in de directe rede",t:"text"},
+        {id:"hum",l:"Een grappig element",t:"text"},
+        {id:"slot",l:"Slot met een pointe",t:"text"}
+      ]},
+    {k:"ex", id:"r5g3", type:"open", title:"Kijkwijzer: feedback op een klasgenoot", instr:"Beoordeel het verhaal van een klasgenoot en geef daarna mondeling constructieve feedback.",
+      fields:[
+        {id:"wie",l:"Storyteller",t:"text"},
+        {id:"c1",l:"Ik werd geboeid door het verhaal.",t:"check"},
+        {id:"c2",l:"Er werden woorden of gedachten geciteerd.",t:"check"},
+        {id:"c3",l:"De regel van drie werd gebruikt.",t:"check"},
+        {id:"c4",l:"Er werd humor gebruikt.",t:"check"},
+        {id:"c5",l:"Er zaten zintuiglijke waarnemingen in het verhaal.",t:"check"},
+        {id:"c6",l:"De verteller toonde persoonlijke betrokkenheid.",t:"check"},
+        {id:"c7",l:"Het verhaal had een duidelijke opbouw (opening, verloop, slot).",t:"check"},
+        {id:"top",l:"Top: wat ging heel goed?",t:"text"},
+        {id:"tip",l:"Tip: wat kan beter?",t:"text"}
+      ]}
+  ]},
+  w:{ title:"Woordkracht", sub:"Gezondheid en wilskracht · academische woorden", blocks:[
+    {k:"reading", id:"t5", title:"Wilskracht als medicijn", html:`
+      <p>Wie een zware knieoperatie achter de rug heeft, weet het: de <b class="v">revalidatie</b> is een lange en pijnlijke weg. Het is <b class="v">essentieel</b> dat patiënten al kort nadat ze uit de <b class="v">narcose</b> ontwaken voorzichtig beginnen te bewegen. Wie te lang stil blijft liggen, loopt bovendien risico op <b class="v">trombose</b>. Onderzoek wijst uit dat wilskracht <b class="v">cruciaal</b> is voor een vlot herstel.</p>
+      <p>Wilskracht speelt ook op school een rol. Leerlingen met veel zelfdiscipline zijn minder vaak <b class="v">absent</b> en scoren op bijna elke <b class="v">variabele</b> die met schoolprestaties te maken heeft beter dan hun klasgenoten.</p>
+      <p>Ook bedrijven zien het belang ervan, en niet alleen uit <b class="v">academische</b> interesse. Een internationale koffieketen traint haar personeel om rustig en vriendelijk te blijven, zelfs als een klant boos wordt over de prijs van een <b class="v">extravagante</b> kop koffie. Die training wordt vaak genoemd als een van de redenen waarom de keten kon uitgroeien tot een <b class="v">kolos</b> met duizenden vestigingen.</p>`, src:"Oefentekst geschreven voor deze module, losjes geïnspireerd op ideeën uit Charles Duhigg, <i>De macht der gewoonte</i>."},
+    {k:"ex", id:"r5w1", type:"mc", title:"Leestest", instr:"Beantwoord de vragen over de tekst.",
+      items:[
+        {q:"Wat is het onderwerp?",o:["het belang van wilskracht","de prijs van koffie","het verloop van een knieoperatie"],c:0},
+        {q:"Wat is de hoofdgedachte?",o:["Wilskracht is cruciaal voor herstel en voor succes op school en in bedrijven.","Na een operatie moet je lang rusten.","Koffieketens zijn te duur."],c:0},
+        {q:"Waarom moeten patiënten snel beginnen te bewegen?",o:["om sneller naar huis te mogen","om het herstel te bevorderen en trombose te voorkomen","omdat de narcose anders blijft werken"],c:1},
+        {q:"Waarom vermeldt de tekst de koffieketen?",o:["als voorbeeld van een bedrijf dat zelfbeheersing traint","om reclame te maken","om te tonen dat koffie gezond is"],c:0}
+      ]},
+    {k:"ex", id:"r5w2", type:"match", title:"Woordenschat: koppel woord en betekenis", instr:"Kies bij elk woord de juiste betekenis.",
+      pairs:[["revalidatie","behandelingen om opnieuw te herstellen"],["essentieel","van wezenlijk belang"],["narcose","algehele verdoving"],["trombose","bloedklonter die een bloedvat afsluit"],["cruciaal","doorslaggevend"],["absent","afwezig"],["variabele","factor die kan veranderen"],["academisch (hier)","puur theoretisch"],["extravagant","buitensporig, overdreven"],["kolos (hier)","reusachtig bedrijf"]]},
+    {k:"ex", id:"r5w3", type:"gap", title:"Academische woorden", instr:"Kies het academische woord dat in de zin past.",
+      items:(function(){
+        const bank=["colloquium","gerenommeerde","legitiem","additieven","consensus","gecompileerd","comprimeren","arbitrair","accumuleren","modificeren","implementeren","interfereren"];
+        const it=[
+          ["Op het ___ over duurzaam ondernemen spreken experts uit vijf landen.","colloquium","wetenschappelijke bijeenkomst"],
+          ["De lezing wordt gegeven door een ___ professor uit Leiden.","gerenommeerde","befaamd"],
+          ["Is het ___ dat een werkgever je sociale media controleert?","legitiem","gerechtvaardigd, wettig"],
+          ["Veel frisdranken bevatten ___ zoals kleur- en smaakstoffen.","additieven","toegevoegde stoffen"],
+          ["Na urenlang overleg bereikten de ministers eindelijk een ___.","consensus","overeenstemming"],
+          ["De docente heeft alle examenvragen van de voorbije jaren ___ in één bundel.","gecompileerd","samengebracht"],
+          ["Je moet de video’s ___ voordat je ze doorstuurt.","comprimeren","samenpersen"],
+          ["De keuze van de winnaar leek volledig ___: niemand begreep de criteria.","arbitrair","willekeurig"],
+          ["Kleine bedragen kunnen jaar na jaar ___ tot een flink kapitaal.","accumuleren","zich opstapelen"],
+          ["In de instellingen kun je het geluid van de game ___.","modificeren","wijzigen"],
+          ["De school wil het nieuwe leerplan volgend schooljaar ___.","implementeren","invoeren, uitvoeren"],
+          ["Stress kan ___ met je concentratie tijdens een examen.","interfereren","storend inwerken op"]];
+        return it.map(x=>({q:x[0],o:bank,a:[x[1]],h:x[2]}));
+      })()},
+    {k:"ex", id:"r5w4", type:"summary", title:"Samenvatten", textTitle:"Wilskracht als medicijn", min:60, max:80,
+      instr:"Vat de tekst samen in 60 tot 80 woorden. Noem de drie domeinen waarin wilskracht volgens de tekst een rol speelt."}
+  ]}
+});
+
+/* =========================================================
+   EXIT TICKET
+   ========================================================= */
+const EXIT = {
+  mc:{ id:"exit", type:"mc", title:"Exit ticket: wat heb je onder de knie?", instr:"Beantwoord de 14 vragen. Je ziet meteen je score en de uitleg.",
+    items:[
+      {q:"Welke zin is correct?",o:["Vindt jij dit eerlijk?","Vind jij dit eerlijk?","Vinden jij dit eerlijk?"],c:1,h:"Inversie met jij: de t valt weg."},
+      {q:"Gisteren ___ hij zijn laptop.",o:["updatede","updatete","updaten"],c:1,h:"Slotklank /t/ uit ’t kofschip → -te."},
+      {q:"Alle bestanden zijn ___.",o:["gedownloadt","gedownload","gedownloaded"],c:1,h:"Stam download eindigt al op d."},
+      {q:"Het ___ geld is op.",o:["besteedde","bestede","besteede"],c:1,h:"Voltooid deelwoord als bn: besteed + e → bestede."},
+      {q:"Welk meervoud is correct?",o:["cafe’s","cafés","café’s"],c:1},
+      {q:"Welke bezitsvorm is correct?",o:["Thomas’s fiets","Thomas’ fiets","Thomass fiets"],c:1,h:"Sisklank → alleen een apostrof."},
+      {q:"Dat is het mooiste ___ ik ooit hoorde.",o:["dat","wat"],c:1},
+      {q:"___ u zich aan bij het onthaal.",o:["Meld","Meldt"],c:1,h:"Met ‘zich’ is u het onderwerp → t."},
+      {q:"Welke samenstelling is correct?",o:["pannekoek","pannenkoek","pannerkoek"],c:1},
+      {q:"Wat is een weerstandspunt bij onderhandelen?",o:["het beste resultaat dat je wilt halen","de grens waaronder je niet akkoord gaat","het moment waarop je het gesprek afbreekt"],c:1},
+      {q:"Je mailt een docent. Welke zin past?",o:["Hey, kan u me de slides sturen? thx","Beste mevrouw Peeters, zou u mij de slides van het werkcollege kunnen bezorgen?","yo mevr, slides plz 🙏"],c:1,h:"Formeel register: aanhef, u-vorm, volledige zin."},
+      {q:"Wat is het hoofddoel van smalltalk?",o:["informatie verzamelen","verbondenheid creëren","een discussie winnen"],c:1},
+      {q:"Waarom kan één gebaar verschillende betekenissen hebben?",o:["omdat gebaren aangeboren zijn","omdat de betekenis afhangt van cultuur en context","omdat mensen slecht kijken"],c:1},
+      {q:"Wat betekent ‘consensus’?",o:["onenigheid","overeenstemming","een besluit van één persoon"],c:1}
+    ]},
+  open:{ id:"exitopen", type:"open", title:"Reflectie", instr:"Sluit af met twee korte reflectievragen.",
+    fields:[
+      {id:"r1",l:"Wat is het belangrijkste dat je uit dit traject meeneemt naar het hoger onderwijs?",t:"area"},
+      {id:"r2",l:"Welke regel vind je nog moeilijk, en hoe ga je die oefenen (welke bron of strategie gebruik je)?",t:"area"}
+    ]}
+};
+
+/* =========================================================
+   LPD-KOPPELING (III-Ned-da) – leerkrachtenpagina
+   ========================================================= */
+const LPD = [
+  ["LPD 1","Onderwerp, hoofdgedachte en hoofdpunten bepalen (lezen, luisteren, kijken)"],
+  ["LPD 2","Relevante informatie selecteren en kritisch omgaan met betrouwbaarheid"],
+  ["LPD 3","Een geschreven tekst schriftelijk samenvatten"],
+  ["LPD 4","Doelgericht spreken en schrijven (minimumvereisten)"],
+  ["LPD 5","Zich creatief uitdrukken met taal"],
+  ["LPD 6","Doelgericht deelnemen aan mondelinge en schriftelijke interactie (ook formeel en online)"],
+  ["LPD 7+","Mondeling en schriftelijk een eigen mening beargumenteren"],
+  ["LPD 8","Eigen beleving en interpretatie van literaire teksten verwoorden"],
+  ["LPD 9","In interactie gaan over de relevantie van literaire teksten"],
+  ["LPD 10","Effect van taaluitingen en taalvariëteiten op identiteit en sociale omgang"],
+  ["LPD 11","Inzicht in taalgebruik toepassen (register, beleefdheid, tekststructuren, non-verbaal)"],
+  ["LPD 12","Inzicht in het taalsysteem toepassen (spelling, woorden, zinnen)"],
+  ["LPD 13","Woordenschat inzetten (schooltaal, vaktaal, laagfrequente woorden, figuurlijk taalgebruik)"],
+  ["LPD 14","Doelgericht strategieën inzetten (transversaal)"]
+];
+const LPDMAP = {
+  r1:{
+    "LPD 1":"Hoofdgedachte van de leestekst en het doel van de casus bepalen",
+    "LPD 2":"Streefdoel en weerstandspunt uit de casus afleiden",
+    "LPD 3":"Samenvatting ‘Een boodschap op je schouder’",
+    "LPD 4":"Redactieopdracht: een krantenbericht correct maken",
+    "LPD 6":"Rollenspel: onderhandelingsgesprek in drie fasen",
+    "LPD 7+":"Argumenten formuleren en afwegen in het rollenspel",
+    "LPD 11":"Fasen van een onderhandeling, assertief tegenover agressief, peerfeedback",
+    "LPD 12":"Werkwoordspelling o.t.t. (ook Engelse werkwoorden), inprentwoorden, slaan/slagen, kritisch/kritiek",
+    "LPD 13":"Leenwoorden (scepsis, homogeen, mainstream), afleidingen, uitdrukkingen met dieren",
+    "LPD 14":"Analogiestrategie (werken), voorbereidingsplanner, kijkwijzer"},
+  r2:{
+    "LPD 1":"Hoofdgedachte ‘Politiek in vijftien seconden’",
+    "LPD 2":"Betrouwbaarheid van politieke clips beoordelen (context, volledig fragment)",
+    "LPD 3":"Samenvatting van de tekst",
+    "LPD 4":"Formele mail aan een docent schrijven",
+    "LPD 6":"Online interactie (chat) tegenover formele schriftelijke interactie",
+    "LPD 7+":"Reflectie: standpunt over sociale media als informatiebron",
+    "LPD 10":"Chattaal en tussentaal als groepstaal en identiteit",
+    "LPD 11":"Register kiezen, aanspreekvormen, beleefdheidsconventies",
+    "LPD 12":"O.v.t. met ’t kofschip, als/dan, u/uw, jou/jouw, toen/als",
+    "LPD 13":"Woordenschat politiek en media, vaste woordparen",
+    "LPD 14":"’t Kofschip, vervangingsstrategie (mijn/hem)"},
+  r3:{
+    "LPD 1":"Recensie: tekstsoort, hoofdgedachte en oordeel bepalen",
+    "LPD 3":"Samenvatting van de recensie",
+    "LPD 4":"Mondeling navertellen na de video",
+    "LPD 6":"Smalltalk in duo",
+    "LPD 11":"Gespreksconventies: openers, afsluiters, open vragen, lichaamstaal",
+    "LPD 12":"Voltooid deelwoord, voltooid deelwoord als bijvoeglijk naamwoord, meervouden",
+    "LPD 13":"Woordenschat om een film te bespreken, spreekwoorden",
+    "LPD 14":"Verlengstrategie, analogiestrategie, voorspellen voor het kijken"},
+  r4:{
+    "LPD 1":"Hoofdgedachte en tegenstem in ‘Geschiedenis in de spotlights’",
+    "LPD 2":"Kritisch denken over leugensignalen; debunken als historische vaardigheid",
+    "LPD 3":"Samenvatting met kritiek en tegenstem",
+    "LPD 6":"Spel en klasgesprek over lichaamstaal",
+    "LPD 10":"Cultuurgebonden gebaren",
+    "LPD 11":"Verbale en non-verbale communicatie, aangeboren tegenover aangeleerd",
+    "LPD 12":"Meervoud -s/-’s, bezitsvorm van eigennamen, dat/wat",
+    "LPD 13":"Academische woordenschat, homofonen",
+    "LPD 14":"Leesverwarringstest, filmfragment eerst zonder en dan met geluid"},
+  r5:{
+    "LPD 1":"Hoofdgedachte ‘Wilskracht als medicijn’",
+    "LPD 3":"Samenvatting met drie domeinen",
+    "LPD 4":"Anekdote van drie minuten vertellen",
+    "LPD 5":"Storytelling: regel van drie, zintuigen, humor",
+    "LPD 6":"Feedbackgesprek met kijkwijzer",
+    "LPD 11":"Vaste opbouw van een verhaal, effect op het publiek",
+    "LPD 12":"Gebiedende wijs (ook met u), tussenletter -e(n)",
+    "LPD 13":"Medische en academische woordenschat",
+    "LPD 14":"Onderwerptest bij u, planner en kijkwijzer"},
+  exit:{
+    "LPD 11":"Register en gespreksconventies",
+    "LPD 12":"Kern van de spellingregels uit de vijf routes",
+    "LPD 13":"Kernwoorden",
+    "LPD 14":"Reflectie op strategieën en bronnen"}
+};
+
+const SOURCES = [
+  ["Woordenlijst Nederlandse Taal (Groene Boekje)","https://woordenlijst.org","De officiële spelling van Nederlandse woorden: meervouden, vervoegingen, samenstellingen met of zonder tussenletter."],
+  ["Taaladvies.net (Nederlandse Taalunie)","https://taaladvies.net","Uitleg over taalkwesties: ’t kofschip, -s of -’s, dat/wat, als/dan, de gebiedende wijs …"],
+  ["Team Taaladvies (Vlaamse overheid)","https://www.vlaanderen.be/team-taaladvies","Taaladviezen met een Vlaamse invalshoek, spellingtests om jezelf te testen, en de vroegere adviezen van VRT Taal."],
+  ["Onze Taal – taaladvies","https://onzetaal.nl/taaladvies","Duidelijke artikels over spelling, grammatica en woordgebruik."],
+  ["Algemeen Nederlands Woordenboek (ANW)","https://anw.ivdnt.org","Gratis online woordenboek met betekenissen, voorbeeldzinnen, uitdrukkingen en spreekwoorden."]
+];
+
+/* =========================================================
+   TAALATELIER – app logic
+   ========================================================= */
+const PIL = {
+  f:{name:"Foutloos", cls:"pf", ico:"F", color:"var(--f)", desc:"Spelling en grammatica: zo schrijf je foutloos."},
+  g:{name:"In gesprek", cls:"pg", ico:"G", color:"var(--g)", desc:"Communicatie en interactie: onderhandelen, smalltalk, lichaamstaal, storytelling."},
+  w:{name:"Woordkracht", cls:"pw", ico:"W", color:"var(--w)", desc:"Woordenschat en figuurlijk taalgebruik: begrijpen en gebruiken."},
+  x:{name:"Exit ticket", cls:"pf", ico:"✓", color:"var(--navy)", desc:""}
+};
+const SCORED = ["gap","fix","mc","match"];
+const KEY = "taalatelier_v1";
+const SUMCHECKS = [
+  "Ik vermeld het onderwerp in mijn eerste zin.",
+  "Ik geef de hoofdgedachte weer.",
+  "Ik neem alleen de hoofdpunten op, geen details of voorbeelden.",
+  "Ik schrijf een doorlopende tekst in mijn eigen woorden.",
+  "Ik geef geen eigen mening.",
+  "Ik heb spelling en werkwoordsvormen nagekeken."
+];
+
+/* ---------- registry ---------- */
+const EX = {}; const ORDER = [];
+ROUTES.forEach(r=>["f","g","w"].forEach(p=>r[p].blocks.forEach(b=>{
+  if(b.k==="ex"){ EX[b.id]=Object.assign({},b,{route:r.id,pillar:p}); ORDER.push(b.id); }
+})));
+EX[EXIT.mc.id]=Object.assign({},EXIT.mc,{route:"exit",pillar:"x"}); ORDER.push(EXIT.mc.id);
+EX[EXIT.open.id]=Object.assign({},EXIT.open,{route:"exit",pillar:"x"}); ORDER.push(EXIT.open.id);
+Object.values(EX).forEach(e=>{
+  if(e.type==="fix"){ const m=[...e.doc.body.matchAll(/\[\[(\d+)\|([^\]]+)\]\]/g)]; e.wrong=m.map(x=>x[2]); }
+  if(e.type==="match"){ e.opts=shuffle(e.pairs.map(p=>p[1]), e.id); }
+});
+
+/* ---------- state ---------- */
+let S = {name:"",klas:"",ans:{},res:{}};
+try{ const raw=localStorage.getItem(KEY); if(raw){ S=Object.assign(S,JSON.parse(raw)); } }catch(e){}
+let saveT=null;
+function save(){ clearTimeout(saveT); saveT=setTimeout(()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} },250); }
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function norm(s){ return String(s||"").toLowerCase().replace(/[’‘´`]/g,"'").replace(/\s+/g," ").trim().replace(/^["“”]+/,"").replace(/["“”.!?,;:]+$/,"").trim(); }
+function hash(s){ let h=2166136261; for(const c of s){ h^=c.charCodeAt(0); h=Math.imul(h,16777619);} return h>>>0; }
+function shuffle(arr,seed){ return arr.map((v,i)=>[hash(seed+"|"+v+"|"+i),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]); }
+function words(t){ return (String(t||"").trim().match(/\S+/g)||[]).length; }
+function maxOf(e){ return e.type==="match"? e.pairs.length : e.items.length; }
+function isDone(id){
+  const e=EX[id], a=S.ans[id];
+  if(SCORED.includes(e.type)) return !!S.res[id];
+  if(e.type==="summary") return !!(a && words(a.text)>=e.min);
+  if(e.type==="open"){
+    if(!a) return false;
+    const tf=e.fields.filter(f=>f.t!=="check");
+    if(!tf.length) return e.fields.some(f=>a[f.id]);
+    const filled=tf.filter(f=>String(a[f.id]||"").trim()).length;
+    return filled>=Math.ceil(tf.length/2);
+  }
+  return false;
+}
+function routeProgress(rid){ const ids=ORDER.filter(i=>EX[i].route===rid); const d=ids.filter(isDone).length; return {d,t:ids.length,p:ids.length?Math.round(d/ids.length*100):0}; }
+function totals(){
+  let d=0,sc=0,mx=0,mxAll=0;
+  ORDER.forEach(id=>{ if(isDone(id)) d++; const e=EX[id]; if(SCORED.includes(e.type)){ mxAll+=maxOf(e); if(S.res[id]){ sc+=S.res[id].score; mx+=S.res[id].max; } } });
+  return {d,t:ORDER.length,p:Math.round(d/ORDER.length*100),sc,mx,mxAll};
+}
+function badge(id){
+  const e=EX[id];
+  if(SCORED.includes(e.type)){
+    const r=S.res[id]; if(!r) return `<span class="badge">nog niet gecontroleerd</span>`;
+    const pc=r.score/r.max; const c=pc>=.8?"ok":pc>=.5?"mid":"low";
+    return `<span class="badge ${c}">${r.score} / ${r.max}</span>`;
+  }
+  return isDone(id)?`<span class="badge done">✓ ingevuld</span>`:`<span class="badge">open opdracht</span>`;
+}
+function typeLabel(t){ return {gap:"Invuloefening",fix:"Redactieopdracht",mc:"Meerkeuze",match:"Koppeloefening",open:"Opdracht",summary:"Samenvatten"}[t]||""; }
+
+/* ---------- exercise rendering ---------- */
+function renderEx(id){
+  const e=EX[id]; const a=S.ans[id]; const r=S.res[id]; let body="";
+  if(e.type==="gap") body=renderGap(e,a,r);
+  if(e.type==="fix") body=renderFix(e,a,r);
+  if(e.type==="mc") body=renderMC(e,a,r);
+  if(e.type==="match") body=renderMatch(e,a,r);
+  if(e.type==="open") body=renderOpen(e,a);
+  if(e.type==="summary") body=renderSummary(e,a);
+  const scored=SCORED.includes(e.type);
+  const actions = scored ? `<div class="actions"><button class="btn" data-check="${id}">Controleer</button><button class="btn sec" data-reset="${id}">Opnieuw</button>${r?`<span class="result">Score: ${r.score}/${r.max} (${Math.round(r.score/r.max*100)}%)</span>`:""}</div>`
+    : `<div class="actions"><span class="savehint">Je antwoorden worden automatisch bewaard en komen mee in je pdf.</span></div>`;
+  return `<div class="card ex ${PIL[e.pillar].cls}" data-ex="${id}"><div class="exhead"><div><div class="extype">${typeLabel(e.type)}</div><h3>${e.title}</h3></div>${badge(id)}</div><p class="instr">${e.instr||""}</p>${body}${actions}</div>`;
+}
+function fbHtml(ok,correct,h){
+  if(ok) return `<span class="fb ok">✓ Juist.${h?` <span class="why">${h}</span>`:""}</span>`;
+  return `<span class="fb bad">✗ Juist antwoord: <b>${esc(correct)}</b>${h?` <span class="why">· ${h}</span>`:""}</span>`;
+}
+function control(id,i,item,val){
+  if(item.o){ return `<select data-in="${id}" data-i="${i}"><option value="">— kies —</option>${item.o.map(o=>`<option ${val===o?"selected":""}>${esc(o)}</option>`).join("")}</select>`; }
+  return `<input type="text" autocomplete="off" spellcheck="false" data-in="${id}" data-i="${i}" value="${esc(val||"")}" aria-label="antwoord ${i+1}">`;
+}
+function renderGap(e,a,r){
+  return `<ol class="items">${e.items.map((it,i)=>{
+    const parts=it.q.split("___"); const st=r?(r.items[i]?"ok":"bad"):"";
+    return `<li class="${st}">${parts[0]}${control(e.id,i,it,a&&a[i])}${parts[1]||""}${r?fbHtml(r.items[i],it.a[0],it.h):""}</li>`;
+  }).join("")}</ol>`;
+}
+function renderFix(e,a,r){
+  const body=e.doc.body.replace(/\[\[(\d+)\|([^\]]+)\]\]/g,(m,n,w)=>`<span class="err">${w}<sup>${n}</sup></span>`);
+  const doc=`<div class="doc"><div class="docbar"><i></i><i></i><i></i> Document · nagekeken door je leerkracht</div><div class="docbody"><h4>${e.doc.title}</h4><p>${body}</p></div></div>`;
+  const list=`<ol class="items fixlist">${e.items.map((it,i)=>{ const st=r?(r.items[i]?"ok":"bad"):"";
+    return `<li class="${st}"><div class="row"><span class="wrongw">${e.wrong[i]}</span><span class="arrow">→</span>${control(e.id,i,it,a&&a[i])}</div>${r?fbHtml(r.items[i],it.a[0],it.h):""}</li>`;}).join("")}</ol>`;
+  return doc+list;
+}
+function renderMC(e,a,r){
+  return `<ol class="items">${e.items.map((it,i)=>{
+    const st=r?(r.items[i]?"ok":"bad"):""; const v=a?a[i]:null;
+    const opts=it.o.map((o,j)=>{ let c=""; if(r){ if(j===it.c) c="right"; else if(v===j) c="wrong"; } else if(v===j) c="sel";
+      return `<label class="${c}"><input type="radio" name="${e.id}_${i}" value="${j}" data-in="${e.id}" data-i="${i}" ${v===j?"checked":""}><span>${o}</span></label>`; }).join("");
+    return `<li class="${st}"><div class="q">${it.q}</div><div class="opts ${e.inline?"inline":""}">${opts}</div>${r&&it.h?`<span class="fb ${r.items[i]?"ok":"bad"}"><span class="why">${it.h}</span></span>`:""}</li>`;
+  }).join("")}</ol>`;
+}
+function renderMatch(e,a,r){
+  return `<ol class="items">${e.pairs.map((p,i)=>{ const st=r?(r.items[i]?"ok":"bad"):""; const v=a&&a[i];
+    return `<li class="${st}"><div class="matchrow"><span class="left">${p[0]}</span><select data-in="${e.id}" data-i="${i}"><option value="">— kies de betekenis —</option>${e.opts.map(o=>`<option ${v===o?"selected":""}>${esc(o)}</option>`).join("")}</select></div>${r&&!r.items[i]?fbHtml(false,p[1]):r?`<span class="fb ok">✓ Juist.</span>`:""}</li>`;}).join("")}</ol>`;
+}
+function renderOpen(e,a){
+  a=a||{};
+  return e.fields.map(f=>{
+    if(f.t==="check") return `<label class="checkrow"><input type="checkbox" data-open="${e.id}" data-f="${f.id}" ${a[f.id]?"checked":""}><span>${f.l}</span></label>`;
+    if(f.t==="area") return `<div class="field"><label class="lbl">${f.l}</label><textarea data-open="${e.id}" data-f="${f.id}" placeholder="${esc(f.ph||"")}">${esc(a[f.id]||"")}</textarea></div>`;
+    return `<div class="field"><label class="lbl">${f.l}</label><input type="text" data-open="${e.id}" data-f="${f.id}" placeholder="${esc(f.ph||"")}" value="${esc(a[f.id]||"")}"></div>`;
+  }).join("");
+}
+function renderSummary(e,a){
+  a=a||{text:"",checks:{}}; const n=words(a.text); const ok=n>=e.min&&n<=e.max;
+  return `<div class="field"><label class="lbl">Mijn samenvatting van ‘${e.textTitle}’</label><textarea style="min-height:150px" data-sum="${e.id}">${esc(a.text||"")}</textarea><div class="wc ${n?(ok?"ok":"bad"):""}" data-wc="${e.id}">${n} woorden (doel: ${e.min}–${e.max})</div></div>
+  <h4>Checklist</h4>${SUMCHECKS.map((c,i)=>`<label class="checkrow"><input type="checkbox" data-sumc="${e.id}" data-i="${i}" ${a.checks&&a.checks[i]?"checked":""}><span>${c}</span></label>`).join("")}`;
+}
+
+/* ---------- checking ---------- */
+function readInputs(id){
+  const e=EX[id]; const box=document.querySelector(`[data-ex="${id}"]`); if(!box) return;
+  const arr=[];
+  if(e.type==="mc"){ e.items.forEach((it,i)=>{ const c=box.querySelector(`input[name="${id}_${i}"]:checked`); arr[i]=c?Number(c.value):null; }); }
+  else { box.querySelectorAll(`[data-in="${id}"]`).forEach(el=>{ arr[Number(el.dataset.i)]=el.value; }); }
+  S.ans[id]=arr;
+}
+function check(id){
+  readInputs(id); const e=EX[id]; const a=S.ans[id]||[]; let items=[];
+  if(e.type==="gap"||e.type==="fix") items=e.items.map((it,i)=>it.a.some(x=>norm(x)===norm(a[i])));
+  if(e.type==="mc") items=e.items.map((it,i)=>a[i]===it.c);
+  if(e.type==="match") items=e.pairs.map((p,i)=>a[i]===p[1]);
+  const score=items.filter(Boolean).length;
+  S.res[id]={score,max:items.length,items,at:Date.now()};
+  save(); refreshEx(id); refreshChrome();
+  toast(score===items.length?"Perfect! Alles juist.":`${score} van ${items.length} juist. Bekijk de uitleg bij de fouten.`);
+}
+function resetEx(id){ delete S.ans[id]; delete S.res[id]; save(); refreshEx(id); refreshChrome(); }
+function refreshEx(id){ const old=document.querySelector(`[data-ex="${id}"]`); if(old){ const t=document.createElement("div"); t.innerHTML=renderEx(id); old.replaceWith(t.firstElementChild); } }
+
+/* ---------- views ---------- */
+function blockHtml(b,r,p){
+  if(b.k==="theory") return `<div class="card theory ${PIL[p].cls}"><h3>${b.title}</h3>${b.html}${b.links?`<div class="links">${b.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}</div>`:""}</div>`;
+  if(b.k==="reading") return `<div class="reading"><h3>${b.title}</h3>${b.html}${b.src?`<div class="src">${b.src}</div>`:""}</div>`;
+  if(b.k==="ex") return renderEx(b.id);
+  return "";
+}
+function viewRoute(r){
+  const pr=routeProgress(r.id); const idx=ROUTES.indexOf(r);
+  let h=`<div class="hero"><span class="tag">Route ${r.nr} · ${r.vak}</span><h1>${r.title}</h1><p>${r.intro}</p><div class="meta"><span>🎓 Hoger onderwijs: ${r.ho}</span></div>
+  <div class="bar" style="background:rgba(255,255,255,.2);margin-top:16px"><span style="width:${pr.p}%"></span></div><div style="font-size:.82rem;opacity:.85;margin-top:4px">${pr.d} van ${pr.t} onderdelen afgewerkt</div></div>
+  <div class="subnav pf" style="--c:var(--navy);--cs:var(--navy-soft);--cd:var(--navy)">${["f","g","w"].map(p=>`<a href="#" data-scroll="${r.id}-${p}" class="${PIL[p].cls}">${PIL[p].ico} · ${PIL[p].name}</a>`).join("")}</div>`;
+  ["f","g","w"].forEach(p=>{
+    const s=r[p];
+    h+=`<div class="pillar ${PIL[p].cls}" id="${r.id}-${p}"><div class="ico">${PIL[p].ico}</div><div><h2>${PIL[p].name}</h2><p>${s.sub}</p></div></div>`;
+    h+=s.blocks.map(b=>blockHtml(b,r,p)).join("");
+  });
+  const prev=idx>0?`<button class="btn sec" data-go="${ROUTES[idx-1].id}">← Route ${idx}: ${ROUTES[idx-1].title}</button>`:`<button class="btn sec" data-go="home">← Start</button>`;
+  const next=idx<ROUTES.length-1?`<button class="btn" data-go="${ROUTES[idx+1].id}">Route ${idx+2}: ${ROUTES[idx+1].title} →</button>`:`<button class="btn" data-go="exit">Naar het exit ticket →</button>`;
+  return h+`<div class="navfoot">${prev}${next}</div>`;
+}
+function viewHome(){
+  const t=totals();
+  return `<div class="hero"><span class="tag">Nederlands · derde graad · taalredactie</span><h1>Welkom in het Taalatelier</h1>
+  <p>Vijf routes, elk gekoppeld aan een ander vak en aan je toekomst in het hoger onderwijs. In elke route werk je aan drie vaardigheden: <b>foutloos schrijven</b>, <b>vlot in gesprek gaan</b> en <b>woordkracht</b> opbouwen. Je sluit af met een exit ticket en exporteert al je werk als pdf.</p>
+  <div class="meta"><span>📚 5 routes</span><span>✏️ ${ORDER.length} onderdelen</span><span>⏱️ ongeveer 5 × 2 lesuren</span></div></div>
+  <div class="card"><h3>Wie ben je?</h3><p class="instr">Je naam en klas komen bovenaan je pdf.</p>
+  <div class="nameform"><div class="field"><label class="lbl">Naam</label><input type="text" id="nm" value="${esc(S.name)}" placeholder="Voornaam en naam"></div><div class="field"><label class="lbl">Klas</label><input type="text" id="kl" value="${esc(S.klas)}" placeholder="bv. 6 HW"></div></div></div>
+  <h2 style="margin-top:26px">Drie vaardigheden</h2>
+  <div class="grid3">${["f","g","w"].map(p=>`<div class="card pillarcard" style="--c:${PIL[p].color};--cs:var(--${p}-soft)"><div class="ico">${PIL[p].ico}</div><h3>${PIL[p].name}</h3><p class="instr">${PIL[p].desc}</p></div>`).join("")}</div>
+  <h2 style="margin-top:26px">Kies je route</h2>
+  <div class="grid2">${ROUTES.map(r=>{const pr=routeProgress(r.id); return `<div class="card routecard" data-go="${r.id}" tabindex="0" role="button"><div class="vak">Route ${r.nr} · ${r.vak}</div><h3 style="margin-top:4px">${r.title}</h3><p class="instr" style="font-size:.9rem">${r.f.sub}<br>${r.g.sub}<br>${r.w.sub}</p><div class="bar"><span style="width:${pr.p}%"></span></div><div style="font-size:.8rem;color:var(--muted);margin-top:4px">${pr.d}/${pr.t} afgewerkt</div></div>`;}).join("")}
+  <div class="card routecard" data-go="exit" tabindex="0" role="button" style="background:var(--navy-soft)"><div class="vak">Afsluiter</div><h3 style="margin-top:4px">Exit ticket</h3><p class="instr" style="font-size:.9rem">14 vragen over de kern van alle routes, met meteen je score, en twee reflectievragen.</p><div class="bar"><span style="width:${routeProgress("exit").p}%"></span></div></div></div>
+  <div class="card"><h3>Zo werkt het</h3><ul>
+  <li><b>Theorie</b> lees je op de kaarten met een gekleurde rand. Via de links (bv. het Groene Boekje) zoek je zelf regels en vormen op.</li>
+  <li>Bij <b>oefeningen</b> klik je op <i>Controleer</i>. Je krijgt meteen feedback met uitleg en je score komt in de <b>scorelijst</b>.</li>
+  <li><b>Open opdrachten</b> (gesprekken, voorbereidingen, feedback) vul je in de tekstvakken in. Ze worden automatisch bewaard.</li>
+  <li>De <b>voortgangsbalk</b> bovenaan toont hoeveel je al gedaan hebt. Klaar? Ga naar <i>Scorelijst & export</i> en bewaar alles als pdf.</li></ul>
+  <p class="savehint">Je werk wordt bewaard in deze browser op dit toestel. Wissel je van toestel, exporteer dan eerst je pdf.</p>
+  <button class="btn big" data-go="r1">Start met route 1 →</button></div>`;
+}
+function viewExit(){
+  return `<div class="hero"><span class="tag">Afsluiter</span><h1>Exit ticket</h1><p>Check of je de kern van de vijf routes begrijpt. Je krijgt meteen je score en de uitleg bij elke vraag. Mik op minstens 11 van de 14!</p></div>${renderEx("exit")}${renderEx("exitopen")}<div class="navfoot"><button class="btn sec" data-go="r5">← Route 5</button><button class="btn" data-go="scores">Naar scorelijst & export →</button></div>`;
+}
+function viewScores(){
+  const t=totals(); const ex=S.res.exit;
+  let rows="";
+  [...ROUTES.map(r=>[r.id,`Route ${r.nr} · ${r.title}`]),["exit","Exit ticket"]].forEach(([rid,label])=>{
+    rows+=`<tr class="routehead"><td colspan="5">${label}</td></tr>`;
+    ORDER.filter(i=>EX[i].route===rid).forEach(id=>{ const e=EX[id]; const r=S.res[id]; const sc=SCORED.includes(e.type);
+      rows+=`<tr><td><span class="dot" style="background:${PIL[e.pillar].color}"></span>${PIL[e.pillar].name}</td><td>${e.title}</td><td>${sc?(r?`${r.score}/${r.max}`:"–"):"–"}</td><td>${sc&&r?Math.round(r.score/r.max*100)+"%":""}</td><td>${badge(id)}</td></tr>`; });
+  });
+  return `<div class="hero"><span class="tag">Overzicht</span><h1>Scorelijst & export</h1><p>Hier zie je al je resultaten. Exporteer je werk als pdf om in te dienen of te bewaren.</p></div>
+  <div class="stat"><div><b>${t.p}%</b><span>voortgang (${t.d}/${t.t} onderdelen)</span></div><div><b>${t.sc}/${t.mx||0}</b><span>score op gecontroleerde oefeningen${t.mx?` (${Math.round(t.sc/t.mx*100)}%)`:""}</span></div><div><b>${ex?ex.score+"/"+ex.max:"–"}</b><span>exit ticket</span></div></div>
+  <div class="card"><h3>Exporteren</h3><p class="instr">Klik op <b>Exporteer als pdf</b> en kies in het printvenster <b>‘Opslaan als PDF’</b> als bestemming. Lukt printen niet in je browser, download dan het verslag en open het om te printen.</p>
+  <div class="actions"><button class="btn big" data-act="pdf">📄 Exporteer als pdf</button><button class="btn sec" data-act="html">⬇ Download verslag (.html)</button><button class="btn danger" data-act="wipe">Alles wissen</button></div></div>
+  <div class="card"><table class="scoretable"><thead><tr><th>Pijler</th><th>Onderdeel</th><th>Score</th><th>%</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function viewTeacher(){
+  const cols=[...ROUTES.map(r=>r.id),"exit"];
+  const matrix=`<table class="tbl matrix"><thead><tr><th>LPD</th>${ROUTES.map(r=>`<th>R${r.nr}</th>`).join("")}<th>Exit</th></tr></thead><tbody>${LPD.map(([k,d])=>`<tr><td><b>${k}</b> <span style="color:var(--muted);font-size:.85rem">${d}</span></td>${cols.map(c=>`<td>${LPDMAP[c][k]?'<span class="yes">●</span>':""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const per=ROUTES.map(r=>`<div class="card"><h3>Route ${r.nr} · ${r.title} <span style="font-family:var(--sans);font-size:.85rem;color:var(--muted)">(${r.vak})</span></h3><table class="tbl lpd"><tbody>${Object.entries(LPDMAP[r.id]).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</tbody></table></div>`).join("");
+  return `<div class="hero"><span class="tag">Leerkrachtenpagina</span><h1>Koppeling met het leerplan</h1><p>Leerplan Nederlands III-Ned-da (Katholiek Onderwijs Vlaanderen, D/2024/13.758/276, versie juni 2024). De leerlingen zien de LPD-nummers niet in hun routes.</p></div>
+  <div class="card teacheronly"><h3>Overzicht: welke LPD in welke route?</h3>${matrix}</div>
+  ${per}
+  <div class="card"><h3>Dekkingscheck</h3>
+  <ul><li><b>Niet gedekt:</b> LPD 8 (eigen beleving bij literaire teksten) en LPD 9 (relevantie van literatuur). De filmrecensie in route 3 raakt alleen zijdelings aan fictie. Wil je die doelen dekken, voeg dan bijvoorbeeld een kort literair fragment met een belevingsopdracht toe.</li>
+  <li><b>Beperkt gedekt:</b> LPD 5 (creatief taalgebruik) komt vooral aan bod in route 5 (storytelling). LPD 7+ zit in het rollenspel (route 1) en in de reflectie over sociale media (route 2), zonder volwaardige betoogopdracht.</li>
+  <li><b>Transversaal:</b> LPD 14 (strategieën) zit in elke route: analogiestrategie, ’t kofschip, verlengtest, onderwerptest, opzoeken in betrouwbare bronnen, plannen en feedback geven met een kijkwijzer.</li></ul>
+  <h4>Praktische noten</h4><ul><li>Route 3 verwijst naar een video over smalltalk en route 4 naar een filmfragment (bv. <i>Enola Holmes</i>). Die toon je zelf in de klas.</li>
+  <li>De spreekopdrachten (rollenspel, smalltalk, anekdote) worden in de klas uitgevoerd. De app biedt de voorbereiding en de kijkwijzers, en die komen mee in de pdf van de leerling.</li>
+  <li>Bij evaluatie van productieve opdrachten: hanteer de minimumvereisten (Standaardnederlands, gepast register, vaste tekststructuren, herkenbare tekstverbanden).</li></ul></div>`;
+}
+function viewSources(){
+  return `<div class="hero"><span class="tag">Zelf opzoeken</span><h1>Bronnen</h1><p>Twijfel je over een spelling, een vorm of een betekenis? Raadpleeg dan een betrouwbare bron in plaats van te gokken. Dat is een strategie die je ook in het hoger onderwijs nodig hebt.</p></div>
+  ${SOURCES.map(s=>`<div class="card"><h3><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></h3><p class="instr">${s[2]}</p><div class="links"><a href="${s[1]}" target="_blank" rel="noopener">${s[1].replace("https://","")}</a></div></div>`).join("")}
+  <div class="card"><h3>Zoektips</h3><ul><li>Zoek in de Woordenlijst op het <b>hele werkwoord</b> (bv. <i>deleten</i>): je krijgt meteen de o.v.t. en het voltooid deelwoord.</li><li>Zoek op Taaladvies.net met een trefwoord: <i>kofschip</i>, <i>apostrof meervoud</i>, <i>dat of wat</i>, <i>tussen-n</i>, <i>gebiedende wijs u</i>.</li><li>Ken je een woord niet? Kijk in het ANW ook naar de voorbeeldzinnen en vaste combinaties.</li></ul></div>`;
+}
+
+/* ---------- chrome ---------- */
+let VIEW="home";
+function sidebar(){
+  const item=(id,label,nr,pr)=>`<button class="navitem ${VIEW===id?"active":""}" data-go="${id}"><span class="nr">${nr}</span>${label}${pr!=null?`<span class="mini"><span style="width:${pr}%"></span></span>`:""}</button>`;
+  return `<div class="navgroup">Traject</div>${item("home","Start","⌂")}
+  ${ROUTES.map(r=>item(r.id,r.title,r.nr,routeProgress(r.id).p)).join("")}
+  <div class="navgroup">Afsluiten</div>${item("exit","Exit ticket","✓",routeProgress("exit").p)}${item("scores","Scorelijst & export","%")}
+  <div class="navgroup">Extra</div>${item("sources","Bronnen","↗")}${item("teacher","Voor de leerkracht","T")}`;
+}
+function refreshChrome(){
+  const t=totals();
+  document.getElementById("pbar").style.width=t.p+"%";
+  document.getElementById("plabel").textContent=`${t.d} / ${t.t} onderdelen`;
+  document.getElementById("ppct").textContent=t.p+"%";
+  document.getElementById("spill").textContent=`Score ${t.sc}/${t.mx}`;
+  document.getElementById("side").innerHTML=sidebar();
+  document.querySelectorAll("[data-ex]").forEach(el=>{ const id=el.dataset.ex; const b=el.querySelector(".exhead .badge"); if(b){ const t2=document.createElement("span"); t2.innerHTML=badge(id); b.replaceWith(t2.firstElementChild);} });
+}
+function go(v,noScroll){
+  VIEW=v; const m=document.getElementById("main");
+  const r=ROUTES.find(x=>x.id===v);
+  m.innerHTML = r?viewRoute(r): v==="exit"?viewExit(): v==="scores"?viewScores(): v==="teacher"?viewTeacher(): v==="sources"?viewSources(): viewHome();
+  if(location.hash!=="#/"+v){ try{ history.replaceState(null,"","#/"+v);}catch(e){} }
+  refreshChrome(); document.getElementById("side").classList.remove("open");
+  if(!noScroll) window.scrollTo({top:0,behavior:"instant"});
+}
+let toastT=null;
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2600); }
+
+/* ---------- export ---------- */
+function ansText(e,i){ const a=S.ans[e.id]; if(!a) return ""; if(e.type==="mc"){ return a[i]!=null? e.items[i].o[a[i]]:""; } return a[i]||""; }
+function buildReport(){
+  const t=totals(); const d=new Date();
+  let h=`<h1>Taalatelier – mijn traject</h1><p><b>Naam:</b> ${esc(S.name||"…")} &nbsp; <b>Klas:</b> ${esc(S.klas||"…")} &nbsp; <b>Datum:</b> ${d.toLocaleDateString("nl-BE")}</p>
+  <p><b>Voortgang:</b> ${t.p}% (${t.d}/${t.t} onderdelen) &nbsp; <b>Score gecontroleerde oefeningen:</b> ${t.sc}/${t.mx}${t.mx?` (${Math.round(t.sc/t.mx*100)}%)`:""} &nbsp; <b>Exit ticket:</b> ${S.res.exit?S.res.exit.score+"/"+S.res.exit.max:"niet gemaakt"}</p>`;
+  h+=`<h2>Scorelijst</h2><table><tr><th>Route</th><th>Pijler</th><th>Onderdeel</th><th>Score</th></tr>${ORDER.map(id=>{const e=EX[id];const r=S.res[id];const rl=e.route==="exit"?"Exit":"R"+e.route.slice(1);return `<tr><td>${rl}</td><td>${PIL[e.pillar].name}</td><td>${e.title}</td><td>${SCORED.includes(e.type)?(r?r.score+"/"+r.max:"–"):(isDone(id)?"ingevuld":"open")}</td></tr>`;}).join("")}</table>`;
+  const sect=(rid,label)=>{
+    let s=`<h2>${label}</h2>`;
+    ORDER.filter(i=>EX[i].route===rid).forEach(id=>{ const e=EX[id]; const r=S.res[id];
+      s+=`<div class="pblock"><h3>${PIL[e.pillar].name} – ${e.title}${r?` (${r.score}/${r.max})`:""}</h3>`;
+      if(e.type==="gap"||e.type==="fix"){
+        s+=`<table><tr><th>#</th><th>Opgave</th><th>Mijn antwoord</th><th>Correctie</th></tr>${e.items.map((it,i)=>{const q=e.type==="fix"?e.wrong[i]:it.q.replace("___","…");const ok=r&&r.items[i];return `<tr><td>${i+1}</td><td>${q}</td><td>${esc(ansText(e,i))}</td><td class="${r?(ok?"ok":"bad"):"muted"}">${r?(ok?"✓":"✗ "+esc(it.a[0])):"niet gecontroleerd"}</td></tr>`;}).join("")}</table>`;
+      } else if(e.type==="mc"){
+        s+=`<table><tr><th>#</th><th>Vraag</th><th>Mijn keuze</th><th>Correctie</th></tr>${e.items.map((it,i)=>{const ok=r&&r.items[i];return `<tr><td>${i+1}</td><td>${it.q}</td><td>${esc(ansText(e,i))}</td><td class="${r?(ok?"ok":"bad"):"muted"}">${r?(ok?"✓":"✗ "+it.o[it.c]):"niet gecontroleerd"}</td></tr>`;}).join("")}</table>`;
+      } else if(e.type==="match"){
+        const a=S.ans[id]||[];
+        s+=`<table><tr><th>Woord / begrip</th><th>Mijn koppeling</th><th>Correctie</th></tr>${e.pairs.map((p,i)=>{const ok=r&&r.items[i];return `<tr><td>${p[0]}</td><td>${esc(a[i]||"")}</td><td class="${r?(ok?"ok":"bad"):"muted"}">${r?(ok?"✓":"✗ "+p[1]):"niet gecontroleerd"}</td></tr>`;}).join("")}</table>`;
+      } else if(e.type==="open"){
+        const a=S.ans[id]||{};
+        s+=`<table>${e.fields.map(f=>f.t==="check"?`<tr><td colspan="2">${a[f.id]?"☑":"☐"} ${f.l}</td></tr>`:`<tr><td style="width:38%">${f.l}</td><td class="ans">${esc(a[f.id]||"")}</td></tr>`).join("")}</table>`;
+      } else if(e.type==="summary"){
+        const a=S.ans[id]||{text:"",checks:{}};
+        s+=`<p class="ans">${esc(a.text||"(niet ingevuld)")}</p><p class="muted">${words(a.text)} woorden · checklist: ${SUMCHECKS.map((c,i)=>(a.checks&&a.checks[i]?"☑ ":"☐ ")+c).join(" · ")}</p>`;
+      }
+      s+=`</div>`;
+    });
+    return s;
+  };
+  ROUTES.forEach(r=>{ h+=sect(r.id,`Route ${r.nr} – ${r.title}`); });
+  h+=sect("exit","Exit ticket");
+  return h;
+}
+function exportPdf(){
+  document.getElementById("printArea").innerHTML=buildReport();
+  toast("Kies ‘Opslaan als PDF’ in het printvenster.");
+  setTimeout(()=>{ try{ window.print(); }catch(e){ toast("Printen lukt hier niet. Download het verslag (.html)."); } },400);
+}
+function exportHtml(){
+  const css=document.getElementById("printcss").textContent;
+  const doc=`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Taalatelier – ${esc(S.name)}</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 20px;color:#14213d;line-height:1.5}${css}</style></head><body>${buildReport()}<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>`;
+  try{ const b=new Blob([doc],{type:"text/html"}); const u=URL.createObjectURL(b); const a=document.createElement("a"); a.href=u; a.download=`taalatelier_${(S.name||"leerling").replace(/\s+/g,"_")}.html`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),2000); toast("Verslag gedownload. Open het en bewaar het als pdf."); }
+  catch(e){ toast("Downloaden lukt niet in deze omgeving."); }
+}
+let wipeArmed=false;
+function wipe(btn){
+  if(!wipeArmed){ wipeArmed=true; btn.textContent="Klik nogmaals om alles te wissen"; setTimeout(()=>{wipeArmed=false; if(btn.isConnected) btn.textContent="Alles wissen";},4000); return; }
+  S={name:"",klas:"",ans:{},res:{}}; try{ localStorage.removeItem(KEY);}catch(e){} wipeArmed=false; go("scores"); toast("Alles is gewist.");
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",ev=>{
+  const g=ev.target.closest("[data-go]"); if(g){ ev.preventDefault(); go(g.dataset.go); return; }
+  const c=ev.target.closest("[data-check]"); if(c){ check(c.dataset.check); return; }
+  const r=ev.target.closest("[data-reset]"); if(r){ resetEx(r.dataset.reset); return; }
+  const sc=ev.target.closest("[data-scroll]"); if(sc){ ev.preventDefault(); const t=document.getElementById(sc.dataset.scroll); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  const a=ev.target.closest("[data-act]"); if(a){ const k=a.dataset.act; if(k==="pdf") exportPdf(); if(k==="html") exportHtml(); if(k==="wipe") wipe(a); return; }
+  if(ev.target.id==="menubtn"){ document.getElementById("side").classList.toggle("open"); return; }
+  if(ev.target.closest("#spill")){ go("scores"); return; }
+  if(ev.target.closest(".brand")){ go("home"); return; }
+});
+document.addEventListener("keydown",ev=>{ if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches(".routecard")){ ev.preventDefault(); go(ev.target.dataset.go); } });
+function onInput(ev){
+  const el=ev.target;
+  if(el.id==="nm"){ S.name=el.value; save(); return; }
+  if(el.id==="kl"){ S.klas=el.value; save(); return; }
+  if(el.dataset.in){ const id=el.dataset.in; readInputs(id); save();
+    if(el.type==="radio"){ el.closest(".opts").querySelectorAll("label").forEach(l=>l.classList.toggle("sel",l.contains(el))); }
+    return; }
+  if(el.dataset.open){ const id=el.dataset.open; S.ans[id]=S.ans[id]||{}; S.ans[id][el.dataset.f]= el.type==="checkbox"?el.checked:el.value; save(); refreshLite(); return; }
+  if(el.dataset.sum){ const id=el.dataset.sum; S.ans[id]=S.ans[id]||{text:"",checks:{}}; S.ans[id].text=el.value; save();
+    const e=EX[id]; const n=words(el.value); const wc=document.querySelector(`[data-wc="${id}"]`); if(wc){ wc.textContent=`${n} woorden (doel: ${e.min}–${e.max})`; wc.className="wc "+(n?(n>=e.min&&n<=e.max?"ok":"bad"):""); } refreshLite(); return; }
+  if(el.dataset.sumc){ const id=el.dataset.sumc; S.ans[id]=S.ans[id]||{text:"",checks:{}}; S.ans[id].checks=S.ans[id].checks||{}; S.ans[id].checks[el.dataset.i]=el.checked; save(); return; }
+}
+let liteT=null;
+function refreshLite(){ clearTimeout(liteT); liteT=setTimeout(refreshChrome,400); }
+document.addEventListener("input",onInput);
+document.addEventListener("change",onInput);
+window.addEventListener("hashchange",()=>{ const v=(location.hash||"").replace("#/",""); if(v&&v!==VIEW) go(v); });
+
+/* ---------- boot ---------- */
+(function(){ const v=(location.hash||"").replace("#/",""); const ok=["home","exit","scores","teacher","sources",...ROUTES.map(r=>r.id)]; go(ok.includes(v)?v:"home"); })();
+
+</script>
+</body>
+</html>

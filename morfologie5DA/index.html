@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Het Woordlab – bouwen met woorden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1B2340; --ink-2:#3A4466; --paper:#FBF8F3; --white:#fff;
+  --orange:#FF7A45; --orange-l:#FFE3D6;
+  --mint:#2EC4B6; --mint-l:#D5F5F1;
+  --sun:#FFC93C; --sun-l:#FFF3CF;
+  --violet:#7B61FF; --violet-l:#E8E3FF;
+  --ok:#1F9D63; --ok-l:#DDF5E9; --bad:#D93F45; --bad-l:#FDE2E3; --miss:#E08A00;
+  --radius:18px; --shadow:5px 5px 0 var(--ink);
+  --fh:'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
+  --fb:'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--fb);color:var(--ink);font-size:17px;line-height:1.55;
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(27,35,64,.09) 1.2px, transparent 1.2px);
+  background-size:22px 22px;}
+h1,h2,h3,h4{font-family:var(--fh);line-height:1.15;margin:0 0 .5em}
+h2{font-size:2rem;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.3rem;font-weight:700}
+a{color:var(--violet);font-weight:700}
+button{font-family:var(--fh);cursor:pointer}
+input,select,textarea{font-family:var(--fb);font-size:1rem;color:var(--ink)}
+
+/* ---------- topbar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 22px;border-bottom:3px solid var(--orange)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--fh);font-weight:800;font-size:1.25rem;white-space:nowrap}
+.logo .blk{display:inline-block;width:16px;height:16px;border-radius:4px;border:2px solid #fff}
+.progress-wrap{flex:1;min-width:120px}
+.progress-label{font-size:.78rem;opacity:.85;display:flex;justify-content:space-between}
+.progress{height:14px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;border:2px solid rgba(255,255,255,.35)}
+.progress>div{height:100%;width:0;background:repeating-linear-gradient(45deg,var(--orange) 0 12px,#ff905f 12px 24px);transition:width .6s cubic-bezier(.2,.9,.3,1.2)}
+.pill{background:#fff;color:var(--ink);font-family:var(--fh);font-weight:800;border-radius:99px;padding:5px 14px;white-space:nowrap;font-size:.95rem}
+.tbtn{background:transparent;border:2px solid rgba(255,255,255,.6);color:#fff;border-radius:10px;padding:6px 12px;font-weight:700;font-size:.85rem;white-space:nowrap}
+.tbtn:hover{background:rgba(255,255,255,.12)}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:250px 1fr;gap:28px;max-width:1240px;margin:0 auto;padding:24px 20px 80px}
+nav#nav{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:8px}
+.navbtn{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:9px 12px;font-weight:700;font-size:.95rem;color:var(--ink);transition:transform .15s, box-shadow .15s}
+.navbtn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.navbtn.active{background:var(--ink);color:#fff}
+.navbtn .st{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:800;border:2px solid var(--ink);color:var(--ink)}
+.navbtn.active .st{border-color:#fff}
+.navbtn .chk{margin-left:auto;font-size:1rem;opacity:0}
+.navbtn.done .chk{opacity:1}
+.navbtn small{display:block;font-family:var(--fb);font-weight:400;font-size:.75rem;opacity:.75}
+main{min-width:0}
+section.page{display:none;animation:rise .45s ease}
+section.page.show{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- cards ---------- */
+.card{background:#fff;border:2px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+.card.tint-o{background:var(--orange-l)} .card.tint-m{background:var(--mint-l)} .card.tint-s{background:var(--sun-l)} .card.tint-v{background:var(--violet-l)}
+.eyebrow{display:inline-block;font-family:var(--fh);font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:8px;padding:3px 10px;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mini{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 16px}
+.mini h4{font-size:1.05rem;margin-bottom:.3em}
+.lead{font-size:1.1rem}
+.muted{color:var(--ink-2)}
+.sec-head{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.sec-head .badge{flex:none;width:74px;height:74px}
+.sec-head p{margin:0}
+
+/* word blocks */
+.wb{display:inline-flex;align-items:center;font-family:var(--fh);font-weight:700;border:2px solid var(--ink);border-radius:9px;padding:2px 10px;margin:2px 1px;box-shadow:2px 2px 0 var(--ink);background:#fff;white-space:nowrap}
+.wb.h{background:var(--orange)} .wb.b{background:var(--mint)} .wb.t{background:var(--sun)} .wb.a{background:var(--violet);color:#fff} .wb.g{background:#fff}
+.plus{font-family:var(--fh);font-weight:800;margin:0 4px}
+.build{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:10px 0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;border:2px solid var(--ink);display:inline-block}
+
+table.t{width:100%;border-collapse:separate;border-spacing:0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;font-size:.95rem;background:#fff}
+table.t th{background:var(--ink);color:#fff;font-family:var(--fh);text-align:left;padding:9px 12px}
+table.t td{padding:8px 12px;border-top:1px solid #d9dbe5;vertical-align:top}
+table.t tr:nth-child(even) td{background:#f7f7fb}
+table.t td:first-child b{white-space:nowrap}
+
+.morfie{display:flex;gap:14px;align-items:flex-start;margin:6px 0 24px}
+.morfie svg{flex:none;width:64px;height:76px}
+.bubble{position:relative;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px 16px;box-shadow:3px 3px 0 var(--ink);font-size:.97rem}
+.bubble:before{content:"";position:absolute;left:-11px;top:20px;border:9px solid transparent;border-right-color:var(--ink)}
+.bubble b.name{font-family:var(--fh);color:var(--violet)}
+
+.linkchip{display:inline-flex;align-items:center;gap:6px;background:var(--violet-l);border:2px solid var(--violet);color:var(--ink);border-radius:99px;padding:3px 12px;margin:3px 4px 3px 0;font-size:.88rem;text-decoration:none;font-weight:700}
+.linkchip:hover{background:var(--violet);color:#fff}
+
+/* ---------- exercises ---------- */
+.ex{background:#fff;border:2px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 30px;overflow:hidden}
+.ex-head{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;padding:12px 18px}
+.ex-head h3{margin:0;font-size:1.15rem;flex:1}
+.ex-code{font-family:var(--fh);font-weight:800;background:var(--orange);color:var(--ink);border-radius:8px;padding:2px 9px}
+.ex-pts{font-family:var(--fh);font-weight:700;background:#fff;color:var(--ink);border-radius:99px;padding:2px 11px;font-size:.85rem}
+.ex-pts.open{background:var(--sun)}
+.ex-instr{padding:14px 20px 0;margin:0;font-weight:700}
+.ex-body{padding:12px 20px 6px}
+.ex-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 20px 18px;border-top:2px dashed #e1e2ea;margin-top:8px}
+.btn{border:2px solid var(--ink);border-radius:12px;padding:9px 18px;font-weight:800;font-size:.95rem;background:#fff;color:var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .1s, box-shadow .1s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--orange)}
+.btn.mint{background:var(--mint)}
+.btn.ghost{box-shadow:none;background:transparent}
+.fb{font-weight:700;flex:1;min-width:200px}
+.fb.good{color:var(--ok)} .fb.mid{color:var(--miss)} .fb.low{color:var(--bad)}
+
+.passage{background:var(--paper);border:2px solid #d9dbe5;border-radius:14px;padding:14px 18px;line-height:1.9}
+.gap{border:none;border-bottom:2px dashed var(--ink);background:var(--sun-l);border-radius:6px 6px 0 0;padding:1px 6px;margin:0 2px;font-weight:700;min-width:6ch}
+.gap:focus,select.sel:focus,textarea:focus,input.txt:focus{outline:3px solid var(--violet);outline-offset:1px}
+.gap.ok,select.sel.ok,input.txt.ok{background:var(--ok-l);border-color:var(--ok)}
+.gap.bad,select.sel.bad,input.txt.bad{background:var(--bad-l);border-color:var(--bad)}
+.sol{font-size:.82rem;color:var(--bad);font-weight:700;margin-left:2px}
+select.sel{border:2px solid var(--ink);border-radius:8px;padding:2px 4px;background:var(--sun-l);font-weight:700}
+.q{margin:0 0 16px;padding:12px 14px;border:2px solid #e3e4ec;border-radius:14px}
+.q .qt{margin:0 0 8px;font-weight:700}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border:2px solid #e3e4ec;border-radius:10px;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--violet)}
+.opt input{margin-top:5px;accent-color:var(--violet)}
+.opt.ok{border-color:var(--ok);background:var(--ok-l)}
+.opt.bad{border-color:var(--bad);background:var(--bad-l)}
+.expl{font-size:.92rem;margin-top:6px;color:var(--ink-2)}
+.tok{cursor:pointer;border-radius:5px;padding:0 1px;transition:background .15s}
+.tok:hover{background:var(--sun-l)}
+.tok.on{background:var(--sun);box-shadow:inset 0 -3px 0 var(--orange)}
+.tok.ok{background:var(--ok-l);box-shadow:inset 0 -3px 0 var(--ok)}
+.tok.bad{background:var(--bad-l);box-shadow:inset 0 -3px 0 var(--bad);text-decoration:line-through}
+.tok.miss{outline:2px dashed var(--miss);outline-offset:1px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:12px;border:2px dashed var(--ink-2);border-radius:14px;background:var(--paper);margin-bottom:14px}
+.chip{font-family:var(--fh);font-weight:700;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:4px 11px;box-shadow:2px 2px 0 var(--ink);cursor:grab;user-select:none;font-size:.95rem}
+.chip.sel{background:var(--sun);transform:translateY(-2px)}
+.chip.ok{background:var(--ok-l);border-color:var(--ok)}
+.chip.bad{background:var(--bad-l);border-color:var(--bad)}
+.chip small{font-family:var(--fb);font-weight:400;font-size:.72rem;display:block;color:var(--bad)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.bucket{border:2px solid var(--ink);border-radius:14px;background:#fff;min-height:120px;display:flex;flex-direction:column}
+.bucket h5{margin:0;font-family:var(--fh);font-size:.92rem;padding:7px 10px;background:var(--mint-l);border-bottom:2px solid var(--ink);border-radius:12px 12px 0 0}
+.bucket h5 small{display:block;font-family:var(--fb);font-weight:400;font-size:.75rem}
+.bucket .drop{flex:1;display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-content:flex-start}
+.bucket.hot{background:var(--sun-l)}
+.hint-tap{font-size:.85rem;color:var(--ink-2);margin:0 0 10px}
+.row{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #e6e7ee}
+.row:last-child{border-bottom:none}
+.tbl-ex{width:100%;border-collapse:collapse}
+.tbl-ex th{font-family:var(--fh);text-align:left;font-size:.88rem;padding:6px;border-bottom:2px solid var(--ink)}
+.tbl-ex td{padding:6px;border-bottom:1px solid #e6e7ee}
+input.txt{border:2px solid var(--ink);border-radius:8px;padding:5px 8px;width:100%;background:var(--paper)}
+textarea{width:100%;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:var(--paper);resize:vertical;line-height:1.5}
+.open-l{font-weight:700;margin:12px 0 6px;display:block}
+.model{display:none;margin-top:8px;padding:9px 12px;border-left:5px solid var(--mint);background:var(--mint-l);border-radius:0 10px 10px 0;font-size:.93rem}
+.model.show{display:block}
+.counter{font-size:.8rem;color:var(--ink-2);text-align:right}
+.blk-sep{border:none;border-top:2px dashed #e1e2ea;margin:18px 0}
+.srccard{display:flex;gap:12px;align-items:flex-start;background:var(--violet-l);border:2px solid var(--ink);border-radius:14px;padding:12px 14px;margin:8px 0 4px}
+.srccard .ic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--violet);display:grid;place-items:center;color:#fff;font-family:var(--fh);font-weight:800;border:2px solid var(--ink)}
+.srccard p{margin:.1em 0 0;font-size:.9rem}
+
+.chainprev{min-height:58px;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:10px;border:2px dashed var(--ink-2);border-radius:14px;background:var(--paper);margin:10px 0}
+.chainword{font-family:var(--fh);font-weight:800;font-size:1.2rem;word-break:break-all;color:var(--violet)}
+.timer{font-family:var(--fh);font-weight:800;background:var(--sun);border:2px solid var(--ink);border-radius:10px;padding:3px 10px;display:inline-block}
+
+/* dialogue */
+.chat{display:flex;flex-direction:column;gap:10px;background:var(--paper);border:2px solid #d9dbe5;border-radius:16px;padding:16px}
+.msg{max-width:82%;border:2px solid var(--ink);border-radius:16px;padding:8px 13px;background:#fff}
+.msg b{font-family:var(--fh);display:block;font-size:.82rem}
+.msg.j{align-self:flex-end;background:var(--mint-l);border-bottom-right-radius:4px}
+.msg.r{align-self:flex-start;background:var(--orange-l);border-bottom-left-radius:4px}
+.msg.o{align-self:center;background:var(--ink);color:#fff;font-style:italic;max-width:95%}
+.column{font-family:Georgia,'Times New Roman',serif;font-size:1.02rem;line-height:1.7}
+.column h3{font-family:var(--fh);font-size:1.5rem}
+.column .by{font-family:var(--fb);font-size:.88rem;color:var(--ink-2);margin-top:-6px}
+.column p:first-of-type::first-letter{float:left;font-family:var(--fh);font-weight:800;font-size:3.1rem;line-height:.9;margin:6px 8px 0 0;color:var(--orange)}
+
+.navrow{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center}
+.hero h1{font-size:3.1rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.15em}
+.hero h1 span{color:var(--orange)}
+.goal{display:flex;gap:12px;align-items:flex-start}
+.goal .n{flex:none;width:40px;height:40px;border-radius:10px;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--fh);font-weight:800;box-shadow:2px 2px 0 var(--ink)}
+.formrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.formrow label{display:flex;flex-direction:column;font-weight:700;font-size:.9rem;gap:4px;flex:1;min-width:160px}
+
+/* results */
+.score-big{font-family:var(--fh);font-weight:800;font-size:3rem;line-height:1}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.bdg{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:12px;padding:6px 12px;background:#fff;font-weight:700;opacity:.35}
+.bdg.on{opacity:1;background:var(--sun-l);box-shadow:2px 2px 0 var(--ink)}
+.status{font-weight:700;font-size:.85rem;border-radius:99px;padding:2px 10px;display:inline-block}
+.status.d{background:var(--ok-l);color:var(--ok)} .status.n{background:#eee;color:#666}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(27,35,64,.55);display:none;z-index:100;padding:30px 16px;overflow:auto}
+.modal.show{display:block}
+.modal .card{max-width:960px;margin:0 auto}
+.x{float:right}
+
+.confetti{position:fixed;pointer-events:none;z-index:200;width:12px;height:12px;border:2px solid var(--ink);border-radius:3px;animation:fall 1.3s ease-in forwards}
+@keyframes fall{to{transform:translateY(70vh) rotate(540deg);opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes snap{0%{transform:translateX(-26px)}60%{transform:translateX(3px)}100%{transform:none}}
+.snapL{animation:snap 1.6s cubic-bezier(.2,.9,.3,1.3) infinite alternate}
+
+#report{display:none}
+
+@media (max-width:920px){
+  .layout{grid-template-columns:1fr;padding-top:12px}
+  nav#nav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .navbtn{flex:none}
+  .navbtn small{display:none}
+  .hero,.grid2,.grid3{grid-template-columns:1fr}
+  .hero h1{font-size:2.3rem}
+  .topbar{flex-wrap:wrap;gap:10px}
+  .row{grid-template-columns:1fr}
+  .progress-wrap{order:3;flex-basis:100%}
+  table.t{display:block;overflow-x:auto}
+  .card{padding:18px 16px}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  body>*:not(#report){display:none!important}
+  #report{display:block!important;font-family:var(--fb);color:#000}
+  #report h1{font-family:var(--fh);font-size:20pt;margin:0 0 4pt}
+  #report h2{font-size:13pt;margin:14pt 0 4pt;border-bottom:1.5pt solid #000;padding-bottom:2pt;break-after:avoid}
+  #report h3{break-after:avoid}
+  #report .rex{break-inside:avoid;margin-bottom:8pt}
+  #report table{width:100%;border-collapse:collapse;font-size:10pt}
+  #report td,#report th{border:1px solid #999;padding:3pt 6pt;text-align:left;vertical-align:top}
+  #report .ok{color:#137a48} #report .bad{color:#b3261e}
+  #report ul{margin:2pt 0 0 0;padding-left:14pt}
+  #report li{margin-bottom:2pt}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <span class="blk" style="background:var(--mint)"></span><span class="blk" style="background:var(--orange);margin-left:-8px"></span>
+    Het Woordlab
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Voortgang</span><span id="progTxt">0%</span></div>
+    <div class="progress" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="100"><div id="progBar"></div></div>
+  </div>
+  <span class="pill" id="scorePill">0 / 0 ptn</span>
+  <button class="tbtn" id="btnTeacher" title="Leerplandoelen voor de leraar">Lerarenhoek</button>
+</header>
+
+<div class="layout">
+  <nav id="nav" aria-label="Stations"></nav>
+  <main id="main">
+
+<!-- ======================= START ======================= -->
+<section class="page" id="start" data-label="Start" data-sub="Welkom in het lab" data-st="★" data-col="var(--sun)">
+  <div class="card hero">
+    <div>
+      <span class="eyebrow">Morfologie · 3de graad</span>
+      <h1>Het <span>Woord</span>lab</h1>
+      <p class="lead">Woorden zijn bouwwerken. Vandaag kruip je in de huid van een woordbouwer: je zet woorden in elkaar, haalt ze uit elkaar en ontdekt wat een klein achtervoegsel zoals <b>-tje</b> met mensen kan doen.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 400 260" role="img" aria-label="Twee woordblokken klikken samen tot één woord">
+        <rect x="10" y="200" width="380" height="14" rx="7" fill="#1B2340" opacity=".12"/>
+        <g class="snapL">
+          <rect x="30" y="70" width="150" height="70" rx="14" fill="#2EC4B6" stroke="#1B2340" stroke-width="4"/>
+          <rect x="52" y="56" width="26" height="16" rx="5" fill="#2EC4B6" stroke="#1B2340" stroke-width="4"/>
+          <rect x="120" y="56" width="26" height="16" rx="5" fill="#2EC4B6" stroke="#1B2340" stroke-width="4"/>
+          <text x="105" y="116" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="30" fill="#1B2340">school</text>
+        </g>
+        <rect x="182" y="70" width="130" height="70" rx="14" fill="#FF7A45" stroke="#1B2340" stroke-width="4"/>
+        <rect x="204" y="56" width="26" height="16" rx="5" fill="#FF7A45" stroke="#1B2340" stroke-width="4"/>
+        <rect x="264" y="56" width="26" height="16" rx="5" fill="#FF7A45" stroke="#1B2340" stroke-width="4"/>
+        <text x="247" y="116" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="30" fill="#1B2340">bus</text>
+        <text x="247" y="168" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="15" fill="#1B2340">hoofdlid</text>
+        <text x="105" y="168" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="15" fill="#1B2340">bepalend deel</text>
+        <g class="bob">
+          <rect x="318" y="150" width="58" height="44" rx="10" fill="#7B61FF" stroke="#1B2340" stroke-width="4"/>
+          <text x="347" y="179" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="20" fill="#fff">-je</text>
+        </g>
+        <path d="M330 40 l10 -18 l10 18 z" fill="#FFC93C" stroke="#1B2340" stroke-width="3"/>
+        <circle cx="40" cy="34" r="9" fill="#FFC93C" stroke="#1B2340" stroke-width="3"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="morfie" id="morfieStart"></div>
+
+  <div class="card">
+    <h3>Wie bouwt er vandaag mee?</h3>
+    <div class="formrow">
+      <label>Voornaam en naam <input class="txt" id="inName" autocomplete="name" placeholder="bv. Noor Peeters"></label>
+      <label>Klas <input class="txt" id="inKlas" placeholder="bv. 5 Handel"></label>
+      <button class="btn primary" id="btnGo">Start het traject →</button>
+    </div>
+    <p class="muted" style="font-size:.9rem;margin:.8em 0 0">Je naam verschijnt op je pdf-rapport. Je antwoorden worden in deze browser bewaard, zodat je later kunt verdergaan.</p>
+  </div>
+
+  <div class="card">
+    <h3>Dit kun je aan het einde van het traject</h3>
+    <div class="grid2">
+      <div class="goal"><span class="n" style="background:var(--mint)">A</span><div><b>Samenstellingen ontleden</b><br><span class="muted">Je herkent het hoofdlid, het type samenstelling en de tussenklank.</span></div></div>
+      <div class="goal"><span class="n" style="background:var(--violet);color:#fff">B</span><div><b>Afleidingen ontleden</b><br><span class="muted">Je splitst een woord in grondwoord en voor- of achtervoegsel.</span></div></div>
+      <div class="goal"><span class="n" style="background:var(--orange)">C</span><div><b>Verkleinwoorden vormen en doorprikken</b><br><span class="muted">Je spelt ze correct en herkent hun functie, van gezellig tot kwetsend.</span></div></div>
+      <div class="goal"><span class="n" style="background:var(--sun)">D</span><div><b>Woordsoorten herhalen</b><br><span class="muted">Je ziet aan de vorm van een woord welke woordsoort het is.</span></div></div>
+    </div>
+  </div>
+
+  <div class="card tint-s">
+    <h3>Zo werkt het lab</h3>
+    <div class="grid3">
+      <div class="mini"><h4>1. Ontdek</h4>Elk station start met een korte uitleg en links naar betrouwbare taalbronnen.</div>
+      <div class="mini"><h4>2. Oefen</h4>Klik op <b>Controleer</b>. Je krijgt meteen feedback en punten in je scorelijst.</div>
+      <div class="mini"><h4>3. Bewijs</h4>Rond af met het exit ticket en exporteer je werk als pdf.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= BASIS ======================= -->
+<section class="page" id="basis" data-label="Basis" data-sub="Morfemen" data-st="0" data-col="#fff">
+  <div class="sec-head">
+    <svg class="badge" viewBox="0 0 74 74"><rect x="3" y="3" width="68" height="68" rx="16" fill="#FFF3CF" stroke="#1B2340" stroke-width="3"/><rect x="14" y="30" width="20" height="20" rx="5" fill="#2EC4B6" stroke="#1B2340" stroke-width="3"/><rect x="38" y="30" width="22" height="20" rx="5" fill="#FF7A45" stroke="#1B2340" stroke-width="3"/><rect x="26" y="14" width="20" height="14" rx="4" fill="#7B61FF" stroke="#1B2340" stroke-width="3"/></svg>
+    <div><span class="eyebrow">Basis</span><h2>Woorden zijn bouwwerken</h2><p class="muted">Eerst het gereedschap: wat is een morfeem?</p></div>
+  </div>
+
+  <div class="card">
+    <h3>Het kleinste bouwblokje: het morfeem</h3>
+    <p><b>Morfologie</b> (van het Griekse <i>morphè</i>, ‘vorm’) is de <b>woordleer</b>: ze bestudeert hoe woorden zijn opgebouwd. Het kleinste stukje taal dat betekenis draagt, heet een <b>morfeem</b>.</p>
+    <div class="build"><span class="wb a">on</span><span class="plus">+</span><span class="wb b">vriend</span><span class="plus">+</span><span class="wb a">lijk</span><span class="plus">=</span><span class="wb g">onvriendelijk</span></div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="mini" style="background:var(--mint-l)"><h4>Vrij morfeem</h4>Kan als zelfstandig woord voorkomen.<br><span class="wb b">vriend</span> <span class="wb b">boek</span> <span class="wb b">groen</span> <span class="wb b">lees</span></div>
+      <div class="mini" style="background:var(--violet-l)"><h4>Gebonden morfeem</h4>Komt alleen voor vastgeklikt aan een ander morfeem.<br><span class="wb a">on-</span> <span class="wb a">-heid</span> <span class="wb a">-baar</span> <span class="wb a">-tje</span></div>
+    </div>
+  </div>
+
+  <div class="card tint-m">
+    <h3>Twee manieren om nieuwe woorden te bouwen</h3>
+    <div class="grid2">
+      <div><h4>Samenstelling</h4><p>Vrij morfeem + vrij morfeem</p><div class="build"><span class="wb b">tuin</span><span class="plus">+</span><span class="wb h">stoel</span><span class="plus">=</span><span class="wb g">tuinstoel</span></div></div>
+      <div><h4>Afleiding</h4><p>Vrij morfeem + gebonden morfeem (affix)</p><div class="build"><span class="wb b">speel</span><span class="plus">+</span><span class="wb a">-er</span><span class="plus">=</span><span class="wb g">speler</span></div></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--orange)"></i>hoofdlid (kern)</span><span><i style="background:var(--mint)"></i>bepalend deel / grondwoord</span><span><i style="background:var(--sun)"></i>tussenklank</span><span><i style="background:var(--violet)"></i>affix (voor- of achtervoegsel)</span></div>
+    <p style="margin:.8em 0 0">Zoek het zelf op: <a class="linkchip" target="_blank" rel="noopener" href="https://www.vlaanderen.be/team-taaladvies/taaladviezen/samenstelling-en-afleiding-taalkundige-termen">Team Taaladvies: samenstelling en afleiding ↗</a></p>
+  </div>
+
+  <div class="ex" data-ex="basis"></div>
+</section>
+
+<!-- ======================= A ======================= -->
+<section class="page" id="A" data-label="Samenstellingen" data-sub="Station A" data-st="A" data-col="var(--mint)">
+  <div class="sec-head">
+    <svg class="badge" viewBox="0 0 74 74"><rect x="3" y="3" width="68" height="68" rx="16" fill="#D5F5F1" stroke="#1B2340" stroke-width="3"/><rect x="10" y="26" width="26" height="24" rx="5" fill="#2EC4B6" stroke="#1B2340" stroke-width="3"/><rect x="37" y="26" width="27" height="24" rx="5" fill="#FF7A45" stroke="#1B2340" stroke-width="3"/><rect x="15" y="19" width="8" height="8" rx="2" fill="#2EC4B6" stroke="#1B2340" stroke-width="2.5"/><rect x="45" y="19" width="8" height="8" rx="2" fill="#FF7A45" stroke="#1B2340" stroke-width="2.5"/></svg>
+    <div><span class="eyebrow">Station A</span><h2>Samenstellingen</h2><p class="muted">Vorm, betekenis en functie van samengestelde woorden.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>Regel 1: het hoofdlid staat rechts</h3>
+    <p>In een samenstelling is het <b>laatste deel</b> de kern: het <b>hoofdlid</b>. Het bepaalt de <b>woordsoort</b>, het <b>lidwoord</b> en de <b>grote betekenis</b>. Het eerste deel, het <b>bepalend deel</b>, maakt die betekenis specifieker.</p>
+    <div class="grid2">
+      <div class="mini"><div class="build"><span class="wb b">school</span><span class="wb h">bus</span></div>Een schoolbus is een <b>bus</b> (voor school).</div>
+      <div class="mini"><div class="build"><span class="wb b">bus</span><span class="wb h">school</span></div>Een busschool is een <b>school</b> (waar je leert buschauffeur worden).</div>
+      <div class="mini"><div class="build"><span class="wb b">de boom</span><span class="plus">+</span><span class="wb h">het huis</span></div>→ <b>het</b> boomhuis: het lidwoord komt van het hoofdlid.</div>
+      <div class="mini"><div class="build"><span class="wb b">ijzer</span><span class="wb h">sterk</span></div>→ <i>sterk</i> is een bijvoeglijk naamwoord, dus <i>ijzersterk</i> ook.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Soorten samenstellingen</h3>
+    <p>Het laatste woord van een samenstelling bepaalt tot welk type ze behoort.</p>
+    <table class="t">
+      <tr><th>Type (woordsoort hoofdlid)</th><th>Bouwplan</th><th>Voorbeeld</th></tr>
+      <tr><td rowspan="5"><b>zn-type</b><br>zelfstandig naamwoord</td><td>zn + zn</td><td>voetbalveld</td></tr>
+      <tr><td>zn + tussenklank + zn</td><td>stadsbestuur, pannenkoek</td></tr>
+      <tr><td>bn + zn</td><td>snelweg</td></tr>
+      <tr><td>ww-stam + zn</td><td>speelplaats</td></tr>
+      <tr><td>bijwoord/voorzetsel + zn</td><td>achterdeur</td></tr>
+      <tr><td rowspan="3"><b>bn-type</b><br>bijvoeglijk naamwoord</td><td>zn + bn</td><td>sneeuwwit</td></tr>
+      <tr><td>bn + bn</td><td>lichtblauw</td></tr>
+      <tr><td>ww-stam + bn</td><td>snoeihard</td></tr>
+      <tr><td><b>ww-type</b></td><td>voorzetsel/bijwoord + werkwoord</td><td>omkopen</td></tr>
+      <tr><td><b>telwoord-type</b></td><td>telwoord + telwoord</td><td>achttien</td></tr>
+    </table>
+  </div>
+
+  <div class="card tint-s">
+    <h3>De lijm tussen de blokken: tussenklanken</h3>
+    <div class="grid2">
+      <div class="mini"><h4><span class="wb t">-s-</span> Hoor je een s? Schrijf een s.</h4><span class="wb b">dorp</span><span class="wb t">s</span><span class="wb h">plein</span> · <span class="wb b">regering</span><span class="wb t">s</span><span class="wb h">leider</span><br><span class="muted" style="font-size:.9rem">Maar: <i>stadhuis</i> (geen s hoorbaar) naast <i>stadsbestuur</i>.</span></div>
+      <div class="mini"><h4><span class="wb t">-en-</span> Meervoud alléén op -en?</h4><span class="wb b">pann</span><span class="wb t">en</span><span class="wb h">koek</span> · <span class="wb b">hond</span><span class="wb t">en</span><span class="wb h">hok</span><br><span class="muted" style="font-size:.9rem">pannen, honden: geen meervoud op -s.</span></div>
+      <div class="mini"><h4><span class="wb t">-e-</span> Ook meervoud op -s, geen meervoud of uniek?</h4><span class="wb b">zonn</span><span class="wb t">e</span><span class="wb h">bloem</span> · <span class="wb b">rijst</span><span class="wb t">e</span><span class="wb h">brij</span><br><span class="muted" style="font-size:.9rem">Er is maar één zon; rijst heeft geen meervoud.</span></div>
+      <div class="mini"><h4>Niets te horen? Niets schrijven.</h4><span class="wb b">boek</span><span class="wb h">winkel</span> · <span class="wb b">schaap</span><span class="wb h">herder</span><br><span class="muted" style="font-size:.9rem">Lange samenstellingen schrijf je in principe aan elkaar.</span></div>
+    </div>
+    <p style="margin:.9em 0 0"><b>Zoek de regels zelf op:</b><br>
+      <a class="linkchip" target="_blank" rel="noopener" href="https://www.vlaanderen.be/team-taaladvies/spellingregels/tussenklanken-en-tussenletters/tussen-s-tussenklank-tussenletter-s">Tussen-s ↗</a>
+      <a class="linkchip" target="_blank" rel="noopener" href="https://www.vlaanderen.be/team-taaladvies/spellingregels/tussenklanken-en-tussenletters/tussen-n-in-samenstellingen-tussenklanken-tussenletters-e-en-en">Tussen-n (-e- of -en-) ↗</a>
+      <a class="linkchip" target="_blank" rel="noopener" href="https://www.vlaanderen.be/team-taaladvies/taaladviezen/drieledige-samenstellingen-aaneenschrijven">Drieledige samenstellingen ↗</a>
+      <a class="linkchip" target="_blank" rel="noopener" href="https://woordenlijst.org">Woordenlijst.org (Groene Boekje) ↗</a></p>
+  </div>
+
+  <div class="morfie" data-tip="Twijfel je over een samenstelling? Zoek ze op in de Woordenlijst. Staat ze er niet in, kijk dan naar vergelijkbare woorden met hetzelfde eerste deel."></div>
+
+  <div class="ex" data-ex="a0"></div>
+  <div class="ex" data-ex="a1"></div>
+  <div class="ex" data-ex="a2"></div>
+  <div class="ex" data-ex="a2b"></div>
+  <div class="ex" data-ex="a3"></div>
+  <div class="ex" data-ex="a4"></div>
+</section>
+
+<!-- ======================= B ======================= -->
+<section class="page" id="B" data-label="Afleidingen" data-sub="Station B" data-st="B" data-col="var(--violet)">
+  <div class="sec-head">
+    <svg class="badge" viewBox="0 0 74 74"><rect x="3" y="3" width="68" height="68" rx="16" fill="#E8E3FF" stroke="#1B2340" stroke-width="3"/><rect x="10" y="26" width="34" height="24" rx="5" fill="#2EC4B6" stroke="#1B2340" stroke-width="3"/><rect x="46" y="30" width="18" height="16" rx="4" fill="#7B61FF" stroke="#1B2340" stroke-width="3"/><circle cx="55" cy="22" r="4" fill="#FFC93C" stroke="#1B2340" stroke-width="2.5"/></svg>
+    <div><span class="eyebrow">Station B</span><h2>Afleidingen</h2><p class="muted">Een grondwoord met een voor- of achtervoegsel.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>Grondwoord + affix</h3>
+    <p>Bij een <b>afleiding</b> klik je een <b>affix</b> (een gebonden morfeem) aan een <b>grondwoord</b>. Staat het affix vooraan, dan is het een <b>voorvoegsel</b> (prefix). Staat het achteraan, dan is het een <b>achtervoegsel</b> (suffix).</p>
+    <div class="grid2">
+      <div class="mini"><h4>Voorvoegsel</h4><div class="build"><span class="wb a">on</span><span class="wb b">gezond</span></div>Verandert vaak de <b>betekenis</b>, meestal niet de woordsoort: bn blijft bn.<br><span class="muted" style="font-size:.9rem">Soms wel: <i>ver- + groot</i> → <i>vergroten</i> (ww).</span></div>
+      <div class="mini"><h4>Achtervoegsel</h4><div class="build"><span class="wb b">vrij</span><span class="wb a">heid</span></div>Het achtervoegsel is de baas: het bepaalt de <b>woordsoort</b> van het nieuwe woord. bn → zn.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Achtervoegsels verraden de woordsoort</h3>
+    <table class="t">
+      <tr><th>Achtervoegsel</th><th>Van … naar …</th><th>Voorbeeld</th></tr>
+      <tr><td>-heid</td><td>bn → zn</td><td>vrij → vrijheid</td></tr>
+      <tr><td>-ing</td><td>ww → zn</td><td>verwarmen → verwarming</td></tr>
+      <tr><td>-er, -ster</td><td>ww → zn (persoon)</td><td>zwemmen → zwemmer, zwemster</td></tr>
+      <tr><td>-schap</td><td>zn → zn</td><td>vriend → vriendschap</td></tr>
+      <tr><td>-baar</td><td>ww → bn</td><td>lezen → leesbaar</td></tr>
+      <tr><td>-lijk</td><td>zn → bn</td><td>vriend → vriendelijk</td></tr>
+      <tr><td>-loos</td><td>zn → bn</td><td>kans → kansloos</td></tr>
+      <tr><td>-je, -tje, -pje, -etje, -kje</td><td>zn → zn (altijd een <b>het</b>-woord)</td><td>de boom → het boompje</td></tr>
+    </table>
+    <p style="margin:.8em 0 0">Wist je dat het verkleinwoord ook een afleiding is? Dat is precies het voorbeeld waarmee je in station C verder bouwt.</p>
+  </div>
+
+  <div class="morfie" data-tip="Ontleed van buiten naar binnen: knip eerst het achtervoegsel of voorvoegsel eraf. Wat overblijft, is het grondwoord."></div>
+
+  <div class="ex" data-ex="b1"></div>
+</section>
+
+<!-- ======================= C ======================= -->
+<section class="page" id="C" data-label="Verkleinwoorden" data-sub="Station C" data-st="C" data-col="var(--orange)">
+  <div class="sec-head">
+    <svg class="badge" viewBox="0 0 74 74"><rect x="3" y="3" width="68" height="68" rx="16" fill="#FFE3D6" stroke="#1B2340" stroke-width="3"/><circle cx="31" cy="31" r="15" fill="#fff" stroke="#1B2340" stroke-width="3.5"/><path d="M42 42 L60 60" stroke="#1B2340" stroke-width="6" stroke-linecap="round"/><path d="M24 35 l7 -8 l7 8 v6 h-14 z" fill="#FF7A45" stroke="#1B2340" stroke-width="2.5"/></svg>
+    <div><span class="eyebrow">Station C</span><h2>Verkleinwoorden</h2><p class="muted">Een klein woordje met grote gevolgen: vorm, betekenis en functie.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>Vorm: vijf achtervoegsels</h3>
+    <p>Het <b>verkleinwoord</b> (diminutief) is een afleiding. Welk achtervoegsel je kiest, hangt af van de <b>klank</b> aan het einde van het grondwoord.</p>
+    <table class="t">
+      <tr><th>Achtervoegsel</th><th>Wanneer?</th><th>Voorbeelden</th></tr>
+      <tr><td><span class="wb a">-je</span></td><td>na de meeste medeklinkers (p, t, k, f, s, ch, d …)</td><td>boekje, katje, kindje, terrasje</td></tr>
+      <tr><td><span class="wb a">-tje</span></td><td>na een klinker of tweeklank; na l, n, r, w met een lange klank of toonloze e ervoor</td><td>eitje, cafeetje, stoeltje, wagentje, vuurtje</td></tr>
+      <tr><td><span class="wb a">-pje</span></td><td>na m met een lange klank, toonloze e, l of r ervoor</td><td>boompje, duimpje, bezempje, filmpje</td></tr>
+      <tr><td><span class="wb a">-etje</span></td><td>na een korte, beklemtoonde klinker + l, m, n, r of ng (en bij enkele woorden op b of g)</td><td>balletje, kammetje, sterretje, ringetje, weggetje</td></tr>
+      <tr><td><span class="wb a">-kje</span></td><td>na -ing in een onbeklemtoonde lettergreep: de g valt weg</td><td>woninkje, koninkje, kettinkje</td></tr>
+    </table>
+    <div class="grid3" style="margin-top:14px">
+      <div class="mini"><h4>Verdubbel</h4>Korte klinker: <i>bal → balletje</i>.<br>Lange klinker op het einde: <i>oma → omaatje, foto → fotootje, taxi → taxietje</i>.</div>
+      <div class="mini"><h4>Apostrof</h4>Bij afkortingen en letters: <i>sms'je, cd'tje</i>; ook <i>baby'tje</i>.</div>
+      <div class="mini"><h4>Lidwoord</h4>Een verkleinwoord is altijd een <b>het</b>-woord: <i>de pan → het pannetje</i>.</div>
+    </div>
+    <p style="margin:.9em 0 0"><b>Zoek het zelf op:</b>
+      <a class="linkchip" target="_blank" rel="noopener" href="https://www.vlaanderen.be/team-taaladvies/spellingregels/zelfstandige-naamwoorden/zelfstandige-naamwoorden-3-spelling-van-verkleinwoorden">Spelling van verkleinwoorden ↗</a>
+      <a class="linkchip" target="_blank" rel="noopener" href="https://sites.uclouvain.be/gramlink/Gramlink-NL/morfologie/pdf/m_nl_02_subst_04_verkleinwoord.pdf">Gramlink: verkleinwoorden (pdf) ↗</a></p>
+  </div>
+
+  <div class="ex" data-ex="c1"></div>
+  <div class="ex" data-ex="c2"></div>
+
+  <div class="card tint-o">
+    <h3>Betekenis en functie: waarom verkleinen we?</h3>
+    <p>Een verkleinwoord maakt iets lang niet altijd kleiner. Vaak zegt het iets over je <b>houding</b> of over de <b>relatie</b> met wie je spreekt.</p>
+    <div class="grid3">
+      <div class="mini"><h4>📏 Letterlijk klein</h4>een huisje voor de vogels, een gaatje in de muur</div>
+      <div class="mini"><h4>🧡 Gezellig, liefdevol</h4>een koffietje met oma, ons schatje</div>
+      <div class="mini"><h4>🙈 Minimaliseren, verbloemen</h4>een foutje, een pintje, tien minuutjes vertraging (eufemisme)</div>
+      <div class="mini"><h4>👇 Betuttelend, neerbuigend</h4>‘Hebben we ons pilletje al genomen?’ tegen een volwassene; ‘mevrouwtje’</div>
+      <div class="mini"><h4>🆕 Betekenisspecificatie</h4>Het verkleinwoord krijgt een eigen betekenis: een etentje, een topje, een uitstapje</div>
+      <div class="mini"><h4>😏 Ironie</h4>‘Dat was een prijsje!’ over iets peperduurs</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <article class="column">
+      <h3>Een woordje met een randje</h3>
+      <p class="by">Column van Sami (18), leerling uit het zesde jaar</p>
+      <p>Vorige week zat ik bij de tandarts. ‘Even je mondje openen, het is maar een klein prikje,’ zei de assistente. Ik ben achttien en een kop groter dan zij. Toch voelde ik me plots weer zes. Dat is de kracht van het verkleinwoord: met een paar letters extra verander je niet alleen een woord, maar ook de verhouding tussen twee mensen.</p>
+      <p>Begrijp me niet verkeerd: ik heb niets tegen verkleinwoorden. Op zondag een koffietje drinken met mijn grootouders, een avondje met vrienden, een filmpje in de zetel: zonder die woordjes zou ons leven een stuk kouder klinken. Verkleinwoorden maken het gezellig en tonen genegenheid. Niet toevallig geven we huisdieren en baby's zo graag een naam die op -je eindigt.</p>
+      <p>Soms betekent een verkleinwoord zelfs iets heel anders dan het grondwoord. Een etentje is geen klein eten, maar een gezellige maaltijd met anderen. Een broekje kan gewoon een korte broek zijn. Het achtervoegsel maakt dan een nieuw woord met een eigen betekenis.</p>
+      <p>Toch moeten we opletten. Verkleinwoorden zijn ook handig om dingen kleiner te laten lijken dan ze zijn. Wie ‘een pintje’ drinkt, krijgt evenveel alcohol binnen als wie een glas bier drinkt. Wie ‘een foutje’ toegeeft, hoopt dat jij de schade minder erg vindt. En als een bedrijf meldt dat er ‘een klein lekje’ was, terwijl de gegevens van duizenden klanten op straat liggen, dan wordt het verkleinwoord een rookgordijn.</p>
+      <p>Echt pijnlijk wordt het wanneer verkleinwoorden mensen kleiner maken. Bewoners van een woonzorgcentrum worden soms aangesproken alsof ze kleuters zijn: ‘Zo, hebben we ons soepje al op?’ Ook mensen met een beperking of mensen die nog Nederlands leren, krijgen die toon vaak te horen. Wie zo praat, bedoelt het meestal lief. Maar de boodschap die overkomt, is: jij telt niet helemaal mee.</p>
+      <p>Mijn voorstel? Gebruik verkleinwoorden gerust, maar kijk eerst wie er tegenover je staat. Praat je met een kind, met een vriend, of met iemand die je voor vol moet aanzien? Een woordje kan klein zijn, maar het effect is dat zelden.</p>
+    </article>
+  </div>
+
+  <div class="ex" data-ex="c3"></div>
+  <div class="ex" data-ex="c3b"></div>
+  <div class="ex" data-ex="c4"></div>
+
+  <div class="card">
+    <h3>Dialoog: in de wachtzaal van het station</h3>
+    <p class="muted">Jonas (17) wacht met zijn tante Rita op de trein naar Gent. Lees de dialoog en beantwoord daarna de vragen.</p>
+    <div class="chat">
+      <div class="msg o"><b>Omroeper</b>Beste reizigers, de trein naar Gent heeft tien minuutjes vertraging.</div>
+      <div class="msg j"><b>Jonas</b>Tien minuutjes? Het klinkt alsof ze het zelf niet erg vinden.</div>
+      <div class="msg r"><b>Tante Rita</b>Ach, dan hebben we tijd voor een koffietje. Zonder koek, hoor, ik moet op mijn buikje letten.</div>
+      <div class="msg j"><b>Jonas</b>Uw buikje? Tante, gisteren at u drie stukken taart.</div>
+      <div class="msg r"><b>Tante Rita</b>Sst. Zaterdag heb ik trouwens een etentje met de buren, en zondag maken we een uitstapje naar zee.</div>
+      <div class="msg j"><b>Jonas</b>Trek dan dat nieuwe topje aan. Dat staat u goed.</div>
+      <div class="msg r"><b>Tante Rita</b>Lief van je. Zeg, wil jij ook een kopje?</div>
+      <div class="msg j"><b>Jonas</b>Een kopje? Ik heb al een kop! Eén is meer dan genoeg.</div>
+      <div class="msg r"><b>Tante Rita</b>Slimmerik. Je weet best wat ik bedoel.</div>
+    </div>
+  </div>
+
+  <div class="ex" data-ex="c5"></div>
+  <div class="ex" data-ex="c6"></div>
+</section>
+
+<!-- ======================= D ======================= -->
+<section class="page" id="D" data-label="Woordsoorten" data-sub="Station D" data-st="D" data-col="var(--sun)">
+  <div class="sec-head">
+    <svg class="badge" viewBox="0 0 74 74"><rect x="3" y="3" width="68" height="68" rx="16" fill="#FFF3CF" stroke="#1B2340" stroke-width="3"/><rect x="10" y="40" width="16" height="22" rx="3" fill="#2EC4B6" stroke="#1B2340" stroke-width="3"/><rect x="29" y="40" width="16" height="22" rx="3" fill="#FF7A45" stroke="#1B2340" stroke-width="3"/><rect x="48" y="40" width="16" height="22" rx="3" fill="#7B61FF" stroke="#1B2340" stroke-width="3"/><rect x="28" y="12" width="18" height="16" rx="4" fill="#FFC93C" stroke="#1B2340" stroke-width="3"/><path d="M37 30 v7" stroke="#1B2340" stroke-width="3"/></svg>
+    <div><span class="eyebrow">Station D</span><h2>Woordsoorten herhalen</h2><p class="muted">Je bouwt sneller als je weet met welk soort blok je werkt.</p></div>
+  </div>
+  <div class="card">
+    <div class="grid3">
+      <div class="mini"><h4>Zelfstandig naamwoord</h4>Persoon, dier, ding, begrip. Kan een lidwoord krijgen: <i>de/het vrijheid</i>.</div>
+      <div class="mini"><h4>Werkwoord</h4>Handeling of toestand. Kun je vervoegen: <i>ik bouw, hij bouwde</i>.</div>
+      <div class="mini"><h4>Bijvoeglijk naamwoord</h4>Zegt iets over een zelfstandig naamwoord: <i>een leesbaar boek</i>.</div>
+      <div class="mini"><h4>Bijwoord</h4>Zegt iets over een werkwoord, bijvoeglijk naamwoord of de zin: <i>vaak, gisteren</i>.</div>
+      <div class="mini"><h4>Voorzetsel</h4>Geeft een verband aan (plaats, tijd …): <i>onder, tijdens, zonder</i>.</div>
+      <div class="mini"><h4>Voornaamwoord</h4>Staat in de plaats van of verwijst naar een zelfstandig naamwoord: <i>wij, deze, niemand</i>.</div>
+    </div>
+    <p style="margin:.9em 0 0" class="muted">Ook lidwoord, telwoord, voegwoord en tussenwerpsel zijn woordsoorten, maar die komen hier niet aan bod.</p>
+  </div>
+  <div class="ex" data-ex="d1"></div>
+</section>
+
+<!-- ======================= E ======================= -->
+<section class="page" id="E" data-label="Bronnenjacht" data-sub="Station E" data-st="E" data-col="#fff">
+  <div class="sec-head">
+    <svg class="badge" viewBox="0 0 74 74"><rect x="3" y="3" width="68" height="68" rx="16" fill="#E8E3FF" stroke="#1B2340" stroke-width="3"/><circle cx="37" cy="37" r="22" fill="#fff" stroke="#1B2340" stroke-width="3"/><path d="M37 19 L43 37 L37 55 L31 37 Z" fill="#FF7A45" stroke="#1B2340" stroke-width="2.5"/><circle cx="37" cy="37" r="3" fill="#1B2340"/></svg>
+    <div><span class="eyebrow">Station E</span><h2>Bronnenjacht</h2><p class="muted">Word je eigen taaladviseur: zoek de regels op in betrouwbare bronnen.</p></div>
+  </div>
+  <div class="card tint-v">
+    <h3>Je gereedschapskist</h3>
+    <div class="grid2">
+      <div class="mini"><h4><a target="_blank" rel="noopener" href="https://woordenlijst.org">Woordenlijst.org ↗</a></h4>De officiële spelling: de onlineversie van het Groene Boekje.</div>
+      <div class="mini"><h4><a target="_blank" rel="noopener" href="https://www.vlaanderen.be/team-taaladvies">Team Taaladvies ↗</a></h4>De taaladviesdienst van de Vlaamse overheid, met spellingregels en spellingtests.</div>
+      <div class="mini"><h4><a target="_blank" rel="noopener" href="https://taaladvies.net">Taaladvies.net ↗</a></h4>De taaladviessite van de Nederlandse Taalunie, met honderden adviezen.</div>
+      <div class="mini"><h4><a target="_blank" rel="noopener" href="https://e-ans.ivdnt.org">ANS – Algemene Nederlandse Spraakkunst ↗</a></h4>De grote naslaggrammatica van het Nederlands, ook over woordvorming.</div>
+    </div>
+    <p style="margin:.9em 0 0;font-size:.92rem">Kritisch zoeken: een officiële bron (Taalunie, Team Taaladvies) gaat voor op een forum of een willekeurige blog.</p>
+  </div>
+  <div class="ex" data-ex="e1"></div>
+</section>
+
+<!-- ======================= F ======================= -->
+<section class="page" id="F" data-label="Exit ticket" data-sub="Station F" data-st="F" data-col="var(--orange)">
+  <div class="sec-head">
+    <svg class="badge" viewBox="0 0 74 74"><rect x="3" y="3" width="68" height="68" rx="16" fill="#FFE3D6" stroke="#1B2340" stroke-width="3"/><path d="M12 24 h50 v8 a5 5 0 0 0 0 10 v8 h-50 v-8 a5 5 0 0 0 0 -10 z" fill="#FFC93C" stroke="#1B2340" stroke-width="3"/><path d="M44 24 v26" stroke="#1B2340" stroke-width="2.5" stroke-dasharray="3 3"/></svg>
+    <div><span class="eyebrow">Station F</span><h2>Exit ticket</h2><p class="muted">Acht vragen over de kern. Haal je er minstens zes juist, dan beheers je de basis.</p></div>
+  </div>
+  <div class="ex" data-ex="f1"></div>
+  <div class="ex" data-ex="f2"></div>
+</section>
+
+<!-- ======================= RESULTATEN ======================= -->
+<section class="page" id="res" data-label="Resultaten" data-sub="Scorelijst & pdf" data-st="✓" data-col="var(--mint)">
+  <div class="card hero">
+    <div>
+      <span class="eyebrow">Jouw bouwrapport</span>
+      <h2 id="resName">Resultaten</h2>
+      <div class="score-big" id="resScore">0%</div>
+      <p class="muted" id="resSub"></p>
+      <div class="badges" id="resBadges"></div>
+    </div>
+    <div class="morfie" id="morfieRes" style="margin:0"></div>
+  </div>
+  <div class="card">
+    <h3>Scorelijst</h3>
+    <div id="resTable"></div>
+    <div class="navrow" style="margin-top:18px;flex-wrap:wrap">
+      <button class="btn primary" id="btnPdf">Exporteer als pdf</button>
+      <button class="btn ghost" id="btnReset">Alles wissen en opnieuw beginnen</button>
+    </div>
+    <p class="muted" style="font-size:.88rem;margin:.8em 0 0">Tip: kies in het printvenster <b>Opslaan als pdf</b> als bestemming.</p>
+  </div>
+</section>
+
+  </main>
+</div>
+
+<!-- Lerarenhoek -->
+<div class="modal" id="teacher" role="dialog" aria-modal="true" aria-label="Lerarenhoek">
+  <div class="card">
+    <button class="btn ghost x" id="btnTeacherClose">Sluiten ✕</button>
+    <span class="eyebrow">Voor de leraar</span>
+    <h2>Koppeling met het leerplan Nederlands III-Ned-da</h2>
+    <p class="muted">Gebaseerd op het III-Ned-da-overzicht (Katholiek Onderwijs Vlaanderen, versie juni 2024).</p>
+    <table class="t">
+      <tr><th>LPD</th><th>Wat de leerling doet</th><th>Waar in de app</th></tr>
+      <tr><td><b>LPD 1</b></td><td>Onderwerp, hoofdgedachte en hoofdpunten van een tekst bepalen</td><td>C3 leestest (column), C5 dialoog</td></tr>
+      <tr><td><b>LPD 2</b></td><td>Relevante informatie selecteren en kritisch omgaan met bronnen</td><td>C3, E bronnenjacht (officiële taalbronnen raadplegen en vergelijken)</td></tr>
+      <tr><td><b>LPD 3</b></td><td>Een geschreven tekst schriftelijk samenvatten in eigen woorden</td><td>C6 samenvatting van de column</td></tr>
+      <tr><td><b>LPD 5</b></td><td>Zich creatief uitdrukken met taal</td><td>A1 woordbouwer (zo lang mogelijke samenstelling)</td></tr>
+      <tr><td><b>LPD 6</b></td><td>Doelgericht deelnemen aan interactie</td><td>C3+ klasbrainstorm over verkleinwoorden</td></tr>
+      <tr><td><b>LPD 7+</b></td><td>Een eigen mening beargumenteren</td><td>F2 reflectie: mening over verkleinwoorden tegenover ouderen</td></tr>
+      <tr><td><b>LPD 10</b></td><td>Effect van taaluitingen op identiteit en sociale omgang illustreren</td><td>Column C3, C4 (betuttelend/neerbuigend), F1 vraag 8</td></tr>
+      <tr><td><b>LPD 11</b></td><td>Inzicht in taalgebruik: register, beleefdheid, humor</td><td>Functies van het verkleinwoord (eufemisme, ironie, betutteling), C4, C5</td></tr>
+      <tr><td><b>LPD 12</b></td><td>Inzicht in het taalsysteem: woorden, spelling</td><td>Basis, A0–A4, B1, C1–C2, D1, F1</td></tr>
+      <tr><td><b>LPD 13</b></td><td>Woordenschat en schooltaal inzetten</td><td>Vaktaal: morfeem, affix, hoofdlid, diminutief, eufemisme, homonymie</td></tr>
+      <tr><td><b>LPD 14</b></td><td>Strategieën inzetten (transversaal)</td><td>Woorden ontleden om de betekenis af te leiden, naslagwerken gebruiken (E), Morfie-tips</td></tr>
+    </table>
+    <h3 style="margin-top:18px">Dekkingscheck: niet of nauwelijks aan bod</h3>
+    <ul>
+      <li><b>LPD 4</b> (doelgericht spreken en schrijven, bv. presenteren): er is geen productietaak met minimumvereisten. Uitbreiding: laat leerlingen een korte vlog of een brief schrijven waarin ze bewust omgaan met verkleinwoorden.</li>
+      <li><b>LPD 8 en 9</b> (literatuur): geen literaire tekst. Uitbreiding: verkleinwoorden in een gedicht of kortverhaal laten interpreteren.</li>
+    </ul>
+  </div>
+</div>
+
+<div id="report"></div>
+
+<script>
+/* ================= opslag ================= */
+const KEY = 'woordlab-v1';
+function load(){ try{ const r = localStorage.getItem(KEY); if(r) return JSON.parse(r); }catch(e){} return {name:'',klas:'',ex:{},sec:'start'}; }
+let S = load();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} updateHUD(); }
+function est(id){ if(!S.ex[id]) S.ex[id] = {ans:{}, score:null, done:false}; return S.ex[id]; }
+
+/* ================= helpers ================= */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => String(s||'').toLowerCase().replace(/[’`´‘]/g,"'").replace(/\s+/g,' ').trim();
+const normAffix = s => norm(s).replace(/[-–—\s]/g,'');
+function seededShuffle(arr, seed){
+  const a = arr.slice(); let h = 0; for(const c of seed) h = (h*31 + c.charCodeAt(0)) >>> 0;
+  for(let i=a.length-1;i>0;i--){ h = (h*1103515245 + 12345) >>> 0; const j = h % (i+1); [a[i],a[j]] = [a[j],a[i]]; }
+  return a;
+}
+
+/* ================= Morfie (eigen mascotte) ================= */
+const MORFIE = `<svg viewBox="0 0 64 76" aria-hidden="true" class="bob">
+ <line x1="32" y1="2" x2="32" y2="10" stroke="#1B2340" stroke-width="3"/><circle cx="32" cy="4" r="3.5" fill="#FFC93C" stroke="#1B2340" stroke-width="2"/>
+ <rect x="12" y="10" width="40" height="26" rx="8" fill="#FF7A45" stroke="#1B2340" stroke-width="3"/>
+ <circle cx="24" cy="23" r="4.5" fill="#fff" stroke="#1B2340" stroke-width="2"/><circle cx="40" cy="23" r="4.5" fill="#fff" stroke="#1B2340" stroke-width="2"/>
+ <circle cx="25" cy="24" r="2" fill="#1B2340"/><circle cx="41" cy="24" r="2" fill="#1B2340"/>
+ <path d="M26 30 q6 4 12 0" fill="none" stroke="#1B2340" stroke-width="2.5" stroke-linecap="round"/>
+ <rect x="16" y="38" width="32" height="22" rx="6" fill="#2EC4B6" stroke="#1B2340" stroke-width="3"/>
+ <text x="32" y="54" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="14" fill="#1B2340">+</text>
+ <rect x="18" y="62" width="11" height="11" rx="3" fill="#7B61FF" stroke="#1B2340" stroke-width="3"/><rect x="35" y="62" width="11" height="11" rx="3" fill="#7B61FF" stroke="#1B2340" stroke-width="3"/>
+</svg>`;
+function morfie(el, txt){ el.innerHTML = MORFIE + `<div class="bubble"><b class="name">Morfie:</b> ${txt}</div>`; }
+
+/* ================= oefeningen: data ================= */
+const EX = [
+ {id:'basis', st:'basis', code:'0', title:'Snelle check: morfemen', type:'mcq',
+  instr:'Kies telkens het juiste antwoord.',
+  items:[
+   {q:'Uit hoeveel morfemen bestaat <i>onvriendelijk</i>?', o:['1','2','3','4'], a:2, e:'on + vriend + lijk: drie bouwblokjes.'},
+   {q:'Welk morfeem is <b>gebonden</b>?', o:['boek','-heid','tafel','groen'], a:1, e:'-heid komt nooit los voor; het klikt altijd vast aan een grondwoord.'},
+   {q:'<i>Tuinstoel</i> bestaat uit …', o:['twee vrije morfemen: een samenstelling','een vrij en een gebonden morfeem: een afleiding','één morfeem','twee gebonden morfemen'], a:0, e:'tuin en stoel kunnen allebei alleen staan: samenstelling.'},
+   {q:'<i>Speler</i> bestaat uit …', o:['twee vrije morfemen: een samenstelling','een vrij en een gebonden morfeem: een afleiding','drie morfemen','één morfeem'], a:1, e:'speel (vrij) + -er (gebonden): afleiding.'}
+  ]},
+
+ {id:'a0', st:'A', code:'A0', title:'Woordketting: bouw verder', type:'gap',
+  instr:'Bouw telkens verder op het vorige woord. Schrijf de samenstelling in één woord, met de juiste tussenklank.',
+  parts:[
+   '<b>a</b> Een club waar je voetbal speelt, is een ', {a:['voetbalclub'],h:'…',w:24}, '<br>',
+   '<b>b</b> De voorzitter van die club is de ', {a:['voetbalclubvoorzitter'],h:'…',w:28}, '<br>',
+   '<b>c</b> De verkiezing van zo’n voorzitter is de ', {a:['voetbalclubvoorzittersverkiezing'],h:'…',w:36}, '<br>',
+   '<b>d</b> Een debat tijdens die verkiezing is een ', {a:['voetbalclubvoorzittersverkiezingsdebat'],h:'…',w:40}
+  ]},
+
+ {id:'a1', st:'A', code:'A1', title:'Woordbouwer: wie bouwt het langste woord?', type:'chain',
+  instr:'Kies een startwoord en bouw een zo lang mogelijke samenstelling die nog betekenis heeft. Zet een + tussen de bouwblokken, bv. school+bus+chauffeurs+opleiding.',
+  starters:['zomer','school','wereld']},
+
+ {id:'a2', st:'A', code:'A2', title:'Woordjager: zoek de samenstellingen', type:'click',
+  instr:'Klik in de tekst alle samenstellingen aan. Klik nog eens om een woord terug uit te zetten.',
+  text:'Na drie jaar plannen opende vorige week het nieuwe {skatepark} in de {binnenstad}. De jonge Yasmina Haddou stond aan de wieg van het project. ‘Ik verzamelde {handtekeningen} op het {schoolplein} en stuurde een stapel brieven naar het {stadsbestuur},’ vertelt ze lachend. Het {skatepark} kreeg een {regenbestendige} vloer, een {klimmuur} en zelfs een {drinkfontein} met een kleine {zonneboiler}. Op de {openingsdag} kwamen honderden jongeren opdagen. De schepen van jeugd sprak van een {droomproject}. Yasmina heeft nu al een nieuw plan: een {fietsherstelplaats} naast het station.'},
+
+ {id:'a2b', st:'A', code:'A2+', title:'Groepeer de samenstellingen', type:'open',
+  instr:'Groepeer de samenstellingen uit A2 op minstens drie verschillende manieren. Geef telkens het criterium en voorbeelden.',
+  prompts:[
+   {l:'Manier 1', m:'Bv. met tussenklank (stadsbestuur, openingsdag) – zonder tussenklank (schoolplein, klimmuur).', r:2},
+   {l:'Manier 2', m:'Bv. eerste deel is een zn (schoolplein) – eerste deel is een ww-stam (klimmuur, drinkfontein).', r:2},
+   {l:'Manier 3', m:'Bv. twee delen (binnenstad) – drie delen (fietsherstelplaats); of: met een Engels deel (skatepark, zonneboiler) – zonder; of: zn-type – bn-type (regenbestendig).', r:2}
+  ]},
+
+ {id:'a3', st:'A', code:'A3', title:'Sorteerlab: welk bouwplan?', type:'sort',
+  instr:'Lees de tekst. Sleep elk woord naar het juiste bouwplan (of tik op een woord en daarna op een vak).',
+  pre:'<div class="passage" style="margin-bottom:14px">Op de autovrije zondag leek de hele stad een <b>speelstraat</b>. Waar normaal <b>verkeersdrukte</b> en <b>straatlawaai</b> de toon zetten, wandelden de <b>stadsbewoners</b> nu over de <b>rijbaan</b> en zelfs over de <b>busbaan</b>. Een gids leidde een <b>wandelroute</b> langs de nieuwe <b>hoogbouw</b>. Volgens de stad verbetert de <b>luchtkwaliteit</b> meteen, en dat verlaagt het <b>gezondheidsrisico</b>. Wie toch met de auto wilde, moest via de <b>rondweg</b> of de <b>snelweg</b>. De schepen noemde de dag ‘<b>milieuvriendelijk</b>’. Fietsers bleven wel op het <b>fietspad</b>: inhalen tussen de wandelaars was <b>levensgevaarlijk</b>.</div>',
+  buckets:[{n:'zn + zn',s:'→ zn'},{n:'zn + tussenklank + zn',s:'→ zn'},{n:'bn + zn',s:'→ zn'},{n:'ww-stam + zn',s:'→ zn'},{n:'zn (+ tussenklank) + bn',s:'→ bn'}],
+  items:[['fietspad',0],['busbaan',0],['luchtkwaliteit',0],['straatlawaai',0],['verkeersdrukte',1],['stadsbewoners',1],['gezondheidsrisico',1],['snelweg',2],['hoogbouw',2],['rondweg',2],['speelstraat',3],['wandelroute',3],['rijbaan',3],['autovrij',4],['milieuvriendelijk',4],['levensgevaarlijk',4]]},
+
+ {id:'a4', st:'A', code:'A4', title:'Lijmlab: welke tussenklank?', type:'select',
+  instr:'Kies de juiste tussenklank. Kies — als er geen tussenklank hoort.',
+  parts:[
+   'In het dorp', {o:['—','s','e','en'],a:'s'}, 'plein staat een kraam met pann', {o:['—','s','e','en'],a:'en'}, 'koek en bess', {o:['—','s','e','en'],a:'en'}, 'sap. ',
+   'Naast het stad', {o:['—','s','e','en'],a:'—'}, 'huis is een boek', {o:['—','s','e','en'],a:'—'}, 'winkel. ',
+   'De regering', {o:['—','s','e','en'],a:'s'}, 'leider bezoekt de schaap', {o:['—','s','e','en'],a:'—'}, 'herder, die zijn hond in een hond', {o:['—','s','e','en'],a:'en'}, 'hok laat slapen. ',
+   'Een gezondheid', {o:['—','s','e','en'],a:'s'}, 'zorgmedewerker plukt een zonn', {o:['—','s','e','en'],a:'e'}, 'bloem.'
+  ]},
+
+ {id:'b1', st:'B', code:'B1', title:'Ontleedmachine', type:'table',
+  instr:'Noteer het grondwoord en het voor- of achtervoegsel (bv. on- of -heid) en kies de woordsoort van het nieuwe woord.',
+  rows:[
+   {w:'vrijheid', g:['vrij'], a:['heid'], s:'zn'},
+   {w:'leesbaar', g:['lees','lezen'], a:['baar'], s:'bn'},
+   {w:'verwarming', g:['verwarm','verwarmen'], a:['ing'], s:'zn'},
+   {w:'ongezond', g:['gezond'], a:['on'], s:'bn'},
+   {w:'vriendelijk', g:['vriend'], a:['lijk','elijk'], s:'bn'},
+   {w:'zwemmer', g:['zwem','zwemmen'], a:['er','mer'], s:'zn'},
+   {w:'vergroten', g:['groot'], a:['ver','veren'], s:'ww'},
+   {w:'vriendschap', g:['vriend'], a:['schap'], s:'zn'},
+   {w:'kansloos', g:['kans'], a:['loos'], s:'bn'},
+   {w:'boompje', g:['boom'], a:['pje'], s:'zn'}
+  ]},
+
+ {id:'c1', st:'C', code:'C1', title:'Het kampweekend: vul de verkleinwoorden in', type:'gap',
+  instr:'Zet het woord tussen haakjes in de verkleinvorm. Let op de spelling (en op het meervoud waar dat gevraagd wordt).',
+  passage:true,
+  parts:[
+   'Vrijdagavond zette elke leerling een ', {a:['tentje'],h:'tent'}, ' op aan de rand van een klein ', {a:['bosje'],h:'bos'}, '. Ilias stak meteen een ', {a:['vuurtje'],h:'vuur'}, ' aan, en Noor bakte in een oud ', {a:['pannetje'],h:'pan'}, ' een paar ', {a:['worstjes'],h:'worst (mv.)'}, ' en een ', {a:['eitje'],h:'ei'}, '. Wie nog honger had, kreeg een ', {a:['zakje'],h:'zak'}, ' chips. ',
+   'Onder een ', {a:['boompje'],h:'boom'}, ' bedacht Mats een gemeen ', {a:['plannetje'],h:'plan'}, ': om middernacht zou hij met een ', {a:['lampje'],h:'lamp'}, ' spookgeluiden maken. Maar eerst haalde juf Lien haar ', {a:['gitaartje'],h:'gitaar'}, ' boven voor een ', {a:['liedje'],h:'lied'}, '. Boven het kamp twinkelde het eerste ', {a:['sterretje'],h:'ster'}, '. ',
+   'Plots rinkelde er een ', {a:['belletje'],h:'bel'}, ': het ', {a:['omaatje'],h:'oma'}, ' van Noor stond aan de slagboom, met een ', {a:['taxietje'],h:'taxi'}, ' vol koekjes! Ze nam nog vlug een ', {a:['fotootje'],h:'foto'}, ' van de groep, met haar ', {a:['duimpje'],h:'duim'}, ' omhoog. ',
+   'Daarna wandelde iedereen via een smal ', {a:['weggetje'],h:'weg'}, ' terug. Mats kroop in zijn ', {a:['slaapzakje'],h:'slaapzak'}, ' en stuurde nog snel een ', {a:["sms'je"],h:'sms'}, ' naar huis: ‘Spookplan afgeblazen.’ Op tafel bleef een zilveren ', {a:['kettinkje'],h:'ketting'}, ' achter. Van wie? Dat bleek de volgende ochtend uit een grappig ', {a:['filmpje'],h:'film'}, ' online.'
+  ]},
+
+ {id:'c2', st:'C', code:'C2', title:'Vijf vormen: sorteer de verkleinwoorden', type:'sort',
+  instr:'In welke vorm komt het verkleinsuffix voor? Sleep of tik elk woord naar het juiste vak.',
+  buckets:[{n:'-je'},{n:'-tje'},{n:'-pje'},{n:'-etje'},{n:'-kje'}],
+  items:[['boekje',0],['terrasje',0],['liedje',0],['neefje',0],['vuurtje',1],['cafeetje',1],['stoeltje',1],['omaatje',1],['boompje',2],['duimpje',2],['filmpje',2],['bezempje',2],['balletje',3],['pannetje',3],['sterretje',3],['ringetje',3],['koninkje',4],['kettinkje',4],['woninkje',4]]},
+
+ {id:'c3', st:'C', code:'C3', title:'Leestest: Een woordje met een randje', type:'mcq',
+  instr:'Lees de column hierboven en beantwoord de vragen.',
+  items:[
+   {q:'Wat is de hoofdgedachte van de column?', o:['Verkleinwoorden zijn altijd fout en moeten uit onze taal verdwijnen.','Verkleinwoorden kunnen gezellig zijn, maar ook dingen verbloemen of mensen kleineren; let dus op tegen wie je ze gebruikt.','Tandartsen en verpleegkundigen gebruiken te veel verkleinwoorden.','Verkleinwoorden gebruik je vooral voor kleine voorwerpen.'], a:1, e:'De slotalinea vat het samen: gebruik ze gerust, maar kijk wie er tegenover je staat.'},
+   {q:'Waarom voelde Sami zich ‘plots weer zes’?', o:['Hij was bang voor de tandarts.','De assistente sprak hem aan zoals je een kind aanspreekt.','Hij was kleiner dan de assistente.','Hij moest zes prikjes krijgen.'], a:1, e:'‘Mondje’ en ‘prikje’ klinken als taal voor kinderen: dat werkt betuttelend.'},
+   {q:'Welke functie hebben de verkleinwoorden in de tweede alinea vooral?', o:['Gezelligheid en genegenheid uitdrukken','Iets minimaliseren','Iemand kleineren','Iets letterlijk kleins aanduiden'], a:0, e:'Koffietje, avondje, filmpje: ze maken het warm en gezellig.'},
+   {q:'‘Een etentje is geen klein eten.’ Wat toont de schrijver hiermee aan?', o:['Dat verkleinwoorden altijd ironisch zijn','Dat een verkleinwoord een eigen, nieuwe betekenis kan krijgen (betekenisspecificatie)','Dat het woord etentje fout is','Dat je beter geen verkleinwoorden gebruikt in het restaurant'], a:1, e:'Etentje = een gezellige maaltijd met anderen: een nieuwe betekenis.'},
+   {q:'Waarom gebruikt de schrijver het voorbeeld van ‘een klein lekje’?', o:['Om te tonen dat een verkleinwoord een ernstig probleem kleiner kan laten lijken','Om uit te leggen hoe datalekken ontstaan','Om te tonen dat bedrijven altijd eerlijk communiceren','Om een grappig voorbeeld van gezelligheid te geven'], a:0, e:'Het verkleinwoord werkt als ‘rookgordijn’: een eufemisme.'},
+   {q:'Wat betekent ‘iemand voor vol aanzien’?', o:['Iemand dik vinden','Iemand als volwaardig en gelijkwaardig behandelen','Iemand voortdurend aanstaren','Iemand helpen met eten'], a:1, e:'Wie iemand niet voor vol aanziet, behandelt die als minder volwaardig.'},
+   {q:'Hoe typeer je deze tekst het best?', o:['Een zakelijk verslag zonder mening','Een betogende column met een persoonlijke, licht ironische toon','Een fictief verhaal','Een handleiding'], a:1, e:'Sami geeft zijn mening, vertrekt vanuit een persoonlijke ervaring en eindigt met een voorstel.'},
+   {q:'Welk advies geeft Sami?', o:['Gebruik nooit meer verkleinwoorden.','Gebruik alleen verkleinwoorden tegen kinderen.','Stem je verkleinwoorden af op wie je aanspreekt.','Spreek ouderen altijd met een verkleinwoord aan.'], a:2, e:'‘Kijk eerst wie er tegenover je staat.’'}
+  ]},
+
+ {id:'c3b', st:'C', code:'C3+', title:'Klasbrainstorm: wanneer verkleinen wij?', type:'open',
+  instr:'Bespreek in kleine groepjes en noteer jullie ideeën.',
+  prompts:[
+   {l:'In welke situaties gebruik jij of je omgeving vaak verkleinwoorden? Geef minstens drie voorbeelden.', m:'Bv. tegen kinderen en huisdieren, bij verliefdheid of vriendschap (schatje), in de horeca (een drankje, een hapje), om een vraag te verzachten (mag ik een vraagje stellen?), in reclame (een prijsje, een momentje voor jezelf), op sociale media.', r:3},
+   {l:'Is er een verschil tussen Vlaanderen en Nederland, of tussen generaties? Wat merkten jullie op?', m:'Bv. in Vlaamse tussentaal en dialect hoor je ook -ke (een klapke, madammeke); jongeren en ouderen verkleinen soms in andere situaties.', r:3}
+  ]},
+
+ {id:'c4', st:'C', code:'C4', title:'Functiedetective', type:'match',
+  instr:'Welke functie heeft het verkleinwoord in elke zin? Kies telkens de beste functie.',
+  options:['letterlijk klein','gezellig, liefdevol','minimaliseren, verbloemen','betuttelend, neerbuigend','betekenisspecificatie'],
+  rows:[
+   ['De muis kroop in een piepklein <b>gaatje</b> in de muur.',0],
+   ['Kom, we drinken samen een <b>kopje</b> thee bij de kachel.',1],
+   ['Ik heb een klein <b>foutje</b> gemaakt in de boekhouding: tienduizend euro.',2],
+   ['(tegen een volwassen patiënt) Zo meneer, hebben we ons <b>pilletje</b> al genomen?',3],
+   ['Zaterdag gaan we op restaurant voor een <b>etentje</b> met de familie.',4],
+   ['Ze droeg een zwart <b>topje</b> onder haar jas.',4],
+   ['We hebben maar tien <b>minuutjes</b> vertraging.',2],
+   ['Wat een <b>schatje</b> is jullie baby!',1],
+   ['Laat dat maar aan mij over, <b>mevrouwtje</b>, dat is niets voor u.',3],
+   ['Het meisje bouwde een <b>huisje</b> van lucifers, zo groot als haar hand.',0]
+  ]},
+
+ {id:'c5', st:'C', code:'C5', title:'Vragen bij de dialoog', type:'multi',
+  instr:'Beantwoord de vragen bij de dialoog in de wachtzaal.',
+  blocks:[
+   {k:'inputs', l:'a. Geef een voorbeeld van een <b>eufemistisch</b> verkleinwoord uit de dialoog.', n:1, acc:['buikje','minuutjes','minuutje'], m:'buikje (in plaats van buik) of minuutjes'},
+   {k:'inputs', l:'b. Geef drie voorbeelden van <b>betekenisspecificatie</b> door het verkleinwoord.', n:3, acc:['etentje','uitstapje','topje','koffietje','kopje'], m:'etentje, uitstapje, topje (ook: koffietje, kopje)'},
+   {k:'mcq', q:'c. Hoe verschilt ‘We hebben tien minuutjes vertraging’ van ‘We hebben tien minuten vertraging’?', o:['Er is geen verschil in betekenis of effect.','Met minuutjes lijkt de vertraging korter en aanvaardbaarder: een eufemisme.','Minuutjes is fout Nederlands.','Minuutjes betekent dat de vertraging langer is.'], a:1, e:'De tijd is dezelfde, maar het klinkt minder erg.'},
+   {k:'mcq', q:'d. Welke redeneerfout maakt Jonas met ‘kop’ en ‘kopje’?', o:['Hij speelt met de homonymie van kop: tante bedoelt een kopje (tas), Jonas doet alsof ze een kleine kop (hoofd) bedoelt.','Hij weet niet hoe je het verkleinwoord van kop vormt.','Hij verwart kop met kip.','Hij denkt dat kopje een samenstelling is.'], a:0, e:'Kop heeft twee betekenissen (homoniemen): hoofd en drinkbeker.'}
+  ]},
+
+ {id:'c6', st:'C', code:'C6', title:'Samenvatten in eigen woorden', type:'open', words:true,
+  instr:'Vat de column ‘Een woordje met een randje’ samen in maximaal vijf zinnen (60 tot 100 woorden). Gebruik je eigen woorden en schrijf een doorlopende tekst.',
+  prompts:[{l:'Mijn samenvatting', r:6, m:'Modeltekst: In zijn column legt Sami uit dat verkleinwoorden meer doen dan iets klein maken. Ze kunnen een gesprek gezellig en warm maken en soms een eigen betekenis krijgen, zoals etentje. Tegelijk gebruiken we ze om problemen kleiner te laten lijken dan ze zijn. Het meest kwetsend zijn ze wanneer volwassenen, zoals ouderen of mensen met een beperking, als kinderen worden aangesproken. Daarom raadt Sami aan om verkleinwoorden af te stemmen op de persoon tegenover je.'}],
+  checklist:['Ik noem de hoofdgedachte.','Ik noem minstens drie functies van het verkleinwoord.','Ik gebruik mijn eigen woorden en neem geen zinnen letterlijk over.','Ik schrijf een doorlopende tekst, zonder opsomming.']},
+
+ {id:'d1', st:'D', code:'D1', title:'Woordsoorten tegen de klok', type:'sort', timer:true,
+  instr:'Sorteer de woorden zo snel mogelijk per woordsoort. De klok start bij je eerste zet.',
+  buckets:[{n:'zelfstandig nw.'},{n:'werkwoord'},{n:'bijvoeglijk nw.'},{n:'bijwoord'},{n:'voorzetsel'},{n:'voornaamwoord'}],
+  items:[['tentoonstelling',0],['vrijheid',0],['boompje',0],['bouwen',1],['verkleinen',1],['ontleden',1],['leesbaar',2],['groen',2],['vriendelijk',2],['gisteren',3],['vaak',3],['nooit',3],['onder',4],['tijdens',4],['zonder',4],['wij',5],['deze',5],['niemand',5]]},
+
+ {id:'e1', st:'E', code:'E1', title:'Bronnenjacht', type:'multi',
+  instr:'Open telkens de bron, zoek het antwoord en vul in. Je mag de bronnen in een nieuw tabblad openen.',
+  blocks:[
+   {k:'src', href:'https://woordenlijst.org', t:'Woordenlijst.org', d:'Tik het woord in de zoekbalk en controleer de officiële spelling.'},
+   {k:'mcq', q:'1. Welke schrijfwijze is officieel?', o:['pannenkoek','pannekoek'], a:0, e:'pan heeft alleen een meervoud op -en (pannen).'},
+   {k:'mcq', q:'2. Welke schrijfwijze is officieel?', o:['paardebloem','paardenbloem'], a:1, e:'Sinds 2005 geldt de gewone regel: paarden → paardenbloem.'},
+   {k:'mcq', q:'3. Welke schrijfwijze is officieel?', o:['ruggegraat','ruggengraat'], a:1, e:'ruggen → ruggengraat.'},
+   {k:'src', href:'https://www.vlaanderen.be/team-taaladvies/spellingregels/tussenklanken-en-tussenletters/tussen-s-tussenklank-tussenletter-s', t:'Team Taaladvies: tussen-s', d:'Lees de hoofdregel en de regel over sisklanken.'},
+   {k:'open', l:'4. Wat is de hoofdregel voor de tussen-s? Schrijf hem in je eigen woorden.', m:'Je schrijft een -s- tussen de delen van een samenstelling als je op die plaats een s hoort.', r:2},
+   {k:'mcq', q:'5. Waarom schrijf je stationsstraat met een tussen-s?', o:['Omdat je twee keer een s hoort.','Omdat je in vergelijkbare samenstellingen zoals stationshal een s hoort.','Omdat straat met een s begint, en dat altijd een tussen-s vraagt.','Het is een uitzondering zonder regel.'], a:1, e:'Begint het tweede deel met een sisklank, vergelijk dan met een samenstelling zonder sisklank.'},
+   {k:'src', href:'https://www.vlaanderen.be/team-taaladvies/spellingregels/tussenklanken-en-tussenletters/tussen-n-in-samenstellingen-tussenklanken-tussenletters-e-en-en', t:'Team Taaladvies: tussen-n', d:'Wanneer schrijf je -e- en wanneer -en-?'},
+   {k:'open', l:'6. Wanneer schrijf je -en- in een samenstelling? Geef ook een eigen voorbeeld.', m:'Als het eerste deel een zelfstandig naamwoord is met een meervoud op alléén -en (en niet op -s). Bv. boekenkast, bessensap.', r:2},
+   {k:'src', href:'https://www.vlaanderen.be/team-taaladvies/spellingregels/zelfstandige-naamwoorden/zelfstandige-naamwoorden-3-spelling-van-verkleinwoorden', t:'Team Taaladvies: spelling van verkleinwoorden', d:'Bekijk de regels over -kje en over initiaalwoorden en letters.'},
+   {k:'inputs', l:'7. Hoe schrijf je het verkleinwoord van <i>cd</i>?', n:1, acc:["cd'tje"], m:"cd'tje"},
+   {k:'mcq', q:'8. Wat gebeurt er met de g van het grondwoord bij het achtervoegsel -kje (koning → …)?', o:['Ze wordt verdubbeld.','Ze valt weg: koninkje.','Ze wordt een k: konikje.','Ze blijft staan: koningkje.'], a:1, e:'Koning → koninkje, ketting → kettinkje.'},
+   {k:'src', href:'https://onzetaal.nl/schatkamer/spelen/quizzen/tussen-n-quiz', t:'Onze Taal: tussen-n-quiz', d:'Test jezelf met tien pittige opgaven.'},
+   {k:'open', opt:true, l:'9. (extra) Wat was je score op 10, en welke opgave vond je het moeilijkst?', r:2},
+   {k:'src', href:'https://sites.uclouvain.be/gramlink/Gramlink-NL/morfologie/pdf/m_nl_02_subst_04_verkleinwoord.pdf', t:'Gramlink (UCLouvain): verkleinwoorden', d:'Of zoek in de ANS (e-ans.ivdnt.org) of op Taaladvies.net.'},
+   {k:'open', l:'10. Noteer één regel, uitzondering of functie van het verkleinwoord die je nog niet kende. Vermeld je bron.', m:'Bv. Leenwoorden op -ine krijgen -tje na -ien: machine → machientje (bron: Gramlink).', r:2}
+  ]},
+
+ {id:'f1', st:'F', code:'F1', title:'Exit ticket', type:'mcq',
+  instr:'Beantwoord de acht vragen zonder je notities.',
+  items:[
+   {q:'Welk woord is een <b>samenstelling</b>?', o:['vrijheid','schoolbus','ongelukkig','lezer'], a:1, e:'school + bus: twee vrije morfemen.'},
+   {q:'Welk deel bepaalt de woordsoort en het lidwoord van <i>regenjas</i>?', o:['regen, het eerste deel','jas, het laatste deel','allebei evenveel','geen van beide'], a:1, e:'Het hoofdlid staat rechts: de jas → de regenjas.'},
+   {q:'Welk woord is een <b>afleiding</b>?', o:['voetbal','tuinstoel','leesbaar','zonnebloem'], a:2, e:'lees + -baar: grondwoord + achtervoegsel.'},
+   {q:'Wat is het juiste verkleinwoord van <i>ring</i>?', o:['ringje','ringetje','rinkje','ringtje'], a:1, e:'Korte, beklemtoonde klinker + ng → -etje.'},
+   {q:'Wat is het juiste verkleinwoord van <i>woning</i>?', o:['woningetje','woningje','woninkje','woningtje'], a:2, e:'-ing in een onbeklemtoonde lettergreep → -kje, de g valt weg.'},
+   {q:'‘Ik heb een klein <b>ongelukje</b> gehad met de auto van je vader.’ Welke functie heeft het verkleinwoord?', o:['letterlijk klein','gezelligheid','minimaliseren, verbloemen','betekenisspecificatie'], a:2, e:'De spreker probeert de schade kleiner te laten lijken.'},
+   {q:'Welke schrijfwijze is juist?', o:['dorpplein','dorpsplein','dorpeplein','dorpenplein'], a:1, e:'Je hoort een s: dorpsplein.'},
+   {q:'Waarom kan een verkleinwoord <b>kwetsend</b> zijn?', o:['Omdat het altijd fout is in de standaardtaal','Omdat je er een volwassene mee kunt betuttelen en niet voor vol aanzien','Omdat het te lang is','Omdat het nooit in formele teksten mag'], a:1, e:'Het effect hangt af van wie je aanspreekt en hoe.'}
+  ]},
+
+ {id:'f2', st:'F', code:'F2', title:'Reflectie: 3-2-1 en jouw mening', type:'open',
+  instr:'Kijk terug op je traject in het Woordlab.',
+  prompts:[
+   {l:'3 dingen die ik nu beter begrijp', r:3},
+   {l:'2 regels of tips die ik vaak zal gebruiken', r:2},
+   {l:'1 vraag die ik nog heb', r:1},
+   {l:'Mijn mening: mag je tegen een oudere persoon verkleinwoorden gebruiken? Geef je mening en onderbouw ze met minstens twee argumenten.', r:4, m:'Een sterke mening bevat een duidelijk standpunt, twee argumenten met een voorbeeld en een conclusie, bv.: “Ik vind dat je verkleinwoorden best vermijdt, want (1) …, en (2) … . Daarom …”'}
+  ]}
+];
+const EXMAP = Object.fromEntries(EX.map(e=>[e.id,e]));
+
+/* ================= oefeningen: types ================= */
+const T = {};
+
+/* --- meerkeuze --- */
+T.mcq = {
+  max:d=>d.items.length,
+  render(d,b,st){
+    b.innerHTML = d.items.map((it,i)=>`<div class="q" data-i="${i}"><p class="qt"><b>${i+1}.</b> ${it.q}</p><div class="opts">${it.o.map((o,j)=>`<label class="opt"><input type="radio" name="${d.id}_${i}" data-i="${i}" value="${j}" ${st.ans[i]===j?'checked':''}><span>${o}</span></label>`).join('')}</div><div class="expl"></div></div>`).join('');
+    b.addEventListener('change',e=>{ if(e.target.type==='radio'){ st.ans[e.target.dataset.i] = +e.target.value; save(); }});
+  },
+  check(d,b,st){
+    let sc=0;
+    d.items.forEach((it,i)=>{
+      const q = $(`.q[data-i="${i}"]`,b); const labs = $$('.opt',q);
+      labs.forEach((l,j)=>{ l.classList.remove('ok','bad'); if(j===it.a) l.classList.add('ok'); else if(st.ans[i]===j) l.classList.add('bad'); });
+      const good = st.ans[i]===it.a; if(good) sc++;
+      $('.expl',q).innerHTML = (good?'✅ ':'❌ ')+(it.e||'');
+    });
+    return sc;
+  },
+  report(d,st){ return '<ol>'+d.items.map((it,i)=>{ const a=st.ans[i]; const g=a===it.a; return `<li>${it.q}<br>Antwoord: <span class="${g?'ok':'bad'}">${a==null?'(niet beantwoord)':it.o[a]} ${g?'✔':'✘'}</span>${g?'':' – juist: '+it.o[it.a]}</li>`; }).join('')+'</ol>'; }
+};
+
+/* --- invuloefening --- */
+T.gap = {
+  max:d=>d.parts.filter(p=>typeof p!=='string').length,
+  render(d,b,st){
+    let k=0;
+    const html = d.parts.map(p=>{
+      if(typeof p==='string') return p;
+      const i=k++; const w = p.w || Math.max(9, p.a[0].length+3);
+      return `<span class="gapw"><input class="gap" data-k="${i}" placeholder="${esc(p.h||'')}" value="${esc(st.ans[i]||'')}" autocomplete="off" spellcheck="false" style="width:${w}ch" aria-label="${esc(p.h||'invulveld')}"><span class="sol"></span></span>`;
+    }).join('');
+    b.innerHTML = `<div class="passage">${html}</div>`;
+    b.addEventListener('input',e=>{ if(e.target.classList.contains('gap')){ st.ans[e.target.dataset.k]=e.target.value; save(); }});
+  },
+  check(d,b,st){
+    const gaps = d.parts.filter(p=>typeof p!=='string'); let sc=0;
+    gaps.forEach((p,i)=>{
+      const inp = $(`.gap[data-k="${i}"]`,b); const g = p.a.map(norm).includes(norm(st.ans[i]));
+      inp.classList.remove('ok','bad'); inp.classList.add(g?'ok':'bad'); inp.nextElementSibling.textContent = g?'':'→ '+p.a[0];
+      if(g) sc++;
+    });
+    return sc;
+  },
+  report(d,st){ const gaps=d.parts.filter(p=>typeof p!=='string'); return '<ul>'+gaps.map((p,i)=>{ const g=p.a.map(norm).includes(norm(st.ans[i])); return `<li>${p.h?'('+p.h+') ':''}<span class="${g?'ok':'bad'}">${esc(st.ans[i]||'—')} ${g?'✔':'✘'}</span>${g?'':' – juist: '+p.a[0]}</li>`; }).join('')+'</ul>'; }
+};
+
+/* --- keuzelijst in tekst --- */
+T.select = {
+  max:d=>d.parts.filter(p=>typeof p!=='string').length,
+  render(d,b,st){
+    let k=0;
+    const html = d.parts.map(p=>{
+      if(typeof p==='string') return p;
+      const i=k++;
+      return `<select class="sel" data-k="${i}" aria-label="tussenklank ${i+1}"><option value="">?</option>${p.o.map(o=>`<option ${st.ans[i]===o?'selected':''}>${o}</option>`).join('')}</select>`;
+    }).join('');
+    b.innerHTML = `<div class="passage">${html}</div>`;
+    b.addEventListener('change',e=>{ if(e.target.classList.contains('sel')){ st.ans[e.target.dataset.k]=e.target.value; save(); }});
+  },
+  check(d,b,st){
+    const gaps=d.parts.filter(p=>typeof p!=='string'); let sc=0;
+    gaps.forEach((p,i)=>{ const s=$(`.sel[data-k="${i}"]`,b); const g=st.ans[i]===p.a; s.classList.remove('ok','bad'); s.classList.add(g?'ok':'bad'); s.title = g?'':'Juist: '+p.a; if(g) sc++; });
+    return sc;
+  },
+  report(d,st){
+    let k=0, prev='';
+    const items=[];
+    d.parts.forEach(p=>{ if(typeof p==='string'){ prev=p; return; } const i=k++; const stem=(prev.trim().split(' ').pop()||''); const g=st.ans[i]===p.a; items.push(`<li>${esc(stem)}[${esc(st.ans[i]||'?')}]… <span class="${g?'ok':'bad'}">${g?'✔':'✘ juist: '+p.a}</span></li>`); });
+    return '<ul>'+items.join('')+'</ul>';
+  }
+};
+
+/* --- klikken in tekst --- */
+function tokenize(text){
+  const re = /\{([^}]+)\}|([A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*)|([^A-Za-zÀ-ÿ{]+)/g; const out=[]; let m;
+  while((m=re.exec(text))){ if(m[1]) out.push({w:m[1],t:true}); else if(m[2]) out.push({w:m[2],t:false}); else out.push({p:m[3]}); }
+  return out;
+}
+T.click = {
+  max:d=>tokenize(d.text).filter(x=>x.t).length,
+  render(d,b,st){
+    const toks = tokenize(d.text); st.ans.sel = st.ans.sel || [];
+    let i=0;
+    b.innerHTML = `<div class="passage">${toks.map(x=> x.p!=null ? esc(x.p) : `<span class="tok ${st.ans.sel.includes(i)?'on':''}" data-i="${i++}" tabindex="0" role="button">${esc(x.w)}</span>`).join('')}</div>`;
+    const toggle = el=>{ const n=+el.dataset.i; const s=st.ans.sel; const p=s.indexOf(n); if(p>-1) s.splice(p,1); else s.push(n); el.classList.toggle('on'); el.classList.remove('ok','bad','miss'); save(); };
+    b.addEventListener('click',e=>{ const el=e.target.closest('.tok'); if(el) toggle(el); });
+    b.addEventListener('keydown',e=>{ const el=e.target.closest('.tok'); if(el && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); toggle(el); }});
+  },
+  check(d,b,st){
+    const words = tokenize(d.text).filter(x=>x.p==null); let good=0, bad=0;
+    words.forEach((x,i)=>{ const el=$(`.tok[data-i="${i}"]`,b); const on=st.ans.sel.includes(i); el.classList.remove('ok','bad','miss');
+      if(on && x.t){ el.classList.add('ok'); good++; } else if(on && !x.t){ el.classList.add('bad'); bad++; } else if(!on && x.t){ el.classList.add('miss'); } });
+    return Math.max(0, good-bad);
+  },
+  feedback(d,st){ return 'Groen = juist, rood doorstreept = geen samenstelling, oranje stippellijn = gemist.'; },
+  report(d,st){ const words=tokenize(d.text).filter(x=>x.p==null); const sel=(st.ans.sel||[]); const found=sel.map(i=>words[i]).filter(Boolean); const missed=words.filter((x,i)=>x.t && !sel.includes(i));
+    return `<ul><li>Aangeduid: ${found.map(x=>`<span class="${x.t?'ok':'bad'}">${esc(x.w)}</span>`).join(', ')||'—'}</li><li>Gemist: ${missed.map(x=>esc(x.w)).join(', ')||'niets'}</li></ul>`; }
+};
+
+/* --- sorteren --- */
+T.sort = {
+  max:d=>d.items.length,
+  render(d,b,st){
+    st.ans.place = st.ans.place || {};
+    const order = seededShuffle(d.items.map((x,i)=>i), d.id);
+    let selected = null;
+    b.innerHTML = `${d.pre||''}${d.timer?`<p>Tijd: <span class="timer" data-timer>${fmtTime(st.ans.time||0)}</span></p>`:''}<p class="hint-tap">Sleep een woord naar een vak, of tik op een woord en daarna op een vak. Tik op een woord in een vak om het terug te zetten.</p><div class="pool" data-b="-1"></div><div class="buckets">${d.buckets.map((bk,i)=>`<div class="bucket" data-b="${i}"><h5>${bk.n}${bk.s?`<small>${bk.s}</small>`:''}</h5><div class="drop"></div></div>`).join('')}</div>`;
+    const draw = ()=>{
+      $$('.drop',b).forEach(x=>x.innerHTML=''); $('.pool',b).innerHTML='';
+      order.forEach(i=>{ const p = st.ans.place[i]; const host = (p==null||p<0) ? $('.pool',b) : $(`.bucket[data-b="${p}"] .drop`,b);
+        const c=document.createElement('span'); c.className='chip'+(selected===i?' sel':''); c.textContent=d.items[i][0]; c.draggable=true; c.dataset.i=i; c.tabIndex=0; host.appendChild(c); });
+    };
+    let t0=null, tick=null;
+    const startTimer=()=>{ if(!d.timer || st.done || tick) return; t0 = Date.now() - (st.ans.time||0)*1000; tick=setInterval(()=>{ st.ans.time = Math.round((Date.now()-t0)/1000); const el=$('[data-timer]',b); if(el) el.textContent=fmtTime(st.ans.time); },1000); };
+    b._stopTimer = ()=>{ if(tick){ clearInterval(tick); tick=null; save(); } };
+    const place=(i,bk)=>{ startTimer(); st.ans.place[i]=bk; selected=null; draw(); save(); };
+    b.addEventListener('click',e=>{
+      const c=e.target.closest('.chip');
+      if(c){ const i=+c.dataset.i; const inBucket = st.ans.place[i]!=null && st.ans.place[i]>=0;
+        if(inBucket && selected==null){ place(i,-1); return; }
+        selected = (selected===i)?null:i; draw(); return; }
+      const bk=e.target.closest('[data-b]'); if(bk && selected!=null){ place(selected, +bk.dataset.b); }
+    });
+    b.addEventListener('keydown',e=>{ const c=e.target.closest('.chip'); if(c&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); c.click(); }});
+    b.addEventListener('dragstart',e=>{ const c=e.target.closest('.chip'); if(c){ e.dataTransfer.setData('text/plain',c.dataset.i); } });
+    b.addEventListener('dragover',e=>{ const bk=e.target.closest('[data-b]'); if(bk){ e.preventDefault(); bk.classList.add('hot'); }});
+    b.addEventListener('dragleave',e=>{ const bk=e.target.closest('[data-b]'); if(bk) bk.classList.remove('hot'); });
+    b.addEventListener('drop',e=>{ const bk=e.target.closest('[data-b]'); if(bk){ e.preventDefault(); bk.classList.remove('hot'); const i=e.dataTransfer.getData('text/plain'); if(i!=='') place(+i, +bk.dataset.b); }});
+    b._redraw = draw;
+    draw();
+  },
+  check(d,b,st){
+    if(b._stopTimer) b._stopTimer();
+    b._redraw(); let sc=0;
+    $$('.chip',b).forEach(c=>{ const i=+c.dataset.i; const p=st.ans.place[i]; const g = p===d.items[i][1]; if(g) sc++; c.classList.add(g?'ok':'bad'); if(!g){ const s=document.createElement('small'); s.textContent='→ '+d.buckets[d.items[i][1]].n; c.appendChild(s);} });
+    return sc;
+  },
+  feedback(d,st){ return d.timer && st.ans.time ? 'Tijd: '+fmtTime(st.ans.time)+'.' : ''; },
+  report(d,st){ return '<ul>'+d.buckets.map((bk,bi)=>`<li><b>${bk.n}:</b> ${d.items.map((it,i)=>st.ans.place&&st.ans.place[i]===bi?`<span class="${it[1]===bi?'ok':'bad'}">${it[0]}</span>`:null).filter(Boolean).join(', ')||'—'}</li>`).join('')+(d.timer&&st.ans.time?`<li>Tijd: ${fmtTime(st.ans.time)}</li>`:'')+'</ul>'; }
+};
+function fmtTime(s){ s=s||0; return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+
+/* --- koppelen --- */
+T.match = {
+  max:d=>d.rows.length,
+  render(d,b,st){
+    b.innerHTML = d.rows.map((r,i)=>`<div class="row"><div>${i+1}. ${r[0]}</div><div><select class="sel" data-k="${i}" style="width:100%"><option value="">kies een functie</option>${d.options.map((o,j)=>`<option value="${j}" ${st.ans[i]===j?'selected':''}>${o}</option>`).join('')}</select><div class="sol"></div></div></div>`).join('');
+    b.addEventListener('change',e=>{ if(e.target.matches('select')){ st.ans[e.target.dataset.k] = e.target.value===''?null:+e.target.value; save(); }});
+  },
+  check(d,b,st){ let sc=0; d.rows.forEach((r,i)=>{ const s=$(`.sel[data-k="${i}"]`,b); const g=st.ans[i]===r[1]; s.classList.remove('ok','bad'); s.classList.add(g?'ok':'bad'); s.nextElementSibling.textContent = g?'':'→ '+d.options[r[1]]; if(g) sc++; }); return sc; },
+  report(d,st){ return '<ol>'+d.rows.map((r,i)=>{ const g=st.ans[i]===r[1]; return `<li>${r[0]} → <span class="${g?'ok':'bad'}">${st.ans[i]==null?'—':d.options[st.ans[i]]} ${g?'✔':'✘'}</span>${g?'':' (juist: '+d.options[r[1]]+')'}</li>`; }).join('')+'</ol>'; }
+};
+
+/* --- ontleedtabel --- */
+const WS = [['','kies'],['zn','zelfstandig nw.'],['ww','werkwoord'],['bn','bijvoeglijk nw.'],['bw','bijwoord']];
+T.table = {
+  max:d=>d.rows.length*3,
+  render(d,b,st){
+    b.innerHTML = `<div style="overflow-x:auto"><table class="tbl-ex"><tr><th>Woord</th><th>Grondwoord</th><th>Voor- of achtervoegsel</th><th>Woordsoort nieuw woord</th></tr>${d.rows.map((r,i)=>`<tr><td><b>${r.w}</b></td><td><input class="txt" data-k="${i}_g" value="${esc(st.ans[i+'_g']||'')}" spellcheck="false"><div class="sol"></div></td><td><input class="txt" data-k="${i}_a" value="${esc(st.ans[i+'_a']||'')}" spellcheck="false"><div class="sol"></div></td><td><select class="sel" data-k="${i}_s">${WS.map(w=>`<option value="${w[0]}" ${st.ans[i+'_s']===w[0]&&w[0]?'selected':''}>${w[1]}</option>`).join('')}</select><div class="sol"></div></td></tr>`).join('')}</table></div>`;
+    b.addEventListener('input',e=>{ const k=e.target.dataset.k; if(k){ st.ans[k]=e.target.value; save(); }});
+    b.addEventListener('change',e=>{ const k=e.target.dataset.k; if(k){ st.ans[k]=e.target.value; save(); }});
+  },
+  check(d,b,st){
+    let sc=0;
+    d.rows.forEach((r,i)=>{
+      const res = { g: r.g.map(norm).includes(norm(st.ans[i+'_g'])), a: r.a.includes(normAffix(st.ans[i+'_a'])), s: st.ans[i+'_s']===r.s };
+      const sol = { g:r.g[0], a:(r.a[0]==='on'||r.a[0]==='ver'?r.a[0]+'-':'-'+r.a[0]), s:WS.find(w=>w[0]===r.s)[1] };
+      ['g','a','s'].forEach(f=>{ const el=$(`[data-k="${i}_${f}"]`,b); el.classList.remove('ok','bad'); el.classList.add(res[f]?'ok':'bad'); el.nextElementSibling.textContent = res[f]?'':'→ '+sol[f]; if(res[f]) sc++; });
+    });
+    return sc;
+  },
+  report(d,st){ return '<table><tr><th>Woord</th><th>Grondwoord</th><th>Affix</th><th>Woordsoort</th></tr>'+d.rows.map((r,i)=>{ const g=r.g.map(norm).includes(norm(st.ans[i+'_g'])), a=r.a.includes(normAffix(st.ans[i+'_a'])), s=st.ans[i+'_s']===r.s; return `<tr><td>${r.w}</td><td class="${g?'ok':'bad'}">${esc(st.ans[i+'_g']||'—')}${g?'':' ('+r.g[0]+')'}</td><td class="${a?'ok':'bad'}">${esc(st.ans[i+'_a']||'—')}${a?'':' ('+r.a[0]+')'}</td><td class="${s?'ok':'bad'}">${esc(st.ans[i+'_s']||'—')}${s?'':' ('+r.s+')'}</td></tr>`; }).join('')+'</table>'; }
+};
+
+/* --- open opdracht --- */
+T.open = {
+  max:()=>0,
+  render(d,b,st){
+    b.innerHTML = d.prompts.map((p,i)=>`<label class="open-l" for="${d.id}_t${i}">${p.l}</label><textarea id="${d.id}_t${i}" data-k="${i}" rows="${p.r||3}">${esc(st.ans[i]||'')}</textarea>${d.words?`<div class="counter" data-c="${i}"></div>`:''}${p.m?`<div class="model" data-m="${i}"><b>Mogelijk antwoord:</b> ${p.m}</div>`:''}`).join('')
+      + (d.checklist?`<p class="open-l">Controleer je tekst:</p>`+d.checklist.map((c,j)=>`<label class="opt"><input type="checkbox" data-c="${j}" ${st.ans['c'+j]?'checked':''}><span>${c}</span></label>`).join(''):'');
+    const count=()=>{ if(!d.words) return; $$('[data-c]',b).filter(x=>x.classList.contains('counter')).forEach(el=>{ const t=(st.ans[el.dataset.c]||'').trim(); const n=t?t.split(/\s+/).length:0; const zin=(t.match(/[.!?](\s|$)/g)||[]).length; el.textContent = n+' woorden · '+zin+' zinnen'; el.style.color = (n>=60&&n<=100&&zin<=5)?'var(--ok)':'var(--ink-2)'; }); };
+    b.addEventListener('input',e=>{ if(e.target.tagName==='TEXTAREA'){ st.ans[e.target.dataset.k]=e.target.value; count(); save(); }});
+    b.addEventListener('change',e=>{ if(e.target.type==='checkbox'){ st.ans['c'+e.target.dataset.c]=e.target.checked; save(); }});
+    count();
+  },
+  check(d,b,st){
+    const empty = d.prompts.some((p,i)=>!p.opt && !(st.ans[i]||'').trim());
+    if(empty) return {incomplete:'Vul eerst alle velden in.'};
+    $$('.model',b).forEach(m=>m.classList.add('show'));
+    return 0;
+  },
+  feedback(){ return 'Ingediend! Vergelijk je antwoord met het mogelijke antwoord.'; },
+  report(d,st){ return d.prompts.map((p,i)=>`<p><b>${p.l}</b><br>${esc(st.ans[i]||'—').replace(/\n/g,'<br>')}</p>`).join('') + (d.checklist?'<ul>'+d.checklist.map((c,j)=>`<li>${st.ans['c'+j]?'☑':'☐'} ${c}</li>`).join('')+'</ul>':''); }
+};
+
+/* --- woordbouwer --- */
+T.chain = {
+  max:()=>0,
+  render(d,b,st){
+    st.ans.start = st.ans.start || d.starters[0];
+    b.innerHTML = `<div class="build" style="margin-bottom:10px">Voorbeeld: <span class="wb b">school</span><span class="wb b">bus</span><span class="wb b">chauffeur</span><span class="wb t">s</span><span class="wb b">opleiding</span><span class="wb t">s</span><span class="wb h">centrum</span></div>
+      <div class="formrow"><label style="flex:0 0 160px">Startwoord<select class="sel" data-st>${d.starters.map(s=>`<option ${st.ans.start===s?'selected':''}>${s}</option>`).join('')}</select></label>
+      <label>Jouw bouwwerk (blokken gescheiden door +)<input class="txt" data-in value="${esc(st.ans.txt||'')}" placeholder="${st.ans.start}+…+…" spellcheck="false"></label></div>
+      <div class="chainprev" data-prev></div><p class="muted" data-info style="margin:0"></p>
+      ${st.ans.best?`<p style="margin:.6em 0 0">🏆 Jouw record: <b>${esc(st.ans.best.w)}</b> (${st.ans.best.n} blokken, ${st.ans.best.w.length} letters)</p>`:''}`;
+    const draw=()=>{
+      const parts=(st.ans.txt||'').split('+').map(s=>s.trim()).filter(Boolean);
+      const prev=$('[data-prev]',b);
+      if(!parts.length){ prev.innerHTML='<span class="muted">Je blokken verschijnen hier…</span>'; $('[data-info]',b).textContent=''; return; }
+      prev.innerHTML = parts.map((p,i)=>`<span class="wb ${i===parts.length-1?'h':'b'}">${esc(p)}</span>`).join('<span class="plus">+</span>') + `<span class="plus">=</span><span class="chainword">${esc(parts.join(''))}</span>`;
+      $('[data-info]',b).textContent = parts.length+' blokken · '+parts.join('').length+' letters · hoofdlid: '+parts[parts.length-1];
+    };
+    b.addEventListener('input',e=>{ if(e.target.matches('[data-in]')){ st.ans.txt=e.target.value; draw(); save(); }});
+    b.addEventListener('change',e=>{ if(e.target.matches('[data-st]')){ st.ans.start=e.target.value; $('[data-in]',b).placeholder=st.ans.start+'+…+…'; save(); }});
+    draw();
+  },
+  check(d,b,st){
+    const parts=(st.ans.txt||'').split('+').map(s=>s.trim()).filter(Boolean);
+    if(parts.length<3) return {incomplete:'Bouw minstens drie blokken, gescheiden door +.'};
+    if(norm(parts[0])!==norm(st.ans.start)) return {incomplete:'Je eerste blok moet je startwoord zijn: '+st.ans.start+'.'};
+    const w=parts.join('');
+    if(!st.ans.best || w.length>st.ans.best.w.length){ st.ans.best={w, n:parts.length}; }
+    return 0;
+  },
+  feedback(d,st){ return 'Mooi bouwwerk! Lees je woord hardop: is het nog begrijpelijk? Vergelijk met je klasgenoten: wie heeft het langste woord?'; },
+  report(d,st){ return `<p>Startwoord: ${esc(st.ans.start)} · Bouwwerk: <b>${esc((st.ans.txt||'').replace(/\s*\+\s*/g,' + '))}</b>${st.ans.best?` · Record: ${esc(st.ans.best.w)} (${st.ans.best.w.length} letters)`:''}</p>`; }
+};
+
+/* --- samengesteld (vragenblokken) --- */
+T.multi = {
+  max:d=>d.blocks.reduce((s,bl)=>s+(bl.k==='inputs'?bl.n:bl.k==='mcq'?1:0),0),
+  render(d,b,st){
+    b.innerHTML = d.blocks.map((bl,i)=>{
+      if(bl.k==='src') return `<div class="srccard"><span class="ic">↗</span><div><a href="${bl.href}" target="_blank" rel="noopener">${bl.t}</a><p>${bl.d}</p></div></div>`;
+      if(bl.k==='inputs') return `<div class="q"><p class="qt">${bl.l}</p><div class="formrow">${Array.from({length:bl.n},(_,j)=>`<label style="min-width:140px"><input class="txt" data-k="${i}_${j}" value="${esc(st.ans[i+'_'+j]||'')}" spellcheck="false"></label>`).join('')}</div><div class="model" data-m="${i}"><b>Mogelijk antwoord:</b> ${bl.m||''}</div></div>`;
+      if(bl.k==='mcq') return `<div class="q" data-q="${i}"><p class="qt">${bl.q}</p><div class="opts">${bl.o.map((o,j)=>`<label class="opt"><input type="radio" name="${d.id}_${i}" data-k="${i}" value="${j}" ${st.ans[i]===j?'checked':''}><span>${o}</span></label>`).join('')}</div><div class="expl"></div></div>`;
+      if(bl.k==='open') return `<div class="q"><label class="qt open-l" for="${d.id}_o${i}">${bl.l}</label><textarea id="${d.id}_o${i}" data-k="${i}" rows="${bl.r||2}">${esc(st.ans[i]||'')}</textarea>${bl.m?`<div class="model" data-m="${i}"><b>Mogelijk antwoord:</b> ${bl.m}</div>`:''}</div>`;
+      return '';
+    }).join('');
+    b.addEventListener('input',e=>{ const k=e.target.dataset.k; if(k!=null && e.target.type!=='radio'){ st.ans[k]=e.target.value; save(); }});
+    b.addEventListener('change',e=>{ if(e.target.type==='radio'){ st.ans[e.target.dataset.k]=+e.target.value; save(); }});
+  },
+  check(d,b,st){
+    const missing = d.blocks.some((bl,i)=>bl.k==='open' && !bl.opt && !(st.ans[i]||'').trim());
+    if(missing) return {incomplete:'Beantwoord eerst ook de open vragen.'};
+    let sc=0;
+    d.blocks.forEach((bl,i)=>{
+      if(bl.k==='inputs'){ const used=new Set(); for(let j=0;j<bl.n;j++){ const el=$(`[data-k="${i}_${j}"]`,b); const v=norm(st.ans[i+'_'+j]); const g = bl.acc.map(norm).includes(v) && !used.has(v); if(g){used.add(v); sc++;} el.classList.remove('ok','bad'); el.classList.add(g?'ok':'bad'); } }
+      if(bl.k==='mcq'){ const q=$(`[data-q="${i}"]`,b); $$('.opt',q).forEach((l,j)=>{ l.classList.remove('ok','bad'); if(j===bl.a) l.classList.add('ok'); else if(st.ans[i]===j) l.classList.add('bad'); }); const g=st.ans[i]===bl.a; if(g) sc++; $('.expl',q).innerHTML=(g?'✅ ':'❌ ')+(bl.e||''); }
+    });
+    $$('.model',b).forEach(m=>m.classList.add('show'));
+    return sc;
+  },
+  report(d,st){
+    return '<ul>'+d.blocks.map((bl,i)=>{
+      if(bl.k==='inputs'){ const used=new Set(); return `<li>${bl.l}<br>`+Array.from({length:bl.n},(_,j)=>{ const v=norm(st.ans[i+'_'+j]); const g=bl.acc.map(norm).includes(v)&&!used.has(v); if(g) used.add(v); return `<span class="${g?'ok':'bad'}">${esc(st.ans[i+'_'+j]||'—')}</span>`; }).join(', ')+'</li>'; }
+      if(bl.k==='mcq'){ const a=st.ans[i]; const g=a===bl.a; return `<li>${bl.q}<br><span class="${g?'ok':'bad'}">${a==null?'(niet beantwoord)':bl.o[a]} ${g?'✔':'✘'}</span>${g?'':' – juist: '+bl.o[bl.a]}</li>`; }
+      if(bl.k==='open') return `<li>${bl.l}<br>${esc(st.ans[i]||'—').replace(/\n/g,'<br>')}</li>`;
+      return '';
+    }).join('')+'</ul>';
+  }
+};
+
+/* ================= monteren ================= */
+function mount(box){
+  const d = EXMAP[box.dataset.ex]; const st = est(d.id); const tp = T[d.type];
+  const mx = tp.max(d); const isOpen = mx===0;
+  box.innerHTML = `<div class="ex-head"><span class="ex-code">${d.code}</span><h3>${d.title}</h3><span class="ex-pts ${isOpen?'open':''}" data-pts>${isOpen?'open opdracht':'– / '+mx}</span></div><p class="ex-instr">${d.instr}</p><div class="ex-body"></div><div class="ex-foot"><button class="btn primary" data-chk>${isOpen?'Indienen':'Controleer'}</button><button class="btn ghost" data-rst>Opnieuw</button><div class="fb" aria-live="polite"></div></div>`;
+  const body = $('.ex-body',box), fb = $('.fb',box), pts=$('[data-pts]',box);
+  tp.render(d, body, st);
+  const show = (res, quiet)=>{
+    if(res && res.incomplete){ fb.className='fb low'; fb.textContent=res.incomplete; return false; }
+    st.score = isOpen?null:res; st.done = true;
+    if(!isOpen){
+      const r = res/mx; pts.textContent = res+' / '+mx;
+      fb.className = 'fb '+(r>=.8?'good':r>=.5?'mid':'low');
+      fb.textContent = (r===1?'Perfect gebouwd! ':r>=.8?'Sterk werk! ':r>=.5?'Goed op weg, bekijk je fouten. ':'Nog wat wankel: lees de uitleg opnieuw en probeer nog eens. ') + res+'/'+mx+'. ' + (tp.feedback?tp.feedback(d,st):'');
+      if(!quiet && r>=.8) confetti();
+    } else { pts.textContent='✓ ingediend'; fb.className='fb good'; fb.textContent = tp.feedback?tp.feedback(d,st):'Ingediend!'; }
+    return true;
+  };
+  if(st.done){ show(tp.check(d,body,st), true); }
+  $('[data-chk]',box).addEventListener('click',()=>{ if(show(tp.check(d,body,st))) save(); });
+  $('[data-rst]',box).addEventListener('click',()=>{ if(body._stopTimer) body._stopTimer(); S.ex[d.id]={ans:{},score:null,done:false}; save(); mount(box); });
+}
+
+function confetti(){
+  const cols=['#FF7A45','#2EC4B6','#FFC93C','#7B61FF'];
+  for(let i=0;i<26;i++){ const c=document.createElement('div'); c.className='confetti'; c.style.left=(20+Math.random()*60)+'vw'; c.style.top=(10+Math.random()*10)+'vh'; c.style.background=cols[i%4]; c.style.animationDelay=(Math.random()*.3)+'s'; document.body.appendChild(c); setTimeout(()=>c.remove(),1800); }
+}
+
+/* ================= navigatie & HUD ================= */
+const PAGES = $$('section.page');
+function buildNav(){
+  $('#nav').innerHTML = PAGES.map(p=>`<button class="navbtn" data-go="${p.id}"><span class="st" style="background:${p.dataset.col}">${p.dataset.st}</span><span>${p.dataset.label}<small>${p.dataset.sub}</small></span><span class="chk">✅</span></button>`).join('');
+  $('#nav').addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b) go(b.dataset.go); });
+  PAGES.forEach((p,i)=>{
+    const row=document.createElement('div'); row.className='navrow';
+    row.innerHTML = (i>0?`<button class="btn" data-go="${PAGES[i-1].id}">← ${PAGES[i-1].dataset.label}</button>`:'<span></span>') + (i<PAGES.length-1?`<button class="btn mint" data-go="${PAGES[i+1].id}">${PAGES[i+1].dataset.label} →</button>`:'');
+    row.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b) go(b.dataset.go); });
+    p.appendChild(row);
+  });
+}
+function go(id){
+  PAGES.forEach(p=>p.classList.toggle('show', p.id===id));
+  $$('.navbtn').forEach(b=>b.classList.toggle('active', b.dataset.go===id));
+  S.sec=id; save(); if(id==='res') renderResults();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function stationDone(sec){ const list=EX.filter(e=>e.st===sec); return list.length>0 && list.every(e=>S.ex[e.id]&&S.ex[e.id].done); }
+function totals(){
+  let done=0, pts=0, max=0;
+  EX.forEach(d=>{ const st=S.ex[d.id]; const m=T[d.type].max(d); max+=m; if(st&&st.done){ done++; if(m) pts+=st.score||0; } });
+  return {done, total:EX.length, pts, max, pct:Math.round(done/EX.length*100)};
+}
+function updateHUD(){
+  const t=totals();
+  $('#progBar').style.width=t.pct+'%'; $('#progTxt').textContent=t.pct+'% · '+t.done+'/'+t.total+' opdrachten';
+  $('.progress').setAttribute('aria-valuenow',t.pct);
+  $('#scorePill').textContent=t.pts+' / '+t.max+' ptn';
+  $$('.navbtn').forEach(b=>{ const id=b.dataset.go; b.classList.toggle('done', ['basis','A','B','C','D','E','F'].includes(id) && stationDone(id)); });
+}
+
+/* ================= resultaten ================= */
+const STATIONS = [['basis','Basis','Morfemen'],['A','A','Samenstellingen'],['B','B','Afleidingen'],['C','C','Verkleinwoorden'],['D','D','Woordsoorten'],['E','E','Bronnenjacht'],['F','F','Exit ticket']];
+function renderResults(){
+  const t=totals(); const pct = t.max?Math.round(t.pts/t.max*100):0;
+  $('#resName').textContent = S.name ? 'Bouwrapport van '+S.name : 'Jouw resultaten';
+  $('#resScore').textContent = pct+'%';
+  const ex=S.ex.f1; const exitMsg = ex&&ex.done ? (ex.score>=6?'Exit ticket: '+ex.score+'/8, je beheerst de kern!':'Exit ticket: '+ex.score+'/8, herbekijk de stations waar je twijfelt.') : 'Het exit ticket is nog niet ingevuld.';
+  $('#resSub').textContent = t.pts+' van '+t.max+' punten · '+t.done+' van '+t.total+' opdrachten afgewerkt. '+exitMsg;
+  $('#resBadges').innerHTML = STATIONS.map(s=>`<span class="bdg ${stationDone(s[0])?'on':''}">${stationDone(s[0])?'🏅':'🔒'} ${s[2]}</span>`).join('');
+  morfie($('#morfieRes'), t.pct===100 ? 'Alle stations afgewerkt! Exporteer je rapport als pdf en geef het af aan je leraar.' : 'Nog niet alles klaar. Klik op een station in het menu om verder te bouwen.');
+  $('#resTable').innerHTML = `<div style="overflow-x:auto"><table class="t"><tr><th>Station</th><th>Opdracht</th><th>Status</th><th>Score</th></tr>${EX.map(d=>{ const st=S.ex[d.id]; const m=T[d.type].max(d); const done=st&&st.done; return `<tr><td>${STATIONS.find(s=>s[0]===d.st)[2]}</td><td>${d.code} · ${d.title}</td><td><span class="status ${done?'d':'n'}">${done?(m?'gecontroleerd':'ingediend'):'nog te doen'}</span></td><td>${m?(done?st.score+' / '+m:'– / '+m):'open'}</td></tr>`; }).join('')}<tr><td colspan="3"><b>Totaal</b></td><td><b>${t.pts} / ${t.max}</b></td></tr></table></div>`;
+}
+function buildReport(){
+  const t=totals(); const d=new Date();
+  let h = `<h1>Het Woordlab – bouwrapport</h1><p><b>Naam:</b> ${esc(S.name||'—')} &nbsp; <b>Klas:</b> ${esc(S.klas||'—')} &nbsp; <b>Datum:</b> ${d.toLocaleDateString('nl-BE')}<br><b>Score:</b> ${t.pts} / ${t.max} punten (${t.max?Math.round(t.pts/t.max*100):0}%) &nbsp; <b>Voortgang:</b> ${t.done}/${t.total} opdrachten</p>`;
+  h += `<h2>Scorelijst</h2><table><tr><th>Opdracht</th><th>Status</th><th>Score</th></tr>${EX.map(e=>{ const st=S.ex[e.id]; const m=T[e.type].max(e); const done=st&&st.done; return `<tr><td>${e.code} · ${e.title}</td><td>${done?'afgewerkt':'nog te doen'}</td><td>${m?(done?st.score:'–')+' / '+m:'open'}</td></tr>`; }).join('')}</table>`;
+  STATIONS.forEach(s=>{
+    const list=EX.filter(e=>e.st===s[0]); if(!list.length) return;
+    h += `<h2>${s[0]==='basis'?'Basis':'Station '+s[1]} – ${s[2]}</h2>`;
+    list.forEach(e=>{ const st=S.ex[e.id]||{ans:{}}; const m=T[e.type].max(e); h += `<div class="rex"><h3 style="font-size:11.5pt;margin:8pt 0 2pt">${e.code} · ${e.title} ${m?'('+(st.done?st.score:'–')+' / '+m+')':''}</h3>${st.done||Object.keys(st.ans||{}).length?T[e.type].report(e,st):'<p><i>Nog niet gemaakt.</i></p>'}</div>`; });
+  });
+  $('#report').innerHTML = h;
+}
+
+/* ================= start ================= */
+buildNav();
+$$('.ex[data-ex]').forEach(mount);
+$$('.morfie[data-tip]').forEach(el=>morfie(el, el.dataset.tip));
+morfie($('#morfieStart'), 'Hoi, ik ben <b>Morfie</b>, gebouwd uit drie morfemen. Ik geef je onderweg tips. Vul je naam in en start het traject!');
+$('#inName').value=S.name||''; $('#inKlas').value=S.klas||'';
+$('#inName').addEventListener('input',e=>{ S.name=e.target.value; save(); });
+$('#inKlas').addEventListener('input',e=>{ S.klas=e.target.value; save(); });
+$('#btnGo').addEventListener('click',()=>{ if(!S.name.trim()){ $('#inName').focus(); $('#inName').placeholder='Vul eerst je naam in'; return; } go('basis'); });
+$('#btnPdf').addEventListener('click',()=>{ buildReport(); window.print(); });
+$('#btnReset').addEventListener('click',()=>{ if(confirm('Weet je zeker dat je alle antwoorden wilt wissen?')){ S={name:'',klas:'',ex:{},sec:'start'}; save(); location.reload(); } });
+$('#btnTeacher').addEventListener('click',()=>$('#teacher').classList.add('show'));
+$('#btnTeacherClose').addEventListener('click',()=>$('#teacher').classList.remove('show'));
+$('#teacher').addEventListener('click',e=>{ if(e.target.id==='teacher') e.target.classList.remove('show'); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('#teacher').classList.remove('show'); });
+window.addEventListener('beforeprint', buildReport);
+go(S.sec && document.getElementById(S.sec) ? S.sec : 'start');
+updateHUD();
+</script>
+</body>
+</html>
