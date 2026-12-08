@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Nederlands · 5e jaar · Mariagaarde</title>
+<link rel="stylesheet" href="huisstijl.css">
+<link rel="stylesheet" href="stijl.css">
+<script src="vorm.js" defer></script><script src="bibliotheek.js" defer></script><script src="start.js" defer></script>
+</head>
+<body>
+<header class="brand"><div class="wrap top">
+<a class="logo" href="#5-1" aria-label="Mariagaarde startpagina"><img src="logo.svg" alt="Mariagaarde secundair"></a>
+<nav aria-label="Hoofdnavigatie"><button id="home"><i data-icon="grid"></i>Lessen</button><button id="saved"><i data-icon="bookmark"></i>Bewaard<span id="count" hidden></span></button></nav>
+<button id="search" aria-label="Zoek een les"><i data-icon="search"></i><span>Zoek een les</span><kbd>/</kbd></button>
+</div></header>
+<main class="wrap">
+<section class="hero"><div class="intro"><div class="eyebrow">5e jaar <b>·</b> Sportbegeleiding</div><h1>Nederlands<span>.</span></h1><p>Kies je semester en open een les.</p></div><div id="heroArt"></div></section>
+<div class="bar" id="bar">
+<strong class="yearLabel">Nederlands · 5e jaar</strong>
+<div id="terms" role="group" aria-label="Semester"><button data-s="1">Semester 1</button><button data-s="2">Semester 2</button></div></div>
+<div class="overview">
+<div class="heading"><h2 id="title">Lessen</h2><span id="total" aria-live="polite"></span></div>
+<div class="actions"><label class="filter"><i data-icon="filter"></i><span id="filtertext">Alle domeinen</span><i data-icon="down"></i><select aria-label="Filter op domein" id="domain"></select></label>
+<div class="layout" role="group" aria-label="Weergave"><button id="grid" title="Tegels" aria-label="Tegels"><i data-icon="grid"></i></button><button id="list" title="Lijst" aria-label="Lijst"><i data-icon="list"></i></button></div></div></div>
+<section id="cards" aria-labelledby="title"></section>
+<footer><span>Mariagaarde · Nederlands 5e jaar</span><span id="storeinfo">Je bewaarde lessen blijven in deze browser.</span></footer>
+</main>
+<dialog id="finder" aria-labelledby="zoekkop"><div class="dialoghead"><h2 id="zoekkop">Zoek een les</h2><button class="x" aria-label="Sluiten" data-icon="close"></button></div><label class="input"><i data-icon="search"></i><input autocomplete="off" type="search" id="query" placeholder="Zoek in beide semesters" aria-label="Titel of domein"></label><div id="matches"></div></dialog>
+<dialog id="exercise" aria-labelledby="lessonname"><div class="dialoghead"><span class="meta" id="miniheader"></span><button class="x" aria-label="Sluiten" data-icon="close"></button></div><div id="question"></div></dialog>
+<div role="status" id="toast" hidden></div>
+</body></html>
+

@@ -1,0 +1,101 @@
+[
+  {
+    "jaar": 5,
+    "semester": 2,
+    "id": "academische-woordenschat",
+    "titel": "Academische woordenschat",
+    "vak": "Woordenschat",
+    "tekst": "Leer extra academische woorden.",
+    "art": "checklist",
+    "kleur": "#c7dcff",
+    "url": "academischeWDSCHoranje/index.html"
+  },
+  {
+    "jaar": 5,
+    "semester": 1,
+    "id": "biografie",
+    "titel": "Biografie",
+    "vak": "Spreken",
+    "tekst": "Spreek over jouw favoriete sporter.",
+    "art": "praat",
+    "kleur": "#ffcba8",
+    "url": "biografie/index.html"
+  },
+  {
+    "jaar": 5,
+    "semester": 2,
+    "id": "debat",
+    "titel": "Debat",
+    "vak": "Spreken",
+    "tekst": "Leer debateren",
+    "art": "praat",
+    "kleur": "#ffdf8a",
+    "url": "debat5DA/index.html"
+  },
+  {
+    "jaar": 5,
+    "semester": 2,
+    "id": "taalatelier",
+    "titel": "Taalatelier",
+    "vak": "Taalbeschouwing",
+    "tekst": "Werk aan taalzorg",
+    "art": "vulpen",
+    "kleur": "#fbc5d2",
+    "url": "taalatelier/index.html"
+  },
+  {
+    "jaar": 5,
+    "semester": 2,
+    "id": "morfologie",
+    "titel": "Morfologie",
+    "vak": "Taalbeschouwing",
+    "tekst": "Herhaal woord- en zinsbouw",
+    "art": "pen",
+    "kleur": "#fbc5d2",
+    "url": "morfologie5DA/index.html"
+  },
+  {
+    "jaar": 5,
+    "semester": 2,
+    "id": "onomastiek",
+    "titel": "Onomastiek",
+    "vak": "Taalbeschouwing",
+    "tekst": "Leer alles over naamkunde",
+    "art": "loep",
+    "kleur": "#fbc5d2",
+    "url": "onomastiek/index.html"
+  },
+  {
+    "jaar": 5,
+    "semester": 2,
+    "id": "pragmatiek-taal-en-coaching",
+    "titel": "Pragmatiek: taal en coaching",
+    "vak": "Spreken",
+    "tekst": "Leer hoe taal jou helpt om beter te coachen",
+    "art": "checklist",
+    "kleur": "#ffdf8a",
+    "url": "pragmatiek_coaching/index.html"
+  },
+  {
+    "jaar": 5,
+    "semester": 1,
+    "id": "repeatclub-dansvoorstelling",
+    "titel": "RepeatClub - dansvoorstelling",
+    "vak": "Theater",
+    "tekst": "Bespreking dansvoorstelling",
+    "art": "dans",
+    "kleur": "#fbc5d2",
+    "url": "repeat-club/index.html"
+  },
+  {
+    "jaar": 5,
+    "semester": 2,
+    "id": "tv-reportage",
+    "titel": "TV-reportage",
+    "vak": "Spreken",
+    "tekst": "Maak een reportage over jouw gemeente",
+    "art": "camera",
+    "kleur": "#ffcba8",
+    "url": "tv-reportage/index.html"
+  }
+]
