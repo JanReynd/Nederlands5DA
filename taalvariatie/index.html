@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taalgarderobe – één taal, honderd jassen</title>
+<meta name="description" content="Interactieve webapp over taalvariatie voor de derde graad: sociolect, etnolect, citétaal, straattaal, jongerentaal, online tienertaal en register.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<style>
+:root{
+  --ink:#17153B; --ink-2:#3B3866; --paper:#FBF6EE; --card:#FFFFFF;
+  --violet:#6C4CF5; --violet-soft:#E6E0FF; --coral:#FF6A4D; --coral-soft:#FFE1D9;
+  --lime:#C8F25A; --lime-soft:#F1FCD2; --sky:#8FD3FF; --sky-soft:#E2F4FF;
+  --pink:#FFB3D1; --sand:#F1E4CF; --ok:#159A63; --ok-soft:#DDF6EA; --bad:#D93D42; --bad-soft:#FDE3E3;
+  --radius:18px; --shadow:5px 5px 0 var(--ink);
+  --display:'Bricolage Grotesque', system-ui, sans-serif;
+  --body:'DM Sans', system-ui, sans-serif;
+  --mono:'Space Mono', ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;
+  background-image:radial-gradient(var(--sand) 1.2px, transparent 1.2px);background-size:22px 22px;}
+img,svg{max-width:100%}
+a{color:var(--violet);font-weight:700}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.015em}
+h3{font-size:1.35rem;font-weight:700}
+h4{font-size:1.1rem;font-weight:700}
+p{margin:0 0 1em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* ---------- topbalk ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff;border-bottom:3px solid var(--lime)}
+.topbar .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:var(--display);font-weight:800;font-size:1.25rem;white-space:nowrap}
+.logo svg{width:34px;height:34px}
+.progress{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.pbar{flex:1;height:14px;background:#2E2B5E;border-radius:99px;overflow:hidden;border:2px solid #fff}
+.pbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--sky));transition:width .5s ease}
+.ptext{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
+.tbtn{background:var(--lime);color:var(--ink);border:2px solid #fff;border-radius:99px;padding:6px 14px;font-weight:700;white-space:nowrap}
+.tbtn:hover{background:#fff}
+.menu-btn{display:none}
+
+/* ---------- plattegrond nav ---------- */
+.mapnav{background:var(--card);border-bottom:2px solid var(--ink);overflow-x:auto}
+.mapnav ol{list-style:none;margin:0 auto;padding:10px 20px;display:flex;gap:8px;max-width:1120px}
+.mapnav a{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.88rem;
+  padding:6px 12px;border:2px solid var(--ink);border-radius:99px;white-space:nowrap;background:var(--paper)}
+.mapnav a .n{font-family:var(--mono);font-size:.78rem}
+.mapnav a.active{background:var(--ink);color:#fff}
+.mapnav a.done::after{content:"✓";color:var(--ok);font-weight:800}
+.mapnav a.active.done::after{color:var(--lime)}
+
+/* ---------- secties ---------- */
+main{padding:34px 0 80px}
+.room{display:none;animation:in .35s ease}
+.room.show{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.room-head{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center;margin-bottom:28px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;
+  background:var(--lime);border:2px solid var(--ink);padding:4px 12px;border-radius:8px;box-shadow:3px 3px 0 var(--ink);margin-bottom:14px}
+.lead{font-size:1.15rem;color:var(--ink-2)}
+.illu{background:var(--card);border:2px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin-bottom:26px}
+.card.tint-v{background:var(--violet-soft)} .card.tint-c{background:var(--coral-soft)} .card.tint-l{background:var(--lime-soft)} .card.tint-s{background:var(--sky-soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kern{border-left:8px solid var(--violet);background:var(--card);border-radius:0 14px 14px 0;padding:16px 20px;margin:18px 0;border-top:2px solid var(--ink);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.kern strong:first-child{font-family:var(--mono);text-transform:uppercase;font-size:.8rem;letter-spacing:.08em;color:var(--violet);display:block;margin-bottom:4px}
+.pill{display:inline-block;font-family:var(--mono);font-size:.78rem;font-weight:700;border:2px solid var(--ink);border-radius:99px;padding:2px 10px;margin:2px 4px 2px 0;background:var(--paper)}
+.pill.v{background:var(--violet);color:#fff}.pill.c{background:var(--coral);color:#fff}.pill.l{background:var(--lime)}.pill.s{background:var(--sky)}
+.reading{background:#FFFDF8;border:2px solid var(--ink);border-radius:var(--radius);padding:26px 30px;box-shadow:var(--shadow);margin-bottom:26px;font-size:1.04rem}
+.reading h3{font-size:1.6rem}
+.reading .src{font-size:.85rem;color:var(--ink-2);font-style:italic;margin:0}
+.reading p:first-of-type::first-letter{font-family:var(--display);font-weight:800;font-size:3.2em;float:left;line-height:.85;margin:4px 8px 0 0;color:var(--violet)}
+.roomnav{display:flex;justify-content:space-between;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:12px;padding:10px 18px;font-weight:700;background:var(--card);color:var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .1s, box-shadow .1s;text-decoration:none}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--violet);color:#fff}
+.btn.lime{background:var(--lime)}
+.btn.coral{background:var(--coral);color:#fff}
+.btn.ghost{box-shadow:none;background:transparent}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* ---------- ingang ---------- */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center;margin-bottom:34px}
+.hero h1 em{font-style:normal;background:var(--lime);padding:0 .15em;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero .illu{padding:6px}
+.idform{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+label.f{display:block;font-weight:700;font-size:.9rem}
+input[type=text],textarea,select{font-family:inherit;font-size:1rem;width:100%;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+.goals{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.goals li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:10px 14px}
+.goals li::before{content:"🏷️";font-size:1.2rem}
+.rooms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.room-tile{position:relative;text-align:left;border:2px solid var(--ink);border-radius:16px;padding:16px 16px 18px;background:var(--card);box-shadow:4px 4px 0 var(--ink);color:var(--ink);text-decoration:none;transition:transform .12s}
+.room-tile:hover{transform:translateY(-3px) rotate(-.5deg)}
+.room-tile .num{font-family:var(--mono);font-weight:700;font-size:.8rem}
+.room-tile h4{margin:.3em 0 .25em;font-size:1.15rem}
+.room-tile p{font-size:.88rem;margin:0;color:var(--ink-2)}
+.room-tile .st{position:absolute;top:12px;right:12px;font-family:var(--mono);font-size:.75rem;border:2px solid var(--ink);border-radius:99px;padding:0 8px;background:var(--paper)}
+.room-tile .st.ok{background:var(--lime)}
+details.teacher{background:var(--ink);color:#fff;border-radius:var(--radius);padding:18px 22px;margin-top:30px}
+details.teacher summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:1.15rem}
+details.teacher table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.92rem}
+details.teacher th,details.teacher td{border-bottom:1px solid #4A4780;padding:8px 6px;text-align:left;vertical-align:top}
+details.teacher th{color:var(--lime);font-family:var(--mono);font-size:.8rem;text-transform:uppercase}
+details.teacher a{color:var(--lime)}
+
+/* ---------- rekken & flipkaarten ---------- */
+.rack{border:2px solid var(--ink);border-radius:16px;padding:18px;background:var(--card);box-shadow:4px 4px 0 var(--ink);position:relative;overflow:hidden}
+.rack .ic{font-size:1.8rem}
+.rack h4{margin:.3em 0}
+.rack p{font-size:.92rem;margin-bottom:.6em}
+.rack::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--c,var(--violet))}
+.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.flip{perspective:900px;height:150px;border:none;background:none;padding:0;text-align:left}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--ink);border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:center}
+.flip .front{background:var(--c,var(--violet));color:#fff;font-family:var(--display);font-weight:800;font-size:1.3rem;align-items:flex-start}
+.flip .front small{font-family:var(--mono);font-size:.7rem;font-weight:400;opacity:.85;margin-top:6px}
+.flip .back{background:#fff;transform:rotateY(180deg);font-size:.86rem;line-height:1.4;overflow:auto}
+
+/* ---------- chat ---------- */
+.phone{max-width:420px;margin:0 auto;background:var(--ink);border-radius:34px;padding:14px;box-shadow:var(--shadow)}
+.phone .screen{background:#F3F0FF;border-radius:24px;padding:14px 12px 18px}
+.phone .chathead{font-family:var(--display);font-weight:700;text-align:center;margin-bottom:10px;font-size:.95rem}
+.msg{margin:8px 0;max-width:88%;padding:9px 13px;border-radius:16px;background:#fff;border:2px solid var(--ink);font-size:.98rem;line-height:1.5}
+.msg b{display:block;font-size:.72rem;font-family:var(--mono);color:var(--violet)}
+.msg.me{margin-left:auto;background:var(--lime-soft)}
+.tok{cursor:pointer;border-radius:5px;padding:0 1px;transition:background .15s}
+.tok:hover{background:var(--violet-soft)}
+.tok.sel{background:var(--violet);color:#fff}
+.tok.hit{background:var(--ok);color:#fff}
+.tok.miss{outline:2px dashed var(--coral);outline-offset:1px}
+.tok.false{background:var(--bad);color:#fff;text-decoration:line-through}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:14px}
+.gloss div{background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:6px 10px;font-size:.9rem}
+.gloss b{font-family:var(--display)}
+
+/* ---------- oefeningen ---------- */
+.ex{background:var(--card);border:2px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;margin:0 0 26px}
+.ex-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.ex-head h3{margin:0}
+.ex-type{font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;color:var(--violet);font-weight:700;display:block;margin-bottom:4px}
+.tag{position:relative;font-family:var(--mono);font-weight:700;font-size:.85rem;background:var(--sand);border:2px solid var(--ink);border-radius:6px 14px 14px 6px;padding:3px 12px 3px 27px;white-space:nowrap}
+.tag::before{content:"";position:absolute;left:7px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.tag.ok{background:var(--lime)}
+.instr{color:var(--ink-2);margin-bottom:14px}
+.mcq{padding:12px 0;border-top:1px dashed #C9C4E8}
+.mcq:first-child{border-top:none}
+.mcq .q{font-weight:700;margin-bottom:8px;display:flex;gap:10px}
+.qn{flex:0 0 auto;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--mono);font-size:.8rem}
+.opts{display:grid;gap:8px}
+.opts.compact{grid-template-columns:repeat(2,minmax(0,220px))}
+.opt{text-align:left;border:2px solid var(--ink);background:var(--paper);border-radius:10px;padding:9px 13px;color:var(--ink);line-height:1.4}
+.opt:hover:not([disabled]){background:var(--violet-soft)}
+.opt.sel{background:var(--violet);color:#fff}
+.opt.right{background:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.why{margin:8px 0 0;font-size:.92rem;background:var(--sky-soft);border-radius:10px;padding:8px 12px;border:1px solid var(--sky)}
+.gaptext{line-height:2.4;font-size:1.04rem}
+.gaptext input{display:inline-block;width:auto;min-width:130px;max-width:200px;padding:3px 8px;border-radius:8px;border-width:2px;border-style:dashed;font-size:.98rem;margin:0 2px}
+.gaptext input.right{border-style:solid;border-color:var(--ok);background:var(--ok-soft)}
+.gaptext input.wrong{border-style:solid;border-color:var(--bad);background:var(--bad-soft)}
+.gaptext .corr{font-size:.82rem;font-family:var(--mono);color:var(--ok);font-weight:700}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:12px;background:var(--paper);border:2px dashed var(--ink);border-radius:12px}
+.bank span{font-family:var(--mono);font-size:.88rem;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:2px 10px}
+.bank span.used{opacity:.35;text-decoration:line-through}
+.match-row{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;align-items:center;padding:8px 0;border-top:1px dashed #C9C4E8}
+.match-row:first-child{border-top:none}
+.match-row .left{font-weight:700;font-family:var(--display);font-size:1.05rem}
+.match-row select.right{border-color:var(--ok);background:var(--ok-soft)}
+.match-row select.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.match-row .corr{grid-column:2;font-size:.85rem;color:var(--ok);font-weight:700;margin-top:-4px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:12px;border:2px dashed var(--ink);border-radius:14px;background:var(--paper);margin-bottom:14px}
+.pool:empty::after{content:"Alles is opgehangen 👌";color:var(--ink-2);font-size:.9rem}
+.chip{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:7px 11px;font-size:.92rem;line-height:1.35;text-align:left;color:var(--ink);max-width:100%;touch-action:manipulation}
+.chip.sel{background:var(--violet);color:#fff;transform:translateY(-2px);box-shadow:2px 3px 0 var(--ink)}
+.chip.right{background:var(--ok);color:#fff}
+.chip.wrong{background:var(--bad);color:#fff}
+.chip[draggable=true]{cursor:grab}
+.bins{display:grid;gap:12px;grid-template-columns:repeat(var(--cols,2),1fr)}
+.bin{border:2px solid var(--ink);border-radius:14px;background:var(--card);min-height:120px;padding:0 10px 10px;display:flex;flex-direction:column;gap:8px;transition:background .15s}
+.bin.over,.bin.target{background:var(--lime-soft)}
+.bin-title{margin:0 -10px 4px;padding:8px 12px;font-family:var(--display);font-weight:700;border-bottom:2px solid var(--ink);border-radius:12px 12px 0 0;background:var(--c,var(--sky));display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border-left:none;border-right:none;border-top:none;color:var(--ink);font-size:1rem}
+.bin-title small{font-family:var(--mono);font-weight:400;font-size:.72rem}
+.open-q{margin-bottom:18px}
+.open-q .q{font-weight:700;margin-bottom:6px}
+.model{background:var(--lime-soft);border:2px solid var(--ink);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:.95rem}
+.model b{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.selfrate{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.selfrate span{font-size:.88rem;font-weight:700}
+.selfrate button{border:2px solid var(--ink);background:#fff;border-radius:99px;padding:4px 12px;font-size:.88rem}
+.selfrate button.on{background:var(--ink);color:#fff}
+.checklist{margin:8px 0 0;padding-left:20px;font-size:.92rem}
+.ex-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.fb{flex:1;min-width:220px;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;font-weight:700;display:flex;align-items:center;gap:10px}
+.fb.good{background:var(--lime)} .fb.mid{background:var(--sky)} .fb.low{background:var(--coral-soft)}
+.fb .big{font-family:var(--mono);font-size:1.1rem}
+.warn{color:var(--bad);font-weight:700;font-size:.92rem}
+
+/* ---------- video ---------- */
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-bottom:26px}
+.vid{border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:4px 4px 0 var(--ink)}
+.vid .frame{position:relative;aspect-ratio:16/9;background:var(--ink);display:block;width:100%;border:none;padding:0;border-bottom:2px solid var(--ink)}
+.vid .frame img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.vid .frame .play{position:absolute;inset:0;display:grid;place-items:center}
+.vid .frame .play span{width:64px;height:64px;border-radius:50%;background:var(--coral);border:3px solid #fff;display:grid;place-items:center;color:#fff;font-size:1.6rem;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block;border-bottom:2px solid var(--ink)}
+.vid .meta{padding:10px 14px}
+.vid .meta b{display:block;font-family:var(--display);line-height:1.25}
+.vid .meta a{font-size:.85rem}
+
+/* ---------- speurtocht ---------- */
+.hunt{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:12px 0 4px}
+.hunt a{display:block;text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:12px 14px;background:#fff;box-shadow:3px 3px 0 var(--ink);transition:transform .12s}
+.hunt a:hover{transform:translate(-2px,-2px)}
+.hunt a b{display:block;font-family:var(--display);font-size:1.02rem}
+.hunt a small{display:block;color:var(--ink-2);font-weight:400;font-size:.83rem;word-break:break-all}
+.hunt a span{display:block;font-weight:500;font-size:.9rem;margin-top:4px}
+
+/* ---------- stats & tijdlijn ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+.stat{border:2px solid var(--ink);border-radius:14px;padding:14px;background:#fff;text-align:center}
+.stat b{display:block;font-family:var(--display);font-size:2rem;font-weight:800;color:var(--violet);line-height:1}
+.stat span{font-size:.85rem}
+.timeline{position:relative;margin:18px 0;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:4px;background:var(--ink);border-radius:4px}
+.tl{position:relative;margin-bottom:16px}
+.tl::before{content:"";position:absolute;left:-28px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--c,var(--coral));border:3px solid var(--ink)}
+.tl b{font-family:var(--mono);font-size:.85rem;display:block}
+.words-cloud{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px}
+.words-cloud span{font-family:var(--display);font-weight:800;border:2px solid var(--ink);border-radius:12px;padding:4px 12px;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.winner{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0}
+.winner > div{border:2px solid var(--ink);border-radius:16px;padding:18px;background:#fff;position:relative;box-shadow:4px 4px 0 var(--ink)}
+.winner .w{font-family:var(--display);font-weight:800;font-size:2.2rem;line-height:1;margin:.2em 0}
+.winner .lbl{font-family:var(--mono);font-size:.78rem;text-transform:uppercase}
+.winner .pct{position:absolute;top:14px;right:14px;background:var(--coral);color:#fff;font-family:var(--mono);font-weight:700;border-radius:99px;padding:2px 10px;border:2px solid var(--ink)}
+.regscale{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin:14px 0}
+.regscale div{padding:14px;font-size:.92rem}
+.regscale div:nth-child(1){background:var(--lime-soft)}
+.regscale div:nth-child(2){background:var(--sky-soft);border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+.regscale div:nth-child(3){background:var(--violet-soft)}
+.regscale b{font-family:var(--display);display:block;font-size:1.1rem}
+
+/* ---------- kassa & bon ---------- */
+.receipt{max-width:440px;margin:20px auto 0;background:#fff;font-family:var(--mono);font-size:.88rem;padding:24px 22px;border:2px solid var(--ink);position:relative;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x, conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x, conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x;}
+.receipt h4{font-family:var(--mono);text-align:center;font-size:1rem;margin:6px 0}
+.receipt .c{text-align:center}
+.receipt .row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #999;padding:3px 0}
+.receipt .tot{font-weight:700;font-size:1.05rem;border-top:2px dashed var(--ink);border-bottom:none;margin-top:6px;padding-top:8px}
+.barcode{height:44px;margin:14px 0 4px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,#fff 2px 4px,var(--ink) 4px 7px,#fff 7px 8px,var(--ink) 8px 9px,#fff 9px 12px)}
+table.score{width:100%;border-collapse:collapse;font-size:.95rem}
+table.score th,table.score td{padding:8px 10px;border-bottom:1px solid #DDD7F2;text-align:left}
+table.score th{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;background:var(--ink);color:#fff}
+table.score tr.sec td{background:var(--violet-soft);font-weight:700;font-family:var(--display)}
+table.score td.num{text-align:right;font-family:var(--mono);white-space:nowrap}
+table.score tfoot td{font-weight:800;background:var(--lime);font-family:var(--mono)}
+.big-score{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ring{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--ink);font-family:var(--display);font-weight:800;font-size:2rem;background:conic-gradient(var(--violet) calc(var(--p)*1%), var(--sand) 0)}
+.ring span{background:#fff;width:100px;height:100px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--ink)}
+.answers-print details{border:2px solid var(--ink);border-radius:12px;margin-bottom:10px;background:#fff}
+.answers-print summary{padding:10px 14px;cursor:pointer;font-weight:700}
+.answers-print .body{padding:0 14px 12px;font-size:.92rem}
+.answers-print .body p{margin:.3em 0}
+
+/* ---------- drawer ---------- */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--paper);border-left:3px solid var(--ink);z-index:100;transform:translateX(105%);transition:transform .3s ease;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer header{background:var(--ink);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.drawer header h3{margin:0}
+.drawer .body{overflow:auto;padding:16px 20px}
+.shade{position:fixed;inset:0;background:rgba(23,21,59,.45);z-index:90;display:none}
+.shade.open{display:block}
+.toast{visibility:hidden}
+.toast.show{visibility:visible}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;border:2px solid var(--lime);font-weight:700;z-index:120;transition:transform .3s}
+.toast.show{transform:translateX(-50%) translateY(0)}
+footer.site{border-top:2px solid var(--ink);background:var(--card);padding:26px 0;font-size:.88rem;color:var(--ink-2)}
+footer.site a{font-weight:500}
+
+@media (max-width:900px){
+  .room-head,.hero,.grid2,.winner{grid-template-columns:1fr}
+  .grid3,.grid4,.rooms-grid,.flips,.stats{grid-template-columns:1fr 1fr}
+  .bins{grid-template-columns:1fr 1fr}
+  .regscale{grid-template-columns:1fr}
+  .regscale div:nth-child(2){border:none;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .idform{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .grid3,.grid4,.rooms-grid,.flips,.stats,.bins{grid-template-columns:1fr}
+  .ptext{display:none}
+  .logo span{display:none}
+  .match-row{grid-template-columns:1fr}
+  .match-row .corr{grid-column:1}
+  .opts.compact{grid-template-columns:1fr 1fr}
+  .card,.ex,.reading{padding:18px}
+  .room-head .illu{display:none}
+  .room-head{margin-bottom:14px}
+  .idform{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  body{background:#fff}
+  .topbar,.mapnav,.roomnav,.no-print,footer.site,.drawer,.shade,.toast{display:none!important}
+  .room{display:none!important}
+  #bon{display:block!important}
+  .card,.ex{box-shadow:none}
+  .answers-print details{break-inside:avoid}
+  .answers-print details > .body{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================================================
+     VOOR DE LERAAR – INSTELLINGEN
+     Video's: pas titels of links aan in het object VIDEOS (onderaan, in het script).
+     Alle teksten staan gewoon in de HTML hieronder.
+     ====================================================== -->
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#ingang" aria-label="Taalgarderobe – naar de ingang">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#C8F25A" stroke="#fff" stroke-width="2"/><path d="M20 9a3 3 0 1 1 3 3c-1.2.4-3 1.3-3 3v1" fill="none" stroke="#17153B" stroke-width="2.4" stroke-linecap="round"/><path d="M20 16 8 27h24z" fill="none" stroke="#17153B" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <span>taalgarderobe</span>
+    </a>
+    <div class="progress" aria-label="Voortgang">
+      <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="pfill"></span></div>
+      <span class="ptext" id="ptext">0/0 oefeningen</span>
+    </div>
+    <button class="tbtn" id="openScores" type="button">🏷️ Scorelijst</button>
+  </div>
+</header>
+
+<nav class="mapnav" aria-label="Plattegrond van de winkel"><ol id="mapnav"></ol></nav>
+
+<main class="wrap">
+
+<!-- ==================== INGANG ==================== -->
+<section class="room" id="ingang" data-title="Ingang">
+  <div class="hero">
+    <div>
+      <span class="badge">🛍️ Welkom in de winkel</span>
+      <h1>Eén taal, <em>honderd jassen</em>.</h1>
+      <p class="lead">Je spreekt anders tegen je vrienden dan tegen je grootmoeder, je chat anders dan je mailt en een jongere in Genk klinkt anders dan een jongere in Brugge. In deze taalgarderobe pas je acht verschillende 'taaljassen'. Na elke paskamer weet je beter waarom we de taal aantrekken die we aantrekken.</p>
+      <div class="card tint-l" style="margin-top:20px">
+        <h3 style="margin-bottom:10px">Wie past er vandaag?</h3>
+        <div class="idform">
+          <div><label class="f" for="inName">Naam</label><input type="text" id="inName" autocomplete="name" placeholder="Voornaam Naam"></div>
+          <div><label class="f" for="inKlas">Klas</label><input type="text" id="inKlas" placeholder="bv. 6 ECMT"></div>
+          <a class="btn primary" href="#p1">Start ➜</a>
+        </div>
+        <p style="font-size:.85rem;margin:10px 0 0">Je antwoorden worden automatisch bewaard in deze browser. Op het einde download je alles als pdf.</p>
+      </div>
+    </div>
+    <div class="illu" id="heroIllu" aria-hidden="true"></div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h2>Wat neem je mee naar huis?</h2>
+      <ul class="goals">
+        <li>Ik kan de vier grote soorten taalvariatie onderscheiden: waar, wie, situatie en tijd.</li>
+        <li>Ik kan sociolect, etnolect, citétaal, straattaal, jongerentaal en register uitleggen en er voorbeelden van geven.</li>
+        <li>Ik kan uitleggen hoe een taalkeuze iets zegt over iemands identiteit en groep.</li>
+        <li>Ik kan uitleggen hoe taalvariatie op lange termijn tot taalverandering kan leiden.</li>
+        <li>Ik kan voor een situatie het passende register kiezen en een tekst herschrijven.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Zo werkt de winkel</h2>
+      <div class="card" style="margin-bottom:14px">
+        <p style="margin:0"><b>1.</b> Ga paskamer per paskamer: lees, kijk en ontdek.<br>
+        <b>2.</b> Maak de oefeningen en klik op <b>Controleer</b>. Je verdient prijskaartjes 🏷️.<br>
+        <b>3.</b> Bij open vragen vergelijk je je antwoord met een modelantwoord en geef je jezelf eerlijk punten.<br>
+        <b>4.</b> Aan de kassa wacht het exit ticket.<br>
+        <b>5.</b> Download je aankoopbon (pdf) en geef hem af.</p>
+      </div>
+      <p style="font-size:.92rem">Bovenaan zie je je voortgang. De <b>scorelijst</b> rechtsboven toont je punten per oefening.</p>
+    </div>
+  </div>
+
+  <h2 style="margin-top:30px">Plattegrond</h2>
+  <div class="rooms-grid" id="roomTiles"></div>
+
+  <details class="teacher no-print">
+    <summary>Voor de leraar: koppeling met de leerplandoelen (Nederlands III-Ned-da)</summary>
+    <table>
+      <thead><tr><th>LPD</th><th>Wat de leerling doet</th><th>Waar in de app</th></tr></thead>
+      <tbody>
+        <tr><td><b>LPD 10</b></td><td>Het effect van taaluitingen en taalvariëteiten op identiteitsvorming en sociale omgang illustreren (kerndoel van deze module).</td><td>Paskamers 1–7, exit ticket</td></tr>
+        <tr><td><b>LPD 11</b></td><td>Inzicht in taalgebruik toepassen: register, communicatiesituatie, beleefdheid, humor.</td><td>Paskamers 1, 3, 6 (humor in de video), 8</td></tr>
+        <tr><td><b>LPD 12</b></td><td>Inzicht in het taalsysteem toepassen: klanken (sh-klank), woordgeslacht (de/het), buiging van het bijvoeglijk naamwoord, spelling (sg/sch).</td><td>Paskamers 4, 5, 7</td></tr>
+        <tr><td><b>LPD 13</b></td><td>Woordenschat inzetten: vaktaal (sociolect, etnolect, register, autochtoon…) en jongeren- en straattaalwoorden.</td><td>Paskamers 2, 6 + begrippenkaarten</td></tr>
+        <tr><td><b>LPD 1</b></td><td>Onderwerp, hoofdgedachte en hoofdpunten bepalen bij lezen en kijken.</td><td>Leesteksten (3, 5, 7), kijkopdrachten (4, 6)</td></tr>
+        <tr><td><b>LPD 2</b></td><td>Relevante informatie selecteren en kritisch omgaan met bronnen.</td><td>Speurtocht op de websites (2), bronnenrek</td></tr>
+        <tr><td><b>LPD 4</b> (deels)</td><td>Doelgericht schrijven met de minimumvereisten (Standaardnederlands, gepast register).</td><td>Herschrijfopdracht (8)</td></tr>
+        <tr><td><b>LPD 14</b></td><td>Strategieën inzetten: betekenis afleiden uit de context, leesstrategieën, zelfevaluatie met een modelantwoord.</td><td>Transversaal</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:14px 0 0;font-size:.9rem"><b>Niet gedekt:</b> LPD 3 (samenvatten), LPD 5 (creatief taalgebruik), LPD 6 (interactie), LPD 7+ (mening beargumenteren), LPD 8 en 9 (literatuur).</p>
+  </details>
+</section>
+
+<!-- ==================== PASKAMER 1 ==================== -->
+<section class="room" id="p1" data-title="Kraak de code">
+  <div class="room-head">
+    <div>
+      <span class="badge">Paskamer 1 · opwarmer</span>
+      <h2>Kraak de code</h2>
+      <p class="lead">Vier vrienden plannen hun zaterdagavond. Begrijp jij alles wat ze zeggen? En voor wie is dit gesprek eigenlijk bedoeld?</p>
+    </div>
+    <div class="illu" id="illuP1" aria-hidden="true"></div>
+  </div>
+
+  <div class="ex" data-ex="p1-hot"></div>
+
+  <div class="kern"><strong>Kern · sociolect</strong>
+    Mensen spreken anders naargelang de sociale groep waartoe ze horen. Zo'n groepstaal heet een <b>sociolect</b>. De groep kan bepaald worden door
+    <span class="pill v">leeftijd</span><span class="pill c">gender</span><span class="pill l">sociale klasse</span><span class="pill s">beroep</span><span class="pill v">etnische achtergrond</span><span class="pill c">subcultuur</span>.
+    Jongerentaal, straattaal en vaktaal (jargon) zijn allemaal sociolecten. Rappers en influencers gebruiken zulke taal bewust: wie de woorden kent, hoort erbij.
+  </div>
+
+  <div class="ex" data-ex="p1-open"></div>
+</section>
+
+<!-- ==================== PASKAMER 2 ==================== -->
+<section class="room" id="p2" data-title="De vier rekken">
+  <div class="room-head">
+    <div>
+      <span class="badge">Paskamer 2 · overzicht</span>
+      <h2>De vier rekken</h2>
+      <p class="lead">Elke taal hangt vol variatie. Taalkundigen ordenen die variatie meestal op vier rekken. Elk rek beantwoordt een andere vraag.</p>
+    </div>
+    <div class="illu" id="illuP2" aria-hidden="true"></div>
+  </div>
+
+  <div class="grid4" style="margin-bottom:26px">
+    <div class="rack" style="--c:var(--coral)"><div class="ic">📍</div><h4>Waar kom je vandaan?</h4><p><b>Geografische variatie.</b> Dialect (dorp of stad), regiolect (streek), tussentaal, en verschillen tussen het Nederlands in België en in Nederland.</p><span class="pill">kozijn = neef (W-Vl.)</span></div>
+    <div class="rack" style="--c:var(--violet)"><div class="ic">👥</div><h4>Wie ben je?</h4><p><b>Sociale variatie.</b> Taal van een groep: jongerentaal, vaktaal, etnolect, straattaal. Samen heten ze sociolecten.</p><span class="pill">lowkey = eigenlijk</span></div>
+    <div class="rack" style="--c:var(--sky)"><div class="ic">🎭</div><h4>Waar en met wie?</h4><p><b>Situationele variatie.</b> Je kiest een <b>register</b>: formeel of informeel, gesproken of geschreven, naargelang je gesprekspartner en doel.</p><span class="pill">u ↔ jij</span></div>
+    <div class="rack" style="--c:var(--lime)"><div class="ic">⏳</div><h4>Wanneer?</h4><p><b>Historische variatie.</b> Taal verandert door de tijd: Oud-, Middel- en Nieuwnederlands. Woorden verdwijnen, nieuwe duiken op.</p><span class="pill">ic → ik</span></div>
+  </div>
+
+  <div class="card tint-s">
+    <h3>Op welke niveaus zie je variatie?</h3>
+    <p style="margin:0">Variatie zit in de <span class="pill s">woordenschat</span> (andere woorden), de <span class="pill c">uitspraak</span> (andere klanken, accent), de <span class="pill v">grammatica</span> (andere zinsbouw, de/het) en online ook in de <span class="pill l">spelling</span> (sgool, emoji, afkortingen).</p>
+  </div>
+
+  <h3>Begrippenkaarten <span style="font-weight:400;font-size:.95rem">· tik op een kaart om ze om te draaien</span></h3>
+  <div class="flips" id="flips" style="margin-bottom:28px"></div>
+
+  <div class="ex" data-ex="p2-sort"></div>
+  <div class="ex" data-ex="p2-gap"></div>
+
+  <div class="card tint-v">
+    <span class="ex-type">Speurtocht</span>
+    <h3>Ga zelf op zoek</h3>
+    <p>Deze websites van taalkundigen gaan dieper in op taalvariatie. Open ze in een nieuw tabblad en zoek de antwoorden op de vragen hieronder.</p>
+    <div class="hunt">
+      <a href="https://taalverhalen.be/over-taalvariatie/" target="_blank" rel="noopener"><b>Taalvariatie in het Nederlands</b><small>taalverhalen.be/over-taalvariatie</small><span>Welke soorten variatie en welke niveaus noemt de site?</span></a>
+      <a href="https://taalverhalen.be/over-taalvariatie/atlas-nederlandse-standaardtaal/" target="_blank" rel="noopener"><b>Atlas van de Nederlandse standaardtaal</b><small>taalverhalen.be</small><span>Zoek een begrip op en vergelijk de regionale woorden.</span></a>
+      <a href="https://taalverhalen.be/over-taalvariatie/belgisch-nederlands/" target="_blank" rel="noopener"><b>Belgisch-Nederlands en tussentaal</b><small>taalverhalen.be</small><span>Wat is het verschil tussen tussentaal en Belgisch-Nederlands?</span></a>
+      <a href="https://neon.niederlandistik.fu-berlin.de/nl/nedling/langvar" target="_blank" rel="noopener"><b>Structuur en geschiedenis van het Nederlands</b><small>FU Berlin · taalvariatie</small><span>Welke vormen van variatie behandelt deze universiteit?</span></a>
+      <a href="https://neon.niederlandistik.fu-berlin.de/nl/nedling/langvar/overview/#variatie" target="_blank" rel="noopener"><b>Overzicht: variatie</b><small>FU Berlin · overzicht</small><span>Ontdek de dialectkaart en het onderdeel over straattaal.</span></a>
+    </div>
+  </div>
+  <div class="ex" data-ex="p2-web"></div>
+</section>
+
+<!-- ==================== PASKAMER 3 ==================== -->
+<section class="room" id="p3" data-title="Etnolect">
+  <div class="room-head">
+    <div>
+      <span class="badge">Paskamer 3 · lezen</span>
+      <h2>Twee talen in één stem</h2>
+      <p class="lead">Wat gebeurt er met het Nederlands van mensen die een andere moedertaal meebrengen? En met dat van hun kinderen en kleinkinderen?</p>
+    </div>
+    <div class="illu" id="illuP3" aria-hidden="true"></div>
+  </div>
+
+  <article class="reading">
+    <h3>Marokkaans-Nederlands: meer dan een accent</h3>
+    <p>Wie in Vlaanderen of Nederland opgroeit met Marokkaanse roots, laat in zijn Nederlands soms sporen van het Arabisch of het Berbers (Tamazight) horen: een woord, een klank, een intonatie. Taalkundigen noemen zo'n variëteit een <b>etnolect</b>: een vorm van een taal die ontstaat bij sprekers met een gemeenschappelijke etnische achtergrond. Andere voorbeelden zijn Turks-Nederlands en Indonesisch-Nederlands.</p>
+    <p>Toch gebruikt niet iedereen die sporen om dezelfde reden. Wie als volwassene naar hier verhuisde, de <b>eerste generatie</b>, leert het Nederlands als tweede taal. Elementen uit de moedertaal glippen er dan vanzelf in. Dat is een normaal onderdeel van het leren van een nieuwe taal.</p>
+    <p>Bij de kinderen en kleinkinderen die hier geboren zijn, ligt dat anders. Onderzoek toont dat zij het Nederlands even goed beheersen als leeftijdsgenoten zonder migratieachtergrond. Ze kiezen er soms bewust voor om een accent of een Arabisch woord te gebruiken, omdat het toont wie ze zijn en waar hun familie vandaan komt. Tijdens een mondeling examen of een sollicitatie schakelen ze moeiteloos over naar Standaardnederlands. Die wissel tussen taalvormen, aangepast aan de situatie, heet <b>registerwissel</b> of <i>code-switching</i>.</p>
+    <p>Een etnolect blijft bovendien niet binnen één groep. Jongeren zonder Marokkaanse roots nemen woorden als <i>wollah</i> of <i>ewa</i> over, omdat ze stoer, grappig of gewoon 'van de straat' klinken. Vanaf dan werkt het etnolect als <b>sociolect</b> of <b>straattaal</b>: het hoort niet langer bij een etnische groep, maar bij een groep jongeren. In steden als Antwerpen, Brussel en Gent hoor je dat dagelijks.</p>
+    <p class="src">Tekst geschreven voor deze app op basis van sociolinguïstisch onderzoek naar etnolecten.</p>
+  </article>
+
+  <div class="kern"><strong>Kern · etnolect → straattaal</strong>
+    Een <b>etnolect</b> ontstaat bij sprekers met een andere etnische achtergrond. Wanneer <b>autochtone</b> sprekers (mensen van wie de familie hier al generaties woont) kenmerken ervan overnemen, gaat het etnolect als <b>straattaal</b> werken. Wie straattaal spreekt, sluit aan bij de straat- en jongerencultuur.
+  </div>
+
+  <div class="ex" data-ex="p3-mc"></div>
+  <div class="ex" data-ex="p3-open"></div>
+
+  <div class="card tint-l">
+    <span class="ex-type">Speurtocht</span>
+    <h4>Meer weten over multi-etnische jongerentaal?</h4>
+    <div class="hunt">
+      <a href="https://neon.niederlandistik.fu-berlin.de/nl/nedling/langvar/overview/#variatie" target="_blank" rel="noopener"><b>FU Berlin · variatie</b><small>neon.niederlandistik.fu-berlin.de</small><span>Zoek het onderdeel over straattaal in de Lage Landen. Welke talen hebben invloed op straattaal?</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PASKAMER 4 ==================== -->
+<section class="room" id="p4" data-title="Citétaal">
+  <div class="room-head">
+    <div>
+      <span class="badge">Paskamer 4 · kijken</span>
+      <h2>Shtijl uit de mijn</h2>
+      <p class="lead">In de Limburgse mijnwijken groeide een eigen taal die vandaag bekend is tot ver buiten Genk: de citétaal, of kortweg 'Cités'.</p>
+    </div>
+    <div class="illu" id="illuP4" aria-hidden="true"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Van mijnwerkerswijk tot jongerentaal</h3>
+      <div class="timeline">
+        <div class="tl" style="--c:var(--ink-2)"><b>kort na 1900</b>In de Kempen wordt steenkool gevonden. In Genk verrijzen mijnen in Winterslag, Waterschei en Zwartberg.</div>
+        <div class="tl" style="--c:var(--coral)"><b>jaren 1920–1970</b>Mijnbedrijven halen gastarbeiders uit Italië, Spanje, Griekenland, Turkije, Marokko … en bouwen voor hen tuinwijken: de <b>cités</b>.</div>
+        <div class="tl" style="--c:var(--violet)"><b>in de cités</b>Iedereen heeft een andere moedertaal. Er groeit een gemeenschappelijke voertaal uit Nederlands, Limburgs dialect en de talen van de migranten.</div>
+        <div class="tl" style="--c:var(--sky)"><b>na de sluiting van de mijnen</b>De taal blijft leven en wordt een <b>jongerentaal</b>, ook bij jongeren zonder migratieachtergrond.</div>
+        <div class="tl" style="--c:var(--lime)"><b>2012–2016</b>Het woord 'shtijl' piekt door een populaire tv-reeks. Op sociale media duiken twee spellingen op (stijl/shtijl) en het woord verspreidt zich buiten Limburg.</div>
+      </div>
+    </div>
+    <div>
+      <div class="card tint-c">
+        <h3>Drie herkenningstekens</h3>
+        <p><span class="pill c">sh-klank</span> Een s voor een medeklinker klinkt als sh: <i>shtijl</i>, <i>shpelen</i>.</p>
+        <p><span class="pill v">vies = heel</span> 'Vies' wordt een versterker: <i>vies lekker</i>, <i>vies druk</i>.</p>
+        <p style="margin:0"><span class="pill l">de voor het</span> Ook onzijdige woorden krijgen 'de': <i>de huis</i>, <i>de meisje</i>. Taalkundigen spreken van <b>genusgeneralisatie</b>.</p>
+      </div>
+      <div class="card tint-s">
+        <h3>Taal is als een jas</h3>
+        <p style="margin:0">Een jas houdt je warm: hij is uit <b>noodzaak</b> ontstaan, zoals taal ontstond om te communiceren. Maar met de stijl van je jas toon je ook <b>wie je bent</b>. Zo werkt taal ook: je woorden en uitspraak vertellen iets over je groep, je leeftijd en je roots.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="kern"><strong>Kern · waarom verandert taal?</strong>
+    <b>1. Imitatie.</b> Jongeren nemen taal over van mensen die ze succesvol of stoer vinden, die een beetje uitdagend zijn.<br>
+    <b>2. Expressie.</b> Taal is niet alleen een middel om te communiceren, maar ook om jezelf te tonen: bij welke groep je hoort, hoe oud je bent, waar je vandaan komt.
+  </div>
+
+  <h3>Kijkopdracht</h3>
+  <div class="vids" id="vidsP4"></div>
+
+  <div class="ex" data-ex="p4-video"></div>
+  <div class="ex" data-ex="p4-gap"></div>
+  <div class="ex" data-ex="p4-sort"></div>
+  <div class="ex" data-ex="p4-match"></div>
+
+  <div class="card tint-l">
+    <span class="ex-type">Speurtocht</span>
+    <div class="hunt">
+      <a href="https://immaterieelerfgoed.be/nl/erfgoederen/genkse-citetaal" target="_blank" rel="noopener"><b>Genkse citétaal als erfgoed</b><small>immaterieelerfgoed.be</small><span>Waarom zien Genkenaren hun citétaal vandaag als erfgoed?</span></a>
+      <a href="https://taalverhalen.be/over-taalvariatie/dialect/" target="_blank" rel="noopener"><b>Dialect en dialectarchief</b><small>taalverhalen.be</small><span>Vergelijk: wat is het verschil tussen een dialect en citétaal?</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PASKAMER 5 ==================== -->
+<section class="room" id="p5" data-title="Straattaal">
+  <div class="room-head">
+    <div>
+      <span class="badge">Paskamer 5 · lezen</span>
+      <h2>Het Nederlands van morgen?</h2>
+      <p class="lead">Straattaalwoorden komen en gaan. Maar wat blijft er over wanneer de woorden verdwenen zijn?</p>
+    </div>
+    <div class="illu" id="illuP5" aria-hidden="true"></div>
+  </div>
+
+  <article class="reading">
+    <h3>Straattaal: meer dan een handvol coole woorden</h3>
+    <p>Wie aan straattaal denkt, denkt meestal aan opvallende woorden als <i>wollah</i>, <i>skeer</i> of <i>drerrie</i>. Die woorden trekken de aandacht, maar zijn ook vluchtig. De meeste verdwijnen na enkele jaren, en wie ouder wordt, laat ze meestal achter zich.</p>
+    <p><b>Woorden maken is bewust werk.</b> Straattaalsprekers lenen woorden uit het Engels, het Arabisch, het Sranantongo, het Papiaments … en kneden ze in klank of betekenis tot iets nieuws. Ook gewone Nederlandse woorden krijgen een nieuwe betekenis: <i>bezem</i> betekent dan 'weggaan'. Die woorden gebruiken jongeren onder elkaar, niet tegen hun ouders of leerkrachten. Zo trekken ze een duidelijke grens tussen 'wij' en 'zij'.</p>
+    <p><b>Grammatica verandert onbewust.</b> Andere kenmerken merken de sprekers zelf nauwelijks op. Ze zeggen <i>de meisje</i> in plaats van <i>het meisje</i>, of plakken een -e aan een bijvoeglijk naamwoord bij een het-woord: <i>een dure merk</i>, <i>een goeie merk</i>. Zulke patronen zitten dieper in je taalgevoel en verdwijnen niet zomaar wanneer je volwassen wordt.</p>
+    <p>Daarom denken taalkundigen dat straattaal op lange termijn vooral via de <b>grammatica</b> sporen nalaat. Wat nu nog vreemd in de oren klinkt, kan over enkele generaties gewoon Nederlands zijn.</p>
+    <p class="src">Tekst geschreven voor deze app op basis van taalkundig onderzoek naar straattaal en taalverandering.</p>
+  </article>
+
+  <div class="grid2">
+    <div class="kern" style="margin-top:0"><strong>Woordenschat</strong>Bewust gemaakt · snel weg · groepsmerk · 'wij' tegenover 'zij'</div>
+    <div class="kern" style="margin-top:0;border-left-color:var(--coral)"><strong style="color:var(--coral)">Grammatica</strong>Onbewust · blijft hangen · verspreidt zich · kan de standaardtaal veranderen</div>
+  </div>
+
+  <div class="ex" data-ex="p5-sort"></div>
+  <div class="ex" data-ex="p5-mc"></div>
+  <div class="ex" data-ex="p5-open"></div>
+</section>
+
+<!-- ==================== PASKAMER 6 ==================== -->
+<section class="room" id="p6" data-title="Woord van het jaar">
+  <div class="room-head">
+    <div>
+      <span class="badge">Paskamer 6 · actueel</span>
+      <h2>Faah, huss huss huss!</h2>
+      <p class="lead">Elk jaar kiezen Vlaamse kinderen en tieners hun woord van het jaar. De lijstjes tonen hoe snel jongerentaal verandert en waar de woorden vandaan komen.</p>
+    </div>
+    <div class="illu" id="illuP6" aria-hidden="true"></div>
+  </div>
+
+  <div class="winner">
+    <div style="background:var(--lime-soft)"><span class="pct">36%</span><span class="lbl">Kinderwoord van het jaar 2026 · Karrewiet</span><div class="w">faah</div><p style="margin:0">Een uitroep zonder vaste betekenis, voor pech, een tegenvaller of iets negatiefs. <i>"We hebben veel huiswerk, faah."</i></p></div>
+    <div style="background:var(--violet-soft)"><span class="pct">36%</span><span class="lbl">Tienerwoord van het jaar 2026 · nws.nws.nws</span><div class="w">huss huss huss</div><p style="margin:0">Bootst snel ademen of boksen na: je moet je haasten of doorgaan. <i>"Ik moet nog naar de bus lopen: huss huss huss."</i></p></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>215.000+</b><span>stemmen voor beide verkiezingen samen</span></div>
+    <div class="stat"><b>16e</b><span>editie van het Kinderwoord (Karrewiet)</span></div>
+    <div class="stat"><b>8e</b><span>editie van het Tienerwoord (nws.nws.nws)</span></div>
+    <div class="stat"><b>2019</b><span>eerste Tienerwoord: <i>yeet</i></span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Ook genomineerd in 2026</h3>
+      <p><b>Kinderen:</b> <span class="pill">bro</span><span class="pill">clock it</span><span class="pill">aura</span><span class="pill">tuff</span></p>
+      <p style="margin:0"><b>Tieners:</b> <span class="pill">lowkey</span><span class="pill">peak</span><span class="pill">wesh</span><span class="pill">erg of mnu?</span></p>
+    </div>
+    <div class="card">
+      <h3>Eerdere tienerwoorden</h3>
+      <div class="words-cloud" style="padding:0;justify-content:flex-start">
+        <span>yeet</span><span style="background:var(--lime)">simp</span><span>bestie</span><span style="background:var(--sky)">smash</span><span>heftig</span><span style="background:var(--pink)">noncha</span><span style="background:var(--lime)">6 7</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="kern"><strong>Kern · waarom wisselen jongerenwoorden zo snel?</strong>
+    Taalkundigen zeggen dat de precieze betekenis van zulke woorden vaak minder belangrijk is dan wat je ermee toont: dat je <b>mee bent</b> en bij de groep hoort. Jongerentaal is ook een manier om je <b>af te zetten tegen volwassenen</b>. Zodra ouders, leerkrachten of jongere kinderen een woord overnemen, verliest het zijn groepsfunctie en verzinnen tieners iets nieuws. <i>Noncha</i> was Tienerwoord en dook een jaar later op de shortlist van het Kinderwoord op.
+  </div>
+
+  <h3>Videowand</h3>
+  <div class="vids" id="vidsP6"></div>
+
+  <div class="ex" data-ex="p6-match"></div>
+  <div class="ex" data-ex="p6-sort"></div>
+  <div class="ex" data-ex="p6-mc"></div>
+  <div class="ex" data-ex="p6-video"></div>
+
+  <div class="card tint-l">
+    <span class="ex-type">Speurtocht</span>
+    <div class="hunt">
+      <a href="https://communicatie.vrt.be/faah-en-huss-huss-huss-verkozen-als-kinder-en-tienerwoord-van-2026" target="_blank" rel="noopener"><b>Faah en huss huss huss verkozen</b><small>communicatie.vrt.be</small><span>Welke woorden werden vroeger Kinderwoord? Welke herken je nog?</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PASKAMER 7 ==================== -->
+<section class="room" id="p7" data-title="Online tienertaal">
+  <div class="room-head">
+    <div>
+      <span class="badge">Paskamer 7 · onderzoek</span>
+      <h2>sgool, omggg & 😂😂😂</h2>
+      <p class="lead">Bestaat er zoiets als 'dé chattaal van jongeren'? Onderzoekers lazen honderdduizenden chatberichten van Vlaamse tieners en kwamen tot een verrassend antwoord.</p>
+    </div>
+    <div class="illu" id="illuP7" aria-hidden="true"></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>1000+</b><span>scholieren van 13 tot 20 jaar deden mee</span></div>
+    <div class="stat"><b>400.000+</b><span>chatberichten geschonken</span></div>
+    <div class="stat"><b>168</b><span>tieners vulden een anonieme enquête in</span></div>
+    <div class="stat"><b>2</b><span>leeftijdsgroepen: 13–16 en 17–20</span></div>
+  </div>
+
+  <article class="reading">
+    <h3>Geen 'dé' online jongerentaal</h3>
+    <p>WhatsApp, Instagram, Snapchat: chatten hoort bij het dagelijkse leven van jongeren. Hun schrijfstijl is herkenbaar: emoji, weinig hoofdletters, losse leestekens, veel afkortingen. Toch toont onderzoek dat er niet één online jongerentaal bestaat.</p>
+    <p>Meer dan duizend scholieren schonken hun chatberichten aan onderzoekers en vertelden ook hoe oud ze waren, welk gender ze hadden en welke studierichting ze volgden. Daaruit bleek dat <b>oudere tieners</b> (17–20) gemiddeld minder niet-standaardtalige kenmerken gebruiken dan <b>jongere tieners</b> (13–16).</p>
+    <p>Er waren ook verschillen naar <b>gender</b>, die lijken op wat taalkundigen al lang in gesproken taal zien. Jongens gebruikten gemiddeld meer 'klassieke' niet-standaardkenmerken, zoals regionale woorden en slang. Meisjes gebruikten gemiddeld meer expressieve, typisch online elementen, zoals emoji, extra leestekens en herhaalde letters. Dat zijn <b>tendensen</b>, geen regels: niet elke jongen of elk meisje schrijft zo.</p>
+    <p>In een enquête lieten de onderzoekers 168 tieners echte chatberichten beoordelen. De tieners konden vrij goed raden of een bericht van een jongen of een meisje kwam, en nog beter of de schrijver 13–16 of 17–20 was. Ze wisten bijvoorbeeld dat <i>sg</i> in plaats van <i>sch</i> (<i>sgool</i>) en een stortvloed aan emoji typisch zijn voor jonge tieners. Jongeren zijn zich dus erg bewust van taalvariatie en passen hun taal aan.</p>
+    <p class="src">Tekst geschreven voor deze app op basis van Vlaams onderzoek naar online tienertaal.</p>
+  </article>
+
+  <div class="ex" data-ex="p7-who"></div>
+  <div class="ex" data-ex="p7-mc"></div>
+  <div class="ex" data-ex="p7-open"></div>
+</section>
+
+<!-- ==================== PASKAMER 8 ==================== -->
+<section class="room" id="p8" data-title="Register op maat">
+  <div class="room-head">
+    <div>
+      <span class="badge">Paskamer 8 · toepassen</span>
+      <h2>Register op maat</h2>
+      <p class="lead">Je draagt geen joggingbroek naar een trouwfeest en geen maatpak naar de training. Met taal is het niet anders: het juiste register hangt af van de situatie.</p>
+    </div>
+    <div class="illu" id="illuP8" aria-hidden="true"></div>
+  </div>
+
+  <div class="card">
+    <h3>Wat bepaalt je register?</h3>
+    <p>Stel jezelf vier vragen: <span class="pill v">Tegen wie?</span><span class="pill c">Waarom?</span><span class="pill s">Via welk kanaal?</span><span class="pill l">Over wat?</span></p>
+    <div class="regscale">
+      <div><b>Vertrouwd</b>Thuis, met familie of goede vrienden. Thuistaal, dialect of tussentaal kunnen.</div>
+      <div><b>Informeel</b>Groepschat, sociale media, vrienden. Jongerentaal, emoji en afkortingen kunnen.</div>
+      <div><b>Formeel</b>Leerkracht, directie, werkgever, publiek. Standaardnederlands, u-vorm, volledige zinnen, beleefde aanspreking en afsluiting.</div>
+    </div>
+    <p style="margin:0">Wie vlot tussen registers kan wisselen, beheerst een taal echt goed. Jongerentaal spreken is dus geen probleem, zolang je weet <b>wanneer</b> het past.</p>
+  </div>
+
+  <div class="ex" data-ex="p8-match"></div>
+  <div class="ex" data-ex="p8-mc"></div>
+  <div class="ex" data-ex="p8-open"></div>
+
+  <div class="card tint-l">
+    <span class="ex-type">Speurtocht</span>
+    <div class="hunt">
+      <a href="https://taalverhalen.be/taaltips/" target="_blank" rel="noopener"><b>Taaltips en taaladvies</b><small>taalverhalen.be/taaltips</small><span>Zoek een tip die je helpt om je mail nog beter te maken.</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== KASSA ==================== -->
+<section class="room" id="kassa" data-title="Kassa">
+  <div class="room-head">
+    <div>
+      <span class="badge">Kassa · exit ticket</span>
+      <h2>Afrekenen aan de kassa</h2>
+      <p class="lead">Acht vragen over de kern van alle paskamers. Pas als je ze allemaal beantwoord hebt, krijg je je kassaticket.</p>
+    </div>
+    <div class="illu" id="illuKassa" aria-hidden="true"></div>
+  </div>
+  <div class="ex" data-ex="exit"></div>
+  <div class="ex" data-ex="exit-refl"></div>
+</section>
+
+<!-- ==================== AANKOOPBON ==================== -->
+<section class="room" id="bon" data-title="Aankoopbon">
+  <span class="badge">Je aankoopbon</span>
+  <h2>Je aankoopbon</h2>
+  <div class="card">
+    <div class="big-score">
+      <div class="ring" id="ring" style="--p:0"><span id="ringTxt">0%</span></div>
+      <div style="flex:1;min-width:240px">
+        <p style="margin:0 0 4px"><b>Naam:</b> <span id="bonName">–</span> · <b>Klas:</b> <span id="bonKlas">–</span></p>
+        <p style="margin:0 0 4px"><b>Datum:</b> <span id="bonDate"></span></p>
+        <p style="margin:0 0 10px"><b>Afgewerkt:</b> <span id="bonDone"></span></p>
+        <p id="bonMsg" style="margin:0;font-weight:700"></p>
+      </div>
+    </div>
+    <div class="ex-foot no-print">
+      <button class="btn primary" id="pdfBtn" type="button">⬇ Download als pdf</button>
+      <button class="btn" id="printBtn" type="button">🖨 Afdrukken</button>
+      <button class="btn ghost" id="resetBtn" type="button">Alles wissen</button>
+    </div>
+    <p class="warn no-print" id="bonWarn"></p>
+  </div>
+  <div class="card">
+    <h3>Scorelijst</h3>
+    <table class="score" id="scoreTable"></table>
+  </div>
+  <h3>Al je antwoorden</h3>
+  <div class="answers-print" id="answersList"></div>
+
+  <div class="card tint-v" style="margin-top:26px">
+    <h3>Bronnenrek</h3>
+    <div class="hunt">
+      <a href="https://neon.niederlandistik.fu-berlin.de/nl/nedling/langvar" target="_blank" rel="noopener"><b>Structuur en geschiedenis van het Nederlands</b><small>FU Berlin · taalvariatie</small></a>
+      <a href="https://neon.niederlandistik.fu-berlin.de/nl/nedling/langvar/overview/#variatie" target="_blank" rel="noopener"><b>Overzicht: variatie</b><small>FU Berlin · overzicht</small></a>
+      <a href="https://taalverhalen.be/over-taalvariatie/" target="_blank" rel="noopener"><b>Taalvariatie in het Nederlands</b><small>Webred Taal &amp; Doc · taalverhalen.be</small></a>
+      <a href="https://taalverhalen.be/over-taalvariatie/atlas-nederlandse-standaardtaal/" target="_blank" rel="noopener"><b>Atlas van de Nederlandse standaardtaal</b><small>taalverhalen.be</small></a>
+      <a href="https://immaterieelerfgoed.be/nl/erfgoederen/genkse-citetaal" target="_blank" rel="noopener"><b>Genkse citétaal</b><small>immaterieelerfgoed.be</small></a>
+      <a href="https://communicatie.vrt.be/faah-en-huss-huss-huss-verkozen-als-kinder-en-tienerwoord-van-2026" target="_blank" rel="noopener"><b>Kinder- en Tienerwoord 2026</b><small>VRT</small></a>
+    </div>
+  </div>
+</section>
+
+<div class="roomnav no-print" id="roomnav"></div>
+</main>
+
+<footer class="site">
+  <div class="wrap">Taalgarderobe · interactieve module taalvariatie · derde graad Nederlands. Illustraties: eigen ontwerp. Video's: YouTube, rechten bij de makers.</div>
+</footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Scorelijst">
+  <header><h3>🏷️ Scorelijst</h3><button class="tbtn" id="closeScores" type="button">Sluiten</button></header>
+  <div class="body" id="drawerBody"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   VIDEO-INSTELLINGEN (pas titels aan indien gewenst)
+   ========================================================= */
+const VIDEOS = {
+  genk1: {id:'rpyz5NVVXCI', title:'Dialect in Genk: Cités versus Oud-Genks'},
+  genk2: {id:'VtEUW2rkKkU', start:102, title:'Citétaal'},
+  woord: {id:'Wro8dmFPLVM', title:'Kinder- en Tienerwoord van het jaar'},
+  jt1:   {id:'bf1CeOjJP9A', title:'Jongerentaal · clip 1'},
+  jt2:   {id:'ma-xGGpFU9Y', title:'Jongerentaal · clip 2'},
+  jt3:   {id:'FQv0ciEpW-8', title:'Jongerentaal · clip 3'},
+  fluppe:{id:'fJdsPs7Ng2A', title:'Koning Fluppe · De Ideale Wereld'}
+};
+const VIDEO_GROUPS = { vidsP4:['genk1','genk2'], vidsP6:['woord','jt1','jt2','jt3','fluppe'] };
+
+/* =========================================================
+   STRUCTUUR
+   ========================================================= */
+const ROOMS = [
+  {id:'ingang', nr:'0', name:'Ingang', sub:'Start en doelen'},
+  {id:'p1', nr:'1', name:'Kraak de code', sub:'Sociolect en straattaal in een chat'},
+  {id:'p2', nr:'2', name:'De vier rekken', sub:'Soorten taalvariatie en begrippen'},
+  {id:'p3', nr:'3', name:'Etnolect', sub:'Marokkaans-Nederlands en registerwissel'},
+  {id:'p4', nr:'4', name:'Citétaal', sub:'Shtijl uit de Limburgse mijnen'},
+  {id:'p5', nr:'5', name:'Straattaal', sub:'Hoe straattaal het Nederlands verandert'},
+  {id:'p6', nr:'6', name:'Woord van het jaar', sub:'Kinder- en tienerwoorden'},
+  {id:'p7', nr:'7', name:'Online tienertaal', sub:'Chatten volgens leeftijd en gender'},
+  {id:'p8', nr:'8', name:'Register op maat', sub:'De juiste taal voor de situatie'},
+  {id:'kassa', nr:'€', name:'Kassa', sub:'Exit ticket'},
+  {id:'bon', nr:'✓', name:'Aankoopbon', sub:'Score en pdf'}
+];
+
+/* =========================================================
+   OEFENINGEN
+   ========================================================= */
+const EX = [
+/* ---------- P1 ---------- */
+{id:'p1-hot', room:'p1', type:'hotspot', title:'Duid de straattaal aan', kind:'Aanklikken',
+ instr:'Klik op alle woorden die typisch zijn voor jongeren- of straattaal (geen gewone Nederlandse woorden). Klik nog eens om een keuze ongedaan te maken.',
+ chat:[
+  {who:'Yassin', t:'Ewa drerries, wie gaat er zaterdag mee naar de osso van Lotte? 🎉'},
+  {who:'Lotte', me:true, t:'Kom allemaal, het wordt lit, wollah 😂'},
+  {who:'Bram', t:'Ik kan niet mee mattie, ik ben skeer … geen doekoe meer na die sneakers'},
+  {who:'Yassin', t:'Broer, je moest ook niet zo flexen met die nieuwe kicks 😅'},
+  {who:'Bram', t:'Ja ja. En nu thuis fittie omdat ik om tien uur binnen moest zijn'},
+  {who:'Lotte', me:true, t:'Tantoe jammer! Ik bezem ook om elf uur, morgen match 🏀'}
+ ],
+ targets:['ewa','drerries','osso','lit','wollah','mattie','skeer','doekoe','broer','flexen','kicks','fittie','tantoe','bezem'],
+ gloss:[
+  ['ewa','hé, hallo (uit het Marokkaans-Arabisch)'],['drerrie(s)','vriend(en), maat (uit het Marokkaans-Arabisch)'],
+  ['osso','huis (uit het Sranantongo)'],['lit','geweldig, top (uit het Engels)'],['wollah','echt waar, ik zweer het (uit het Arabisch)'],
+  ['mattie','vriend, maat (uit het Sranantongo)'],['skeer','blut, zonder geld'],['doekoe','geld'],['broer','aanspreking voor een vriend'],
+  ['flexen','opscheppen (uit het Engels)'],['kicks','sneakers (uit het Engels)'],['fittie','ruzie, gevecht'],
+  ['tantoe','heel erg (uit het Papiaments)'],['bezem(en)','weggaan (bestaand woord, nieuwe betekenis)']
+ ]},
+{id:'p1-open', room:'p1', type:'open', title:'Voor wie is dit gesprek?', kind:'Open vragen',
+ prompts:[
+  {q:'Voor welk publiek is dit gesprek bedoeld? Waaraan zie je dat? Noem minstens twee kenmerken.',
+   model:'Het gesprek is bedoeld voor leeftijdsgenoten, vrienden die dezelfde jongerentaal spreken. Je ziet dat aan de straattaalwoorden (ewa, wollah, skeer), de Engelse woorden (lit, kicks, flexen), de emoji en de losse chatstijl zonder volledige zinnen. Buitenstaanders, zoals ouders, begrijpen niet alles, en dat is net de bedoeling.'},
+  {q:'Wat doet deze taalkeuze met de sfeer en met de band tussen de vrienden? Hoe zou hetzelfde gesprek in de standaardtaal klinken?',
+   model:'De taalkeuze maakt het gesprek levendig, grappig en vertrouwd. De vrienden tonen dat ze bij dezelfde groep horen. In de standaardtaal zou het afstandelijker en minder echt klinken. Rappers gebruiken straattaal om dezelfde reden: het klinkt authentiek en spreekt hun publiek rechtstreeks aan, maar het sluit ook mensen uit die de woorden niet kennen.'}
+ ]},
+
+/* ---------- P2 ---------- */
+{id:'p2-sort', room:'p2', type:'sort', title:'Hang elk voorbeeld aan het juiste rek', kind:'Sorteren',
+ instr:'Tik op een voorbeeld en daarna op het rek waar het hoort (of sleep het). Tik op een opgehangen voorbeeld om het terug te nemen.',
+ bins:['📍 Geografisch','👥 Sociaal','🎭 Situationeel','⏳ Historisch'], cols:4,
+ items:[
+  ['Een West-Vlaming zegt "kozijn" als hij zijn neef bedoelt.',0],
+  ['Een Antwerpenaar zegt "ne schone frak" voor "een mooie jas".',0],
+  ['Een Limburger praat met een zangerige toon.',0],
+  ['Een verpleegkundige spreekt over "een infuus prikken" en "de parameters".',1],
+  ['Jongeren zeggen "lowkey" in plaats van "eigenlijk".',1],
+  ['Een advocaat gebruikt woorden als "dagvaarding" en "verweer".',1],
+  ['Je schrijft "Geachte heer" in een sollicitatiebrief, maar "yo" in de groepschat.',2],
+  ['Tegen de directeur zeg je "u", tegen je zus "jij".',2],
+  ['Bij je mondeling examen spreek je Standaardnederlands, thuis tussentaal.',2],
+  ['In de middeleeuwen schreef men "ic" voor "ik".',3],
+  ['Je grootouders zeiden nog "telegram", jij zegt "appen".',3],
+  ['Vroeger schreef men "mensch" en "visch".',3]
+ ]},
+{id:'p2-gap', room:'p2', type:'gap', title:'Begrippen op maat', kind:'Invuloefening',
+ instr:'Vul de ontbrekende begrippen in. Gebruik de woordenbank; twee woorden blijven over.',
+ bank:['taalvariëteit','standaardtaal','dialect','tussentaal','sociolect','register','etnolect','jargon'],
+ text:'Een {{taalvariëteit|variëteit|taalvariant}} is een vorm van een taal die bij een bepaalde groep, streek of situatie hoort. De vorm die in het hele taalgebied als norm geldt, in woordenboeken staat en op school gebruikt wordt, noemen we de {{standaardtaal}}. Een {{dialect}} hoort bij een kleine streek, een dorp of een stad. In Vlaanderen spreken veel mensen een informele omgangstaal die tussen dialect en standaardtaal in zit: de {{tussentaal}}. Taal die bij een sociale groep hoort, zoals jongeren of een beroepsgroep, heet een {{sociolect}}. Hoe formeel of informeel je taal is, hangt af van het {{register}} dat je kiest.'},
+{id:'p2-web', room:'p2', type:'open', title:'Speurtocht op het web', kind:'Webopdracht',
+ prompts:[
+  {q:'taalverhalen.be/over-taalvariatie: welke drie soorten taalvariatie noemt de site? En op welke drie niveaus kan taal variëren?',
+   model:'De site noemt geografische variatie (dialecten, regiolecten, regionaal taalgebruik), historische variatie (Oud-, Middel- en Nieuwnederlands) en sociale variatie (vaktalen, groepstalen, jongerentaal). Taal varieert in woordenschat, grammatica en uitspraak.'},
+  {q:'Atlas van de Nederlandse standaardtaal: kies een begrip en noteer twee woorden die in verschillende regio\'s voor dat begrip gebruikt worden. Waar hoor je ze?',
+   model:'Je antwoord noemt één begrip met minstens twee regionale varianten en de streek waar elke variant voorkomt, bijvoorbeeld een woord dat in België anders klinkt dan in Nederland.'},
+  {q:'FU Berlin: noem twee onderwerpen over taalvariatie die de site behandelt. Welk onderwerp vind jij het boeiendst en waarom?',
+   model:'De site behandelt onder meer de verschillen tussen het Nederlands in Nederland en in Vlaanderen, de dialecten (met een dialectkaart), het Fries en mengtalen zoals het Stadsfries, en multi-etnische jongerentaal of straattaal. Je kiest er één en motiveert je keuze.'}
+ ]},
+
+/* ---------- P3 ---------- */
+{id:'p3-mc', room:'p3', type:'mc', title:'Leestest: twee talen in één stem', kind:'Meerkeuze',
+ questions:[
+  {q:'Wat is een etnolect?', opts:['Een dialect uit een grote stad.','Een vorm van een taal die ontstaat bij sprekers met een gemeenschappelijke etnische achtergrond.','Een vreemde taal die migranten thuis spreken.','De vaktaal van tolken en vertalers.'], a:1,
+   why:'Een etnolect is een variëteit van het Nederlands (geen vreemde taal) die ontstaat bij sprekers met dezelfde etnische achtergrond.'},
+  {q:'Waarom hoor je bij de eerste generatie vaak Arabische of Berberse elementen in het Nederlands?', opts:['Omdat ze hun identiteit willen benadrukken.','Omdat het in de mode is.','Omdat ze het Nederlands als tweede taal leren.','Omdat ze geen Nederlands willen spreken.'], a:2,
+   why:'Bij de eerste generatie gaat het om tweedetaalverwerving: elementen uit de moedertaal glippen er vanzelf in.'},
+  {q:'Wat toont het onderzoek over de tweede en derde generatie?', opts:['Ze beheersen het Nederlands minder goed dan hun ouders.','Ze beheersen het Nederlands goed en kiezen soms bewust voor etnolectkenmerken.','Ze spreken uitsluitend Arabisch of Berbers.','Ze gebruiken nooit meer kenmerken van het etnolect.'], a:1,
+   why:'De latere generaties spreken vlot Nederlands. Het etnolect is voor hen een stijl die ze bewust inzetten.'},
+  {q:'Wanneer gaat een etnolect als straattaal werken?', opts:['Wanneer het in een woordenboek komt.','Wanneer ouderen het beginnen te gebruiken.','Wanneer jongeren zonder die etnische achtergrond de kenmerken overnemen.','Wanneer de sprekers verhuizen naar het platteland.'], a:2,
+   why:'Wanneer autochtone jongeren de kenmerken overnemen, hoort de taal bij een jongerengroep en niet meer bij één etnische groep.'},
+  {q:'Welke situatie is een voorbeeld van registerwissel?', opts:['Samira zegt "wollah" tegen haar vrienden, maar spreekt Standaardnederlands tijdens haar mondeling examen.','Tom leert Spaans op school.','Een journalist leest het nieuws voor.','Een leerling vergeet een woord.'], a:0,
+   why:'Registerwissel betekent dat je je taal bewust aanpast aan de situatie en de gesprekspartner.'}
+ ]},
+{id:'p3-open', room:'p3', type:'open', title:'Van register wisselen', kind:'Open vraag',
+ prompts:[
+  {q:'Leg in je eigen woorden uit wat deze zin betekent: "Ze kunnen van register wisselen afhankelijk van de context." Geef een voorbeeld, gerust uit je eigen leven (thuistaal, dialect, jongerentaal …).',
+   model:'Sprekers kiezen zelf hoeveel kenmerken van hun etnolect of groepstaal ze gebruiken, afhankelijk van met wie ze praten en waar. Zo tonen ze hun identiteit meer of minder sterk. Voorbeeld: op straat of in de groepschat gebruikt iemand woorden als "wollah" en "ewa", maar in een sollicitatiegesprek of tegen een leerkracht spreekt hij Standaardnederlands. Ook iemand die thuis dialect spreekt en op school standaardtaal, wisselt van register.'}
+ ]},
+
+/* ---------- P4 ---------- */
+{id:'p4-video', room:'p4', type:'open', title:'Kijkvragen bij de video\'s', kind:'Kijkopdracht',
+ prompts:[
+  {q:'Video "Cités versus Oud-Genks": welke twee taalvormen uit Genk worden vergeleken? Wie spreekt welke taalvorm en wat is een opvallend verschil?',
+   model:'Je vergelijkt het traditionele dialect van de oorspronkelijke Genkenaren (Oud-Genks, vooral bij ouderen) met de citétaal uit de vroegere mijnwijken (vooral bij jongeren, met en zonder migratieachtergrond). Je noemt minstens één verschil in woorden of uitspraak dat je hoort in de video.'},
+  {q:'Video "Citétaal": hoe is citétaal ontstaan en welke kenmerken hoor je? Noteer er minstens twee.',
+   model:'Citétaal ontstond in de mijnwijken (cités), waar gastarbeiders met verschillende moedertalen een gemeenschappelijke voertaal nodig hadden. Kenmerken zijn bijvoorbeeld de sh-klank (shtijl), "vies" als versterker (vies goed) en "de" bij onzijdige woorden (de huis), plus woorden uit andere talen.'},
+  {q:'Waarom is citétaal voor de sprekers meer dan een manier om te communiceren? Gebruik de vergelijking met een jas.',
+   model:'Citétaal toont waar je vandaan komt en bij welke groep je hoort: het is een stuk identiteit en trots, zoals een jas waarmee je je eigen stijl laat zien. Ze is ontstaan uit noodzaak (communiceren in de mijnwijk), net zoals een jas je warm houdt, maar vandaag dragen jongeren ze ook om te tonen wie ze zijn.'}
+ ]},
+{id:'p4-gap', room:'p4', type:'gap', title:'De geschiedenis van citétaal', kind:'Invuloefening',
+ instr:'Vul de tijdlijn aan met woorden uit de woordenbank. Twee woorden blijven over.',
+ bank:['steenkool','cités','gastarbeiders','voertaal','jongerentaal','tv-reeks','ijzererts','standaardtaal'],
+ text:'Kort na 1900 vond men in Limburg {{steenkool}}. De mijnbedrijven bouwden voor hun arbeiders aparte tuinwijken: de {{cités|cites|cite|cité}}. Daar woonden {{gastarbeiders|gastarbeider|migranten}} uit onder meer Italië, Spanje, Griekenland, Turkije en Marokko naast elkaar. Omdat ze elk een andere moedertaal hadden, hadden ze een gemeenschappelijke {{voertaal}} nodig. Na de sluiting van de mijnen bleef de taal leven: vandaag is citétaal vooral een {{jongerentaal}}. Het woord "shtijl" werd tussen 2012 en 2016 extra populair dankzij een {{tv-reeks|tvreeks|tv reeks|televisiereeks|reeks|serie}}.'},
+{id:'p4-sort', room:'p4', type:'sort', title:'Herken het citékenmerk', kind:'Sorteren',
+ instr:'Welk kenmerk van citétaal zit in elke zin?',
+ bins:['sh-klank','"vies" als versterker','"de" bij het-woord'], cols:3,
+ items:[
+  ['Die jas heeft echt shtijl.',0],['Kom, we gaan shpelen!',0],
+  ['Die frieten zijn vies lekker.',1],['Het was vies druk in de bus.',1],
+  ['De meisje van hiernaast is mijn nicht.',2],['Ik heb de boek al uit.',2]
+ ]},
+{id:'p4-match', room:'p4', type:'match', title:'Taal is als een jas', kind:'Koppelen',
+ instr:'Koppel elke uitspraak over een jas aan de juiste uitspraak over taal.',
+ pairs:[
+  ['Een jas houdt je warm.','Taal laat je communiceren: ze ontstond uit noodzaak.'],
+  ['Je kiest een jas die bij je stijl past.','Je kiest woorden die tonen bij welke groep je hoort.'],
+  ['Naar een trouwfeest trek je een andere jas aan.','Je past je register aan de situatie aan.'],
+  ['Een jas die iedereen draagt, raakt uit de mode.','Zodra volwassenen een jongerenwoord overnemen, zoeken jongeren een nieuw woord.']
+ ]},
+
+/* ---------- P5 ---------- */
+{id:'p5-sort', room:'p5', type:'sort', title:'Bewust spel of sluipende grammatica?', kind:'Sorteren',
+ instr:'Gaat het om een bewust gemaakt straattaalwoord of om een onbewuste grammaticale verandering?',
+ bins:['Bewuste woordcreatie','Onbewuste grammatica'], cols:2,
+ items:[
+  ['Ewa drerrie, alles goed?',0],['Ik ben skeer tot volgende week.',0],['Wollah, ik heb het niet gedaan!',0],['Kom, we bezemen, de bus komt eraan.',0],
+  ['Dat is een mooie huis.',1],['De meisje uit mijn klas is jarig.',1],['Hij heeft een dure merk gekocht.',1],['Ik zoek de boek van Nederlands.',1]
+ ]},
+{id:'p5-mc', room:'p5', type:'mc', title:'Leestest: het Nederlands van morgen', kind:'Meerkeuze',
+ questions:[
+  {q:'Welke kenmerken van straattaal hebben volgens de tekst de grootste kans om het Nederlands blijvend te veranderen?', opts:['De leenwoorden uit het Engels.','De grammaticale patronen, zoals "de meisje" of "een dure merk".','De scheldwoorden.','De emoji.'], a:1,
+   why:'Woorden zijn vluchtig, maar grammaticale patronen zitten onbewust in je taalgevoel en blijven hangen.'},
+  {q:'Waarom gebruiken jongeren straattaalwoorden meestal niet tegen hun ouders?', opts:['Omdat hun ouders de woorden verboden hebben.','Omdat de woorden te moeilijk zijn.','Omdat ze zich als groep willen onderscheiden van volwassenen.','Omdat ze de woorden vergeten zijn.'], a:2,
+   why:'De woorden trekken een grens tussen "wij" en "zij". Dat toont dat taal meer is dan een boodschap overbrengen.'},
+  {q:'Hoe maken straattaalsprekers nieuwe woorden?', opts:['Ze lenen woorden uit andere talen en passen klank of betekenis aan.','Ze zoeken ze op in een woordenboek.','Ze laten ze uitvinden door taalkundigen.','Ze gebruiken alleen afkortingen.'], a:0,
+   why:'Ze eigenen zich woorden uit het Nederlands en andere talen toe en veranderen er de uitspraak of betekenis van (bv. "bezem" = weggaan).'},
+  {q:'Welke uitspraak klopt volgens de tekst?', opts:['Straattaalwoorden blijven een leven lang in gebruik.','Typische straattaalwoorden hebben meestal een korte levensduur.','Straattaal heeft geen invloed op het Nederlands.','Alleen jongeren met een migratieachtergrond spreken straattaal.'], a:1,
+   why:'Wie ouder wordt, laat de typische woorden achter zich. De grammatica blijft wel vaker hangen.'}
+ ]},
+{id:'p5-open', room:'p5', type:'open', title:'Van variatie naar verandering', kind:'Open vraag',
+ prompts:[
+  {q:'Hoe komt het dat sommige vormen van taalvariatie op lange termijn tot taalverandering leiden? Gebruik een voorbeeld uit de tekst.',
+   model:'Sommige patronen, vooral grammaticale zoals het woordgeslacht ("de meisje") of de buiging van het bijvoeglijk naamwoord ("een dure merk"), worden onbewust gebruikt. Ze blijven ook hangen wanneer de sprekers ouder worden en verspreiden zich buiten de oorspronkelijke groep. Zo kunnen ze op termijn in de standaardtaal terechtkomen. Losse woorden verdwijnen meestal sneller.'}
+ ]},
+
+/* ---------- P6 ---------- */
+{id:'p6-match', room:'p6', type:'match', title:'Wat betekent het?', kind:'Koppelen',
+ instr:'Koppel elk kinder- of tienerwoord aan de juiste betekenis.',
+ pairs:[
+  ['faah','uitroep bij pech of iets negatiefs'],
+  ['huss huss huss','opschieten, doorgaan (nabootsing van snel ademen)'],
+  ['lowkey','eigenlijk, stiekem, toch wel'],
+  ['peak','geweldig, het absolute hoogtepunt'],
+  ['wesh','uitroep van verbazing of nadruk (letterlijk "wat?")'],
+  ['clock it','wauw, dat is mooi, jij ziet er goed uit'],
+  ['tuff','stoer, indrukwekkend (van het Engelse "tough")'],
+  ['noncha','afkorting van "nonchalant": relaxed, onverschillig']
+ ]},
+{id:'p6-sort', room:'p6', type:'sort', title:'Waar komt het woord vandaan?', kind:'Sorteren',
+ instr:'Jongerentaal haalt haar woorden uit veel bronnen. Hang elk woord bij de juiste herkomst.',
+ bins:['Engels','Arabisch','Klank of uitroep','Afkorting'], cols:4,
+ items:[['lowkey',0],['peak',0],['tuff',0],['clock it',0],['wesh',1],['ewa',1],['wollah',1],['faah',2],['huss huss huss',2],['noncha',3],['mnu',3]]},
+{id:'p6-mc', room:'p6', type:'mc', title:'Woorden van het jaar', kind:'Meerkeuze',
+ questions:[
+  {q:'Wie organiseert de verkiezing van het Tienerwoord van het jaar?', opts:['De Nederlandse Taalunie','nws.nws.nws, het tienerkanaal van VRT NWS','Van Dale','Het ministerie van Onderwijs'], a:1,
+   why:'Het Tienerwoord is een verkiezing van nws.nws.nws. Het Kinderwoord wordt georganiseerd door Karrewiet.'},
+  {q:'"Noncha" was Tienerwoord van het jaar en stond een jaar later op de shortlist van het Kinderwoord. Wat toont dat?', opts:['Dat kinderen geen eigen woorden hebben.','Dat woorden doorschuiven naar jongere kinderen, waarna tieners iets nieuws zoeken.','Dat het woord fout gespeld was.','Dat volwassenen het woord bedacht hebben.'], a:1,
+   why:'Wanneer een woord bij een andere groep terechtkomt, verliest het zijn functie als groepsmerk voor tieners.'},
+  {q:'Waar draait jongerentaal volgens taalkundigen vooral om?', opts:['Om zo kort mogelijk te communiceren.','Om fouten tegen de standaardtaal te maken.','Om te tonen dat je bij de groep hoort en je af te zetten tegen volwassenen.','Om Engels te leren.'], a:2,
+   why:'De precieze betekenis is vaak bijzaak: het gaat erom dat je toont dat je mee bent.'}
+ ]},
+{id:'p6-video', room:'p6', type:'open', title:'Kijkvragen bij de videowand', kind:'Kijkopdracht',
+ prompts:[
+  {q:'Kies een van de jongerentaalclips. Noteer drie woorden of uitdrukkingen die je hoort en leg uit wat ze betekenen.',
+   model:'Je noemt drie concrete woorden of uitdrukkingen uit de gekozen clip met een correcte omschrijving van hun betekenis, bijvoorbeeld zoals in de koppeloefening.'},
+  {q:'Wie gebruikt die woorden en tegen wie? Waarom kiest de spreker voor die woorden (identiteit, groep, humor, afzetten tegen volwassenen …)?',
+   model:'Je beschrijft de spreker en de ontvanger (bv. jongeren onder elkaar) en legt een functie uit: tonen dat je bij de groep hoort, je onderscheiden van volwassenen, grappig of stoer overkomen.'},
+  {q:'Koning Fluppe: waarom werkt het grappig wanneer een volwassene, zoals een politicus, jongerentaal gebruikt? Wat zegt dat over wie jongerentaal "mag" gebruiken?',
+   model:'Het is grappig omdat het register niet past bij de spreker en de situatie (een koning of politicus hoort formele taal te spreken). Jongerentaal is een groepsmerk van jongeren: wanneer volwassenen haar gebruiken, klinkt dat geforceerd of "cringe", en verliest ze voor jongeren haar waarde.'}
+ ]},
+
+/* ---------- P7 ---------- */
+{id:'p7-who', room:'p7', type:'mc', compact:true, title:'Raad de afzender', kind:'Spel',
+ instr:'Lees elk chatbericht. Is de schrijver eerder 13–16 of 17–20 jaar? Let op spelling, emoji en standaardtaal.',
+ questions:[
+  {q:'"sgool was zo saai vandaag 😩😩😩😂😂"', opts:['13–16 jaar','17–20 jaar'], a:0, why:'"sg" voor "sch" en een reeks emoji zijn typisch voor jonge tieners.'},
+  {q:'"Kan iemand de notities van fysica doorsturen? Morgen toets."', opts:['13–16 jaar','17–20 jaar'], a:1, why:'Volledige zinnen, standaardspelling en geen emoji: eerder een oudere scholier.'},
+  {q:'"omg ik ben zo blijjjj!!!! 💖💖✨"', opts:['13–16 jaar','17–20 jaar'], a:0, why:'Letterherhaling, extra leestekens en veel emoji wijzen eerder op een jongere tiener.'},
+  {q:'"Ok, ik ben er om 19u. Neem jij de drank mee?"', opts:['13–16 jaar','17–20 jaar'], a:1, why:'Weinig niet-standaardtalige kenmerken: eerder 17–20.'},
+  {q:'"kweet ni wa ik moe doen me da huiswerk sgrijven 😭😭"', opts:['13–16 jaar','17–20 jaar'], a:0, why:'Spreektalige spelling, "sg" en emoji: typisch voor jonge tieners.'},
+  {q:'"Top, merci! Tot zaterdag."', opts:['13–16 jaar','17–20 jaar'], a:1, why:'Kort, correct en zonder opvallende kenmerken: eerder een oudere tiener.'}
+ ]},
+{id:'p7-mc', room:'p7', type:'mc', title:'Leestest: online tienertaal', kind:'Meerkeuze',
+ questions:[
+  {q:'Welke groep gebruikt volgens het onderzoek gemiddeld minder niet-standaardtalige kenmerken in chats?', opts:['Tieners van 13 tot 16 jaar','Tieners van 17 tot 20 jaar','Er is geen verschil','Alleen leerlingen uit één studierichting'], a:1,
+   why:'Oudere scholieren schreven gemiddeld meer volgens de standaardtaal.'},
+  {q:'Welke tendens zagen de onderzoekers bij meisjes?', opts:['Meer regionale woorden en slang','Meer expressieve elementen zoals emoji en extra leestekens','Meer formele aansprekingen','Minder berichten'], a:1,
+   why:'Meisjes gebruikten gemiddeld meer expressieve, typisch online elementen. Jongens gebruikten gemiddeld meer regionale woorden en slang. Het gaat om tendensen, niet om regels.'},
+  {q:'Waarom kun je niet spreken van "dé online jongerentaal"?', opts:['Omdat jongeren niet chatten.','Omdat er veel varianten zijn naargelang leeftijd, gender en situatie, en die varianten snel veranderen.','Omdat alle jongeren dezelfde emoji gebruiken.','Omdat volwassenen meer chatten dan jongeren.'], a:1,
+   why:'"Online jongerentaal" is een verzamelnaam voor veel verschillende variëteiten.'}
+ ]},
+{id:'p7-open', room:'p7', type:'open', title:'Bewust van variatie', kind:'Open vraag',
+ prompts:[
+  {q:'Hoe toont het onderzoek dat jongeren zich bewust zijn van taalvariatie? Welk gevolg heeft dat voor hun eigen taalgebruik?',
+   model:'In de enquête konden tieners op basis van een chatbericht goed inschatten of de schrijver een jongen of een meisje was, en nog beter hoe oud die was. Ze weten ook welke kenmerken niet-standaardtalig zijn (zoals "sg" voor "sch"). Daardoor kunnen ze hun taal bewust aanpassen aan de situatie en het juiste register kiezen: anders in de groepschat dan in een mail aan een leerkracht.'}
+ ]},
+
+/* ---------- P8 ---------- */
+{id:'p8-match', room:'p8', type:'match', title:'Welk register past?', kind:'Koppelen',
+ instr:'Kies voor elke situatie het best passende register.', fixedOptions:true,
+ pairs:[
+  ['Groepschat met je teamgenoten','Informeel: jongerentaal en emoji kunnen'],
+  ['Mail aan de directeur om je afwezigheid te wettigen','Formeel: Standaardnederlands, u-vorm'],
+  ['Mondeling examen Nederlands','Formeel: Standaardnederlands, u-vorm'],
+  ['Babbelen met je grootmoeder aan tafel','Vertrouwd: thuistaal, dialect of tussentaal'],
+  ['Sollicitatiegesprek voor een vakantiejob','Formeel: Standaardnederlands, u-vorm'],
+  ['Een Instagramstory voor je volgers','Informeel: jongerentaal en emoji kunnen']
+ ]},
+{id:'p8-mc', room:'p8', type:'mc', title:'Kies de zin die past', kind:'Meerkeuze',
+ questions:[
+  {q:'Je mailt je leerkracht om uitstel te vragen.', opts:['"Yo meneer, kan da later? 😅"','"Beste meneer Peeters, zou ik de taak twee dagen later mogen indienen? Ik was gisteren ziek."','"Hey, taak komt later, sorry!!"'], a:1,
+   why:'Een beleefde aanspreking, de vraag in een volledige zin en een reden: formeel register.'},
+  {q:'Je begint aan je spreekbeurt in de klas.', opts:['"Ewa gasten, luister es."','"Allee, ik ga hier iets vertellen over da cité-gedoe."','"Goedemorgen allemaal. Vandaag vertel ik jullie over citétaal."'], a:2,
+   why:'Een spreekbeurt vraagt Standaardnederlands en een duidelijke inleiding.'},
+  {q:'Je laat je vrienden weten dat je naar het feestje komt.', opts:['"Geachte vrienden, hierbij bevestig ik mijn aanwezigheid."','"Ben erbij om 8u! 🎉"','"Met vriendelijke groeten, Bram."'], a:1,
+   why:'In de groepschat is een formeel register net misplaatst: het klinkt afstandelijk of ironisch.'}
+ ]},
+{id:'p8-open', room:'p8', type:'open', title:'Van chat naar mail', kind:'Schrijfopdracht',
+ prompts:[
+  {q:'Herschrijf dit bericht tot een korte, correcte mail aan je leerkracht Nederlands (mevrouw Janssens):\n"yo mevr, kweet ni goe wa we moete doen vr da taak 😅 kunde gij da nog es uitlegge? thx"',
+   checklist:['een gepaste aanspreking (Beste mevrouw Janssens,)','Standaardnederlands en correcte spelling','volledige zinnen en een duidelijke vraag','de u-vorm','een beleefde afsluiting en je naam','geen emoji of afkortingen'],
+   model:'Beste mevrouw Janssens,\n\nIk begrijp de opdracht voor de taak over taalvariatie nog niet helemaal. Zou u nog eens kunnen uitleggen wat we precies moeten doen? Alvast bedankt.\n\nMet vriendelijke groeten\nNaam, klas'}
+ ]},
+
+/* ---------- KASSA ---------- */
+{id:'exit', room:'kassa', type:'mc', receipt:true, title:'Exit ticket', kind:'Exit ticket',
+ instr:'Beantwoord alle vragen en klik op Controleer. Je krijgt meteen je kassaticket.',
+ questions:[
+  {q:'Wat is een sociolect?', opts:['De taal van een bepaalde streek.','De taal die bij een sociale groep hoort, bv. jongeren of een beroepsgroep.','De officiële taal van een land.','Een oude vorm van het Nederlands.'], a:1, why:'Leeftijd, gender, klasse, beroep, etniciteit of subcultuur bepalen de groep.'},
+  {q:'Welke uitspraak over etnolecten klopt?', opts:['Alleen de eerste generatie migranten spreekt een etnolect.','Latere generaties gebruiken etnolectkenmerken soms bewust om hun identiteit te tonen.','Een etnolect is een vreemde taal.','Etnolecten verdwijnen altijd na één generatie.'], a:1, why:'Voor latere generaties wordt het etnolect een stijl die ze bewust inzetten.'},
+  {q:'Hoe is citétaal ontstaan?', opts:['Op het internet, bij gamers.','In de Limburgse mijnwijken, waar gastarbeiders een gemeenschappelijke voertaal nodig hadden.','In de Brusselse administratie.','In het Antwerpse havenmilieu.'], a:1, why:'De cités waren de wijken van de mijnwerkers in Limburg.'},
+  {q:'Welke kenmerken van straattaal veranderen het Nederlands waarschijnlijk het langst?', opts:['Opvallende leenwoorden','Grammaticale patronen zoals "de meisje"','Emoji','Scheldwoorden'], a:1, why:'Grammaticale patronen zijn onbewust en blijven hangen.'},
+  {q:'"Taal is als een jas." Wat wordt daarmee bedoeld?', opts:['Taal is duur.','Taal dient om te communiceren én om te tonen wie je bent.','Taal verandert nooit.','Je kunt maar één taal tegelijk spreken.'], a:1, why:'Een jas houdt je warm (functie) en toont je stijl (identiteit).'},
+  {q:'Waarom verdwijnen jongerenwoorden vaak snel?', opts:['Omdat ze verboden worden.','Omdat ze hun groepsfunctie verliezen zodra volwassenen of jongere kinderen ze overnemen.','Omdat ze te lang zijn.','Omdat ze niet in het woordenboek staan.'], a:1, why:'Jongerentaal draait om erbij horen en je afzetten tegen volwassenen.'},
+  {q:'Wat toont het onderzoek naar online tienertaal?', opts:['Alle tieners chatten op dezelfde manier.','Er bestaat geen "dé online jongerentaal", en tieners zijn zich bewust van variatie.','Alleen meisjes gebruiken emoji.','Oudere tieners schrijven minder correct.'], a:1, why:'Er zijn verschillen naargelang leeftijd en gender, en tieners herkennen die verschillen.'},
+  {q:'Je stuurt een mail naar de directeur. Welk register kies je?', opts:['Informeel, met emoji','Formeel: Standaardnederlands, u-vorm, beleefde aanspreking','Dialect, want dat is persoonlijker','Straattaal, om op te vallen'], a:1, why:'Bij een formele ontvanger en een formeel kanaal past het formele register.'}
+ ]},
+{id:'exit-refl', room:'kassa', type:'open', title:'Nog één vraag aan de kassa', kind:'Reflectie',
+ prompts:[
+  {q:'Wat bekijk jij na deze module anders als je jongeren, mensen uit een andere streek of mensen met een andere achtergrond hoort praten?',
+   model:'Je beschrijft een concreet inzicht, bv. dat taalvariatie geen "fout" Nederlands is maar iets zegt over identiteit en groep, dat iemand die straattaal of dialect spreekt vaak ook vlot Standaardnederlands beheerst, of dat taal altijd verandert.'}
+ ]}
+];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+const KEY = 'taalgarderobe_v1';
+let state = {name:'', klas:'', ans:{}, sc:{}};
+try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.ans) state = Object.assign(state, s); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function A(id){ return state.ans[id] || (state.ans[id] = {}); }
+const byId = Object.fromEntries(EX.map(e=>[e.id,e]));
+
+function maxOf(ex){
+  switch(ex.type){
+    case 'mc': return ex.questions.length;
+    case 'gap': return (ex.text.match(/\{\{/g)||[]).length;
+    case 'match': return ex.pairs.length;
+    case 'sort': return ex.items.length;
+    case 'hotspot': return 5;
+    case 'open': return ex.prompts.length*2;
+  }
+  return 0;
+}
+EX.forEach(e=>e.max = maxOf(e));
+
+function setScore(ex, score){ state.sc[ex.id] = {s:score, m:ex.max}; save(); updateProgress(); }
+function clearScore(ex){ delete state.sc[ex.id]; save(); updateProgress(); }
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[.,;:!?"'’]/g,'').replace(/\s+/g,' ').trim();
+function shuffleSeed(arr, seed){ // deterministisch schudden
+  const a = arr.slice(); let h = 0; for(const ch of seed) h = (h*31 + ch.charCodeAt(0))>>>0;
+  for(let i=a.length-1;i>0;i--){ h = (h*1103515245 + 12345)>>>0; const j = h % (i+1); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2400); }
+function verdict(s,m){ const r = m? s/m : 0;
+  if(r>=.8) return ['good','Past perfect! 🎯'];
+  if(r>=.5) return ['mid','Bijna op maat. Nog even vermaken ✂️'];
+  return ['low','Nog eens passen? Lees de uitleg en probeer opnieuw 🔁'];
+}
+function headHTML(ex){
+  const sc = state.sc[ex.id];
+  return `<div class="ex-head"><div><span class="ex-type">${esc(ex.kind||'')}</span><h3>${esc(ex.title)}</h3></div>
+    <span class="tag ${sc?'ok':''}">${sc? sc.s+' / '+sc.m : '– / '+ex.max} pt</span></div>
+    ${ex.instr?`<p class="instr">${esc(ex.instr)}</p>`:''}`;
+}
+function footHTML(ex, checked, label){
+  if(!checked) return `<div class="ex-foot"><button class="btn primary js-check" type="button">${label||'Controleer'}</button><span class="warn js-warn"></span></div>`;
+  const sc = state.sc[ex.id] || {s:0,m:ex.max}; const [cls,txt] = verdict(sc.s, sc.m);
+  return `<div class="ex-foot"><div class="fb ${cls}"><span class="big">${sc.s}/${sc.m}</span>${txt}</div><button class="btn js-retry" type="button">↺ Opnieuw</button></div>`;
+}
+function bindFoot(el, ex, onCheck){
+  const c = el.querySelector('.js-check'); if(c) c.onclick = onCheck;
+  const r = el.querySelector('.js-retry'); if(r) r.onclick = ()=>{ state.ans[ex.id] = {}; clearScore(ex); render(ex.id); };
+}
+function warn(el,msg){ const w = el.querySelector('.js-warn'); if(w) w.textContent = msg; }
+
+/* =========================================================
+   RENDERERS
+   ========================================================= */
+const R = {};
+
+R.mc = (ex, el) => {
+  const a = A(ex.id); a.sel = a.sel || [];
+  let h = headHTML(ex);
+  ex.questions.forEach((q,qi)=>{
+    h += `<div class="mcq"><p class="q"><span class="qn">${qi+1}</span><span>${esc(q.q)}</span></p><div class="opts ${ex.compact?'compact':''}">`;
+    const order = ex.compact ? q.opts.map((o,i)=>i) : shuffleSeed(q.opts.map((o,i)=>i), ex.id+'-'+qi);
+    order.forEach(oi=>{ const o = q.opts[oi];
+      let c='opt'; if(a.sel[qi]===oi) c+=' sel';
+      if(a.checked){ if(oi===q.a) c+=' right'; else if(a.sel[qi]===oi) c+=' wrong'; }
+      h += `<button type="button" class="${c}" data-q="${qi}" data-o="${oi}" ${a.checked?'disabled':''}>${esc(o)}</button>`;
+    });
+    h += `</div>`;
+    if(a.checked && q.why) h += `<p class="why"><b>${a.sel[qi]===q.a?'✓ Juist.':'✗ Niet juist.'}</b> ${esc(q.why)}</p>`;
+    h += `</div>`;
+  });
+  h += footHTML(ex, a.checked);
+  if(a.checked && ex.receipt) h += receiptHTML(ex, a);
+  el.innerHTML = h;
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ a.sel[+b.dataset.q] = +b.dataset.o; save(); R.mc(ex,el); });
+  bindFoot(el, ex, ()=>{
+    if(ex.questions.some((q,i)=>a.sel[i]==null)) return warn(el,'Beantwoord eerst alle vragen.');
+    a.checked = true; setScore(ex, ex.questions.filter((q,i)=>a.sel[i]===q.a).length); R.mc(ex,el);
+    if(ex.receipt) setTimeout(()=>el.querySelector('.receipt')?.scrollIntoView({behavior:'smooth',block:'center'}),100);
+  });
+};
+
+function receiptHTML(ex, a){
+  const sc = state.sc[ex.id]; const d = new Date();
+  let rows = ex.questions.map((q,i)=>`<div class="row"><span>ART.${String(i+1).padStart(2,'0')} ${esc(q.q.slice(0,26))}…</span><span>${a.sel[i]===q.a?'✓ 1':'✗ 0'}</span></div>`).join('');
+  return `<div class="receipt" aria-label="Kassaticket">
+    <h4>TAALGARDEROBE</h4><p class="c" style="margin:0">Eén taal, honderd jassen<br>${d.toLocaleDateString('nl-BE')} · ${d.toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'})}</p>
+    <p class="c" style="margin:6px 0">KLANT: ${esc(state.name||'—')} · ${esc(state.klas||'—')}</p>
+    ${rows}
+    <div class="row tot"><span>TOTAAL</span><span>${sc.s} / ${sc.m}</span></div>
+    <div class="barcode"></div>
+    <p class="c" style="margin:0">${sc.s>=6?'Bedankt en tot ziens! Je bent helemaal mee.':'Ruilen mag: herbekijk de paskamers en probeer opnieuw.'}</p>
+  </div>`;
+}
+
+R.gap = (ex, el) => {
+  const a = A(ex.id); a.v = a.v || [];
+  const blanks = []; let i = -1;
+  const html = esc(ex.text).replace(/\{\{(.+?)\}\}/g, (m, alts)=>{
+    i++; const opts = alts.split('|'); blanks.push(opts);
+    const val = a.v[i]||''; let cls='';
+    if(a.checked) cls = opts.some(o=>norm(o)===norm(val)) ? 'right':'wrong';
+    return `<input type="text" class="${cls}" data-i="${i}" value="${esc(val)}" aria-label="Invulveld ${i+1}" autocomplete="off" spellcheck="false" ${a.checked?'disabled':''}>${a.checked&&cls==='wrong'?` <span class="corr">→ ${esc(opts[0])}</span>`:''}`;
+  });
+  const used = a.v.map(norm);
+  const bank = ex.bank ? `<div class="bank">${shuffleSeed(ex.bank, ex.id).map(w=>`<span class="${used.includes(norm(w))?'used':''}">${esc(w)}</span>`).join('')}</div>` : '';
+  el.innerHTML = headHTML(ex) + bank + `<p class="gaptext">${html}</p>` + footHTML(ex, a.checked);
+  el.querySelectorAll('.gaptext input').forEach(inp=>{
+    inp.oninput = ()=>{ a.v[+inp.dataset.i] = inp.value; save();
+      const u = a.v.map(norm); el.querySelectorAll('.bank span').forEach(s=>s.classList.toggle('used', u.includes(norm(s.textContent)))); };
+  });
+  bindFoot(el, ex, ()=>{
+    if(blanks.some((b,k)=>!norm(a.v[k]))) return warn(el,'Vul eerst alle open plekken in.');
+    a.checked = true; setScore(ex, blanks.filter((b,k)=>b.some(o=>norm(o)===norm(a.v[k]))).length); R.gap(ex,el);
+  });
+};
+
+R.match = (ex, el) => {
+  const a = A(ex.id); a.v = a.v || [];
+  const rights = ex.fixedOptions ? [...new Set(ex.pairs.map(p=>p[1]))] : shuffleSeed(ex.pairs.map(p=>p[1]), ex.id);
+  let h = headHTML(ex) + '<div>';
+  ex.pairs.forEach((p,i)=>{
+    let cls=''; if(a.checked) cls = a.v[i]===p[1] ? 'right':'wrong';
+    h += `<div class="match-row"><div class="left">${esc(p[0])}</div>
+      <select data-i="${i}" class="${cls}" ${a.checked?'disabled':''} aria-label="Koppel aan ${esc(p[0])}"><option value="">Kies …</option>
+      ${rights.map(r=>`<option ${a.v[i]===r?'selected':''}>${esc(r)}</option>`).join('')}</select>
+      ${a.checked&&cls==='wrong'?`<div class="corr">→ ${esc(p[1])}</div>`:''}</div>`;
+  });
+  h += '</div>' + footHTML(ex, a.checked);
+  el.innerHTML = h;
+  el.querySelectorAll('select').forEach(s=>s.onchange=()=>{ a.v[+s.dataset.i] = s.value; save(); });
+  bindFoot(el, ex, ()=>{
+    if(ex.pairs.some((p,i)=>!a.v[i])) return warn(el,'Maak eerst alle koppelingen.');
+    a.checked = true; setScore(ex, ex.pairs.filter((p,i)=>a.v[i]===p[1]).length); R.match(ex,el);
+  });
+};
+
+R.sort = (ex, el) => {
+  const a = A(ex.id); a.p = a.p || {}; // itemIndex -> binIndex
+  const order = shuffleSeed(ex.items.map((x,i)=>i), ex.id);
+  const chip = i => {
+    let c='chip'; if(el._sel===i) c+=' sel';
+    if(a.checked && a.p[i]!=null) c += a.p[i]===ex.items[i][1] ? ' right':' wrong';
+    return `<button type="button" class="${c}" data-i="${i}" ${a.checked?'disabled':'draggable="true"'}>${esc(ex.items[i][0])}</button>`;
+  };
+  let h = headHTML(ex);
+  h += `<div class="pool" data-bin="-1">${order.filter(i=>a.p[i]==null).map(chip).join('')}</div>`;
+  const colors = ['var(--coral-soft)','var(--violet-soft)','var(--sky-soft)','var(--lime-soft)'];
+  h += `<div class="bins" style="--cols:${ex.cols||2}">` + ex.bins.map((b,bi)=>{
+    const inBin = order.filter(i=>a.p[i]===bi);
+    return `<div class="bin ${el._sel!=null?'target':''}" data-bin="${bi}"><button type="button" class="bin-title" data-bin="${bi}" style="--c:${colors[bi%4]}">${esc(b)} <small>${inBin.length}</small></button>${inBin.map(chip).join('')}</div>`;
+  }).join('') + `</div>`;
+  if(a.checked){
+    const wrong = ex.items.map((it,i)=>i).filter(i=>a.p[i]!==ex.items[i][1]);
+    if(wrong.length) h += `<p class="why"><b>Verbetering:</b> ${wrong.map(i=>`"${esc(ex.items[i][0])}" → <b>${esc(ex.bins[ex.items[i][1]])}</b>`).join(' · ')}</p>`;
+  }
+  h += footHTML(ex, a.checked);
+  el.innerHTML = h;
+  if(a.checked){ bindFoot(el, ex); return; }
+  const place = (i, bin)=>{ if(bin<0) delete a.p[i]; else a.p[i]=bin; el._sel=null; save(); R.sort(ex,el); };
+  el.querySelectorAll('.chip').forEach(c=>{
+    const i = +c.dataset.i;
+    c.onclick = e=>{ e.stopPropagation();
+      if(a.p[i]!=null && el._sel==null){ place(i,-1); return; }
+      el._sel = (el._sel===i) ? null : i; R.sort(ex,el); };
+    c.ondragstart = e=>{ e.dataTransfer.setData('text/plain', i); e.dataTransfer.effectAllowed='move'; };
+  });
+  el.querySelectorAll('.bin, .pool').forEach(b=>{
+    const bin = +b.dataset.bin;
+    b.onclick = ()=>{ if(el._sel!=null) place(el._sel, bin); };
+    b.ondragover = e=>{ e.preventDefault(); b.classList.add('over'); };
+    b.ondragleave = ()=>b.classList.remove('over');
+    b.ondrop = e=>{ e.preventDefault(); const i = +e.dataTransfer.getData('text/plain'); if(!isNaN(i)) place(i, bin); };
+  });
+  bindFoot(el, ex, ()=>{
+    if(ex.items.some((it,i)=>a.p[i]==null)) return warn(el,'Hang eerst alle voorbeelden op.');
+    a.checked = true; setScore(ex, ex.items.filter((it,i)=>a.p[i]===it[1]).length); R.sort(ex,el);
+  });
+};
+
+R.hotspot = (ex, el) => {
+  const a = A(ex.id); a.s = a.s || [];
+  const T = ex.targets;
+  let k = -1;
+  const bubbles = ex.chat.map(m=>{
+    const html = m.t.split(/(\s+)/).map(part=>{
+      if(/^\s+$/.test(part)||!part) return part;
+      const clean = norm(part.replace(/[^\p{L}\p{N}'-]/gu,''));
+      if(!clean) return esc(part);
+      k++; const sel = a.s.includes(k);
+      let c='tok'; if(sel) c+=' sel';
+      if(a.checked){ const isT = T.includes(clean); if(sel&&isT) c='tok hit'; else if(sel&&!isT) c='tok false'; else if(!sel&&isT) c='tok miss'; }
+      return `<span class="${c}" data-k="${k}" data-w="${esc(clean)}" role="button" tabindex="0">${esc(part)}</span>`;
+    }).join('');
+    return `<div class="msg ${m.me?'me':''}"><b>${esc(m.who)}</b>${html}</div>`;
+  }).join('');
+  let h = headHTML(ex) + `<div class="phone"><div class="screen"><div class="chathead">👟 Zaterdag 🎉 (4)</div>${bubbles}</div></div>`;
+  if(a.checked){
+    h += `<p class="why" style="margin-top:16px"><b>Legende:</b> <span class="tok hit">gevonden</span> · <span class="tok miss">gemist</span> · <span class="tok false">geen straattaal</span></p>`;
+    h += `<h4 style="margin-top:16px">Woordenlijst</h4><div class="gloss">${ex.gloss.map(g=>`<div><b>${esc(g[0])}</b> = ${esc(g[1])}</div>`).join('')}</div>`;
+  } else h += `<p style="margin-top:12px;font-size:.9rem">Aangeduid: <b>${a.s.length}</b> woorden</p>`;
+  h += footHTML(ex, a.checked);
+  el.innerHTML = h;
+  if(!a.checked) el.querySelectorAll('.tok').forEach(t=>{
+    const toggle = ()=>{ const kk = +t.dataset.k; const ix = a.s.indexOf(kk); if(ix>=0) a.s.splice(ix,1); else a.s.push(kk); save(); R.hotspot(ex,el); };
+    t.onclick = toggle; t.onkeydown = e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } };
+  });
+  bindFoot(el, ex, ()=>{
+    if(!a.s.length) return warn(el,'Duid eerst minstens één woord aan.');
+    const words = [...el.querySelectorAll('.tok')]; const totalT = words.filter(w=>T.includes(w.dataset.w)).length;
+    const hit = words.filter(w=>a.s.includes(+w.dataset.k) && T.includes(w.dataset.w)).length;
+    const fals = words.filter(w=>a.s.includes(+w.dataset.k) && !T.includes(w.dataset.w)).length;
+    a.found = hit; a.total = totalT; a.wrong = fals;
+    a.checked = true; setScore(ex, Math.max(0, Math.round((hit - fals)/totalT*5))); R.hotspot(ex,el);
+  });
+};
+
+R.open = (ex, el) => {
+  const a = A(ex.id); a.t = a.t || []; a.r = a.r || [];
+  let h = headHTML(ex);
+  ex.prompts.forEach((p,i)=>{
+    h += `<div class="open-q"><p class="q">${i+1}. ${esc(p.q).replace(/\n/g,'<br>')}</p>
+      <textarea data-i="${i}" aria-label="Antwoord ${i+1}" placeholder="Schrijf hier je antwoord …">${esc(a.t[i]||'')}</textarea>`;
+    if(a.shown){
+      h += `<div class="model"><b>Modelantwoord</b><br>${esc(p.model).replace(/\n/g,'<br>')}`;
+      if(p.checklist) h += `<br><br><b>Checklist</b><ul class="checklist">${p.checklist.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`;
+      h += `</div><div class="selfrate" data-i="${i}"><span>Mijn antwoord bevat de kern:</span>
+        ${[['2','volledig'],['1','deels'],['0','niet']].map(([v,l])=>`<button type="button" data-v="${v}" class="${a.r[i]===+v?'on':''}">${l}</button>`).join('')}</div>`;
+    }
+    h += `</div>`;
+  });
+  const allRated = a.shown && ex.prompts.every((p,i)=>a.r[i]!=null);
+  if(!a.shown) h += footHTML(ex, false, 'Toon modelantwoord');
+  else if(!allRated) h += `<div class="ex-foot"><span class="warn">Vergelijk je antwoord met het modelantwoord en geef jezelf eerlijk punten.</span></div>`;
+  else h += footHTML(ex, true);
+  el.innerHTML = h;
+  el.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{ a.t[+t.dataset.i] = t.value; save(); });
+  el.querySelectorAll('.selfrate button').forEach(b=>b.onclick=()=>{
+    const i = +b.parentElement.dataset.i; a.r[i] = +b.dataset.v; save();
+    if(ex.prompts.every((p,j)=>a.r[j]!=null)) setScore(ex, a.r.reduce((x,y)=>x+y,0));
+    R.open(ex,el);
+  });
+  bindFoot(el, ex, ()=>{
+    if(ex.prompts.some((p,i)=>(a.t[i]||'').trim().length<15)) return warn(el,'Schrijf eerst bij elke vraag een antwoord (minstens één volledige zin).');
+    a.shown = true; save(); R.open(ex,el);
+  });
+};
+
+function render(id){ const ex = byId[id]; const el = document.querySelector(`[data-ex="${id}"]`); if(ex && el) R[ex.type](ex, el); }
+
+/* =========================================================
+   ILLUSTRATIES (eigen SVG)
+   ========================================================= */
+function jacket(x, y, col, label, rot){
+  return `<g transform="translate(${x} ${y}) rotate(${rot||0} 50 0)">
+    <path d="M50 0 v-10 a8 8 0 1 1 8 -8" fill="none" stroke="#17153B" stroke-width="3" stroke-linecap="round"/>
+    <path d="M14 18 L50 4 L86 18" fill="none" stroke="#17153B" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M30 14 L50 22 L70 14 L92 30 L84 70 L76 64 L76 136 L24 136 L24 64 L16 70 L8 30 Z" fill="${col}" stroke="#17153B" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M50 22 V136 M50 22 L40 52 M50 22 L60 52" fill="none" stroke="#17153B" stroke-width="2.5"/>
+    <circle cx="56" cy="74" r="3" fill="#17153B"/><circle cx="56" cy="96" r="3" fill="#17153B"/><circle cx="56" cy="118" r="3" fill="#17153B"/>
+    <g transform="translate(18 92) rotate(-6)"><path d="M0 0 h58 l8 10 -8 10 h-58z" fill="#fff" stroke="#17153B" stroke-width="2.5"/><circle cx="60" cy="10" r="2.5" fill="none" stroke="#17153B" stroke-width="2"/>
+    <text x="29" y="13.5" text-anchor="middle" font-family="Space Mono, monospace" font-size="8.5" font-weight="700" fill="#17153B">${label}</text></g>
+  </g>`;
+}
+function heroSVG(){
+  const cols = ['#FF6A4D','#6C4CF5','#C8F25A','#8FD3FF','#FFB3D1'];
+  const labels = ['dialect','sociolect','etnolect','straattaal','register'];
+  let j=''; labels.forEach((l,i)=> j += jacket(20+i*112, 70, cols[i], l, [-4,3,-2,4,-3][i]));
+  return `<svg viewBox="0 0 600 260" role="img" aria-label="Kledingrek met vijf taaljassen"><rect x="0" y="0" width="600" height="260" rx="14" fill="#FBF6EE"/>
+    <line x1="10" y1="50" x2="590" y2="50" stroke="#17153B" stroke-width="6" stroke-linecap="round"/>
+    <line x1="20" y1="50" x2="20" y2="255" stroke="#17153B" stroke-width="5"/><line x1="580" y1="50" x2="580" y2="255" stroke="#17153B" stroke-width="5"/>${j}</svg>`;
+}
+function phoneSVG(lines){
+  return `<svg viewBox="0 0 300 200"><rect width="300" height="200" rx="14" fill="#E6E0FF"/>
+   <rect x="95" y="14" width="110" height="176" rx="16" fill="#17153B"/><rect x="102" y="26" width="96" height="152" rx="10" fill="#fff"/>
+   ${lines.map((l,i)=>`<rect x="${i%2?130:108}" y="${36+i*28}" width="${l}" height="20" rx="9" fill="${i%2?'#C8F25A':'#8FD3FF'}" stroke="#17153B" stroke-width="2"/>`).join('')}
+   <text x="40" y="70" font-size="34">😂</text><text x="225" y="120" font-size="30">🔥</text><text x="35" y="160" font-size="26">💬</text></svg>`;
+}
+function minesSVG(){
+  const houses = [0,1,2,3,4].map(i=>`<g transform="translate(${20+i*54} 132)"><rect width="46" height="44" fill="${['#FFB3D1','#FFE1D9','#E2F4FF','#F1FCD2','#FFE1D9'][i]}" stroke="#17153B" stroke-width="2.5"/><path d="M-4 0 L23 -22 L50 0Z" fill="#FF6A4D" stroke="#17153B" stroke-width="2.5" stroke-linejoin="round"/><rect x="16" y="22" width="14" height="22" fill="#17153B"/><rect x="5" y="8" width="9" height="9" fill="#fff" stroke="#17153B" stroke-width="1.5"/><rect x="32" y="8" width="9" height="9" fill="#fff" stroke="#17153B" stroke-width="1.5"/></g>`).join('');
+  return `<svg viewBox="0 0 300 200" role="img" aria-label="Schachtbok en mijnwerkershuisjes"><rect width="300" height="200" rx="14" fill="#E2F4FF"/>
+   <circle cx="250" cy="36" r="16" fill="#C8F25A" stroke="#17153B" stroke-width="2.5"/>
+   <g stroke="#17153B" stroke-width="4" fill="none" stroke-linecap="round"><path d="M200 176 L222 40 L244 176"/><path d="M208 130 H236 M213 95 H231 M218 65 H226"/><path d="M222 40 L262 176"/></g>
+   <circle cx="222" cy="40" r="12" fill="#fff" stroke="#17153B" stroke-width="3"/><circle cx="222" cy="40" r="3" fill="#17153B"/>
+   ${houses}<rect y="176" width="300" height="24" rx="0" fill="#17153B"/>
+   <text x="18" y="40" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="30" fill="#6C4CF5">shtijl!</text></svg>`;
+}
+function racksSVG(){
+  const c=['#FF6A4D','#6C4CF5','#8FD3FF','#C8F25A'], ic=['📍','👥','🎭','⏳'];
+  return `<svg viewBox="0 0 300 200"><rect width="300" height="200" rx="14" fill="#FBF6EE"/>${c.map((col,i)=>`<g transform="translate(${16+i*70} 30)"><line x1="0" y1="0" x2="56" y2="0" stroke="#17153B" stroke-width="4" stroke-linecap="round"/><line x1="4" y1="0" x2="4" y2="150" stroke="#17153B" stroke-width="3"/><line x1="52" y1="0" x2="52" y2="150" stroke="#17153B" stroke-width="3"/>
+   <path d="M10 14 h36 v80 h-36z" fill="${col}" stroke="#17153B" stroke-width="2.5"/><path d="M18 22 h36 v80 h-36z" fill="${col}" opacity=".55" stroke="#17153B" stroke-width="2"/><text x="20" y="135" font-size="24">${ic[i]}</text></g>`).join('')}</svg>`;
+}
+function bubblesSVG(a,b,col){
+  return `<svg viewBox="0 0 300 200"><rect width="300" height="200" rx="14" fill="${col}"/>
+   <g font-family="Bricolage Grotesque, sans-serif" font-weight="800">
+   <path d="M20 30 h150 a14 14 0 0 1 14 14 v36 a14 14 0 0 1 -14 14 h-110 l-22 18 v-18 h-18 a14 14 0 0 1 -14 -14 v-36 a14 14 0 0 1 14 -14z" fill="#fff" stroke="#17153B" stroke-width="3"/>
+   <text x="95" y="72" text-anchor="middle" font-size="26" fill="#17153B">${a}</text>
+   <path d="M120 108 h150 a14 14 0 0 1 14 14 v36 a14 14 0 0 1 -14 14 h-18 v18 l-22 -18 h-110 a14 14 0 0 1 -14 -14 v-36 a14 14 0 0 1 14 -14z" fill="#17153B" stroke="#17153B" stroke-width="3"/>
+   <text x="195" y="150" text-anchor="middle" font-size="24" fill="#C8F25A">${b}</text></g></svg>`;
+}
+function trophySVG(){
+  return `<svg viewBox="0 0 300 200"><rect width="300" height="200" rx="14" fill="#F1FCD2"/>
+   <path d="M110 40 h80 v40 a40 40 0 0 1 -80 0z" fill="#C8F25A" stroke="#17153B" stroke-width="3"/>
+   <path d="M110 50 h-20 a20 20 0 0 0 20 30 M190 50 h20 a20 20 0 0 1 -20 30" fill="none" stroke="#17153B" stroke-width="3"/>
+   <rect x="140" y="118" width="20" height="24" fill="#17153B"/><rect x="115" y="142" width="70" height="18" rx="4" fill="#6C4CF5" stroke="#17153B" stroke-width="3"/>
+   <text x="150" y="80" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="18" fill="#17153B">2026</text>
+   <text x="40" y="60" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="22" fill="#FF6A4D" transform="rotate(-12 40 60)">faah!</text>
+   <text x="200" y="185" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="18" fill="#6C4CF5">huss huss huss</text></svg>`;
+}
+function scaleSVG(){
+  return `<svg viewBox="0 0 300 200"><rect width="300" height="200" rx="14" fill="#E6E0FF"/>
+   <line x1="30" y1="150" x2="270" y2="150" stroke="#17153B" stroke-width="5" stroke-linecap="round"/>
+   ${[['#C8F25A','vertrouwd',50],['#8FD3FF','informeel',150],['#6C4CF5','formeel',250]].map(([c,t,x])=>`<circle cx="${x}" cy="150" r="14" fill="${c}" stroke="#17153B" stroke-width="3"/><text x="${x}" y="185" text-anchor="middle" font-family="Space Mono, monospace" font-size="12" font-weight="700" fill="#17153B">${t}</text>`).join('')}
+   <text x="50" y="110" text-anchor="middle" font-size="34">🧢</text><text x="150" y="110" text-anchor="middle" font-size="34">👟</text><text x="250" y="110" text-anchor="middle" font-size="34">👔</text></svg>`;
+}
+function registerSVG(){
+  return `<svg viewBox="0 0 300 200"><rect width="300" height="200" rx="14" fill="#FFE1D9"/>
+   <rect x="70" y="30" width="160" height="120" rx="12" fill="#fff" stroke="#17153B" stroke-width="3"/>
+   <rect x="70" y="30" width="160" height="28" rx="12" fill="#17153B"/><text x="150" y="50" text-anchor="middle" font-family="Space Mono, monospace" font-size="13" fill="#C8F25A" font-weight="700">KASSA</text>
+   <text x="150" y="105" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="32" fill="#6C4CF5">8/8 ?</text>
+   <rect x="60" y="150" width="180" height="22" rx="4" fill="#FF6A4D" stroke="#17153B" stroke-width="3"/>
+   <path d="M110 150 v-14 h80 v14" fill="#fff" stroke="#17153B" stroke-width="2"/></svg>`;
+}
+function setIllus(){
+  const m = {heroIllu:heroSVG(), illuP1:phoneSVG([70,64,80,56,72]), illuP2:racksSVG(), illuP3:bubblesSVG('Goedemorgen!','Ewa drerrie!','#FFF1C9'),
+    illuP4:minesSVG(), illuP5:bubblesSVG('het meisje','de meisje','#E2F4FF'), illuP6:trophySVG(), illuP7:phoneSVG([60,80,50,74,66]), illuP8:scaleSVG(), illuKassa:registerSVG()};
+  for(const k in m){ const el = document.getElementById(k); if(el) el.innerHTML = m[k]; }
+}
+
+/* ---------- begrippenkaarten ---------- */
+const TERMS = [
+  ['standaardtaal','De algemeen aanvaarde norm in het hele taalgebied: de taal van woordenboeken, onderwijs en nieuws.','var(--violet)'],
+  ['taalvariëteit','Een vorm van een taal die bij een bepaalde groep, streek of situatie hoort.','var(--coral)'],
+  ['dialect','Taal van een dorp, stad of kleine streek, met eigen woorden, klanken en grammatica.','var(--ink-2)'],
+  ['tussentaal','Informele omgangstaal in Vlaanderen, tussen dialect en standaardtaal ("Wa zegde gij?").','var(--violet)'],
+  ['sociolect','Taal die hoort bij een sociale groep: leeftijd, gender, klasse, beroep, etniciteit, subcultuur.','var(--coral)'],
+  ['etnolect','Variëteit die ontstaat bij sprekers met een gemeenschappelijke etnische achtergrond, bv. Marokkaans-Nederlands.','var(--ink-2)'],
+  ['straattaal','Jongerentaal met invloeden uit etnolecten en andere talen, gebruikt om bij de straatcultuur te horen.','var(--violet)'],
+  ['jongerentaal','Taal waarmee jongeren tonen dat ze bij elkaar horen; ze verandert razendsnel.','var(--coral)'],
+  ['register','De mate van formaliteit van je taal, aangepast aan situatie, ontvanger, doel en kanaal.','var(--ink-2)'],
+  ['jargon / vaktaal','Woorden die vooral binnen een beroep of vakgebied gebruikt worden.','var(--violet)'],
+  ['autochtoon','Iemand van wie de familie al generaties in een land of streek woont.','var(--coral)'],
+  ['code-switching','Wisselen tussen talen of taalvormen binnen of tussen gesprekken, aangepast aan de situatie.','var(--ink-2)']
+];
+function renderFlips(){
+  const el = document.getElementById('flips');
+  el.innerHTML = TERMS.map(([t,d,c])=>`<button type="button" class="flip" style="--c:${c}" aria-label="Begrip ${t}, tik om de uitleg te zien"><div class="inner"><div class="face front">${t}<small>tik om te draaien ↻</small></div><div class="face back">${d}</div></div></button>`).join('');
+  el.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+}
+
+/* ---------- video's ---------- */
+function renderVideos(){
+  for(const box in VIDEO_GROUPS){
+    const el = document.getElementById(box); if(!el) continue;
+    el.innerHTML = VIDEO_GROUPS[box].map(k=>{ const v = VIDEOS[k]; const url = `https://www.youtube.com/watch?v=${v.id}${v.start?`&t=${v.start}s`:''}`;
+      return `<div class="vid" data-v="${k}"><button type="button" class="frame" aria-label="Speel video: ${esc(v.title)}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"><span class="play"><span>▶</span></span></button>
+      <div class="meta"><b>${esc(v.title)}</b><a href="${url}" target="_blank" rel="noopener">Open op YouTube ↗</a></div></div>`; }).join('');
+    el.querySelectorAll('.vid').forEach(card=>{
+      card.querySelector('.frame').onclick = ()=>{ const v = VIDEOS[card.dataset.v];
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0${v.start?`&start=${v.start}`:''}`;
+        f.title = v.title; f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'; f.allowFullscreen = true;
+        card.querySelector('.frame').replaceWith(f); };
+    });
+  }
+}
+
+/* =========================================================
+   NAVIGATIE & VOORTGANG
+   ========================================================= */
+function roomExercises(id){ return EX.filter(e=>e.room===id); }
+function roomDone(id){ const xs = roomExercises(id); return xs.length>0 && xs.every(e=>state.sc[e.id]); }
+
+function buildNav(){
+  document.getElementById('mapnav').innerHTML = ROOMS.map(r=>`<li><a href="#${r.id}" data-room="${r.id}"><span class="n">${r.nr}</span>${esc(r.name)}</a></li>`).join('');
+  document.getElementById('roomTiles').innerHTML = ROOMS.filter(r=>r.id!=='ingang').map(r=>`<a class="room-tile" href="#${r.id}" data-tile="${r.id}"><span class="num">PASKAMER ${r.nr}</span><h4>${esc(r.name)}</h4><p>${esc(r.sub)}</p><span class="st"></span></a>`).join('');
+}
+function updateProgress(){
+  const total = EX.length, done = EX.filter(e=>state.sc[e.id]).length;
+  const pct = Math.round(done/total*100);
+  document.getElementById('pfill').style.width = pct+'%';
+  document.querySelector('.pbar').setAttribute('aria-valuenow', pct);
+  document.getElementById('ptext').textContent = `${done}/${total} oefeningen · ${pct}%`;
+  ROOMS.forEach(r=>{
+    const a = document.querySelector(`#mapnav a[data-room="${r.id}"]`); if(a) a.classList.toggle('done', roomDone(r.id));
+    const t = document.querySelector(`[data-tile="${r.id}"] .st`);
+    if(t){ const xs = roomExercises(r.id); const d = xs.filter(e=>state.sc[e.id]).length; t.textContent = xs.length? `${d}/${xs.length}` : '→'; t.classList.toggle('ok', xs.length && d===xs.length); }
+  });
+  document.querySelectorAll('.ex').forEach(el=>{ const ex = byId[el.dataset.ex]; const tag = el.querySelector('.ex-head .tag'); const sc = state.sc[ex?.id];
+    if(tag && ex){ tag.textContent = sc ? `${sc.s} / ${sc.m} pt` : `– / ${ex.max} pt`; tag.classList.toggle('ok', !!sc); } });
+  renderDrawer();
+  if(currentRoom==='bon') renderBon();
+}
+let currentRoom = 'ingang';
+function show(id){
+  if(!ROOMS.find(r=>r.id===id)) id = 'ingang';
+  currentRoom = id;
+  document.querySelectorAll('.room').forEach(s=>s.classList.toggle('show', s.id===id));
+  document.querySelectorAll('#mapnav a').forEach(a=>a.classList.toggle('active', a.dataset.room===id));
+  const act = document.querySelector('#mapnav a.active'); if(act) act.scrollIntoView({inline:'center',block:'nearest'});
+  const i = ROOMS.findIndex(r=>r.id===id), prev = ROOMS[i-1], next = ROOMS[i+1];
+  document.getElementById('roomnav').innerHTML =
+    (prev?`<a class="btn" href="#${prev.id}">← ${esc(prev.name)}</a>`:'<span></span>') +
+    (next?`<a class="btn primary" href="#${next.id}">${id==='ingang'?'Naar paskamer 1':'Volgende: '+esc(next.name)} →</a>`:'');
+  if(id==='bon') renderBon();
+  window.scrollTo(0,0); requestAnimationFrame(()=>window.scrollTo(0,0));
+}
+if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('load', ()=>setTimeout(()=>window.scrollTo(0,0), 0));
+window.addEventListener('hashchange', ()=>show(location.hash.slice(1)));
+
+/* ---------- scorelijst ---------- */
+function totals(){ let s=0,m=0; EX.forEach(e=>{ m+=e.max; if(state.sc[e.id]) s+=state.sc[e.id].s; }); return {s,m}; }
+function scoreRowsHTML(){
+  let h = '';
+  ROOMS.forEach(r=>{ const xs = roomExercises(r.id); if(!xs.length) return;
+    h += `<tr class="sec"><td colspan="2">${r.nr} · ${esc(r.name)}</td></tr>`;
+    xs.forEach(e=>{ const sc = state.sc[e.id]; h += `<tr><td>${esc(e.title)}</td><td class="num">${sc? sc.s+' / '+sc.m : '– / '+e.max}</td></tr>`; });
+  });
+  return h;
+}
+function renderDrawer(){
+  const t = totals();
+  document.getElementById('drawerBody').innerHTML = `<p><b>Totaal:</b> <span class="tag ok">${t.s} / ${t.m} pt</span></p><table class="score"><thead><tr><th>Oefening</th><th style="text-align:right">Score</th></tr></thead><tbody>${scoreRowsHTML()}</tbody></table>
+    <p style="margin-top:16px"><a class="btn primary" href="#bon" id="toBon">Naar je aankoopbon →</a></p>`;
+  const tb = document.getElementById('toBon'); if(tb) tb.onclick = closeDrawer;
+}
+function openDrawer(){ document.getElementById('drawer').classList.add('open'); document.getElementById('shade').classList.add('open'); }
+function closeDrawer(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('shade').classList.remove('open'); }
+
+/* =========================================================
+   ANTWOORDEN BESCHRIJVEN (bon + pdf)
+   ========================================================= */
+function describe(ex){
+  const a = state.ans[ex.id] || {}; const out = [];
+  switch(ex.type){
+    case 'mc': ex.questions.forEach((q,i)=>{ const s=a.sel?.[i]; out.push({q:`${i+1}. ${q.q}`, a: s==null?'(niet beantwoord)':q.opts[s], ok: a.checked? s===q.a : null, corr: a.checked && s!==q.a ? q.opts[q.a] : null}); }); break;
+    case 'gap': { let k=-1; ex.text.replace(/\{\{(.+?)\}\}/g,(m,alts)=>{ k++; const o=alts.split('|'); const v=a.v?.[k]||''; out.push({q:`Open plek ${k+1}`, a:v||'(leeg)', ok:a.checked? o.some(x=>norm(x)===norm(v)):null, corr:o[0]}); return m; }); break; }
+    case 'match': ex.pairs.forEach((p,i)=>{ const v=a.v?.[i]; out.push({q:p[0], a:v||'(niet gekoppeld)', ok:a.checked? v===p[1]:null, corr:p[1]}); }); break;
+    case 'sort': ex.items.forEach((it,i)=>{ const b=a.p?.[i]; out.push({q:it[0], a:b==null?'(niet opgehangen)':ex.bins[b], ok:a.checked? b===it[1]:null, corr:ex.bins[it[1]]}); }); break;
+    case 'hotspot': out.push({q:'Aangeduide straattaalwoorden', a: a.checked? `${a.found} van ${a.total} gevonden, ${a.wrong} verkeerd aangeduid` : `${(a.s||[]).length} woorden aangeduid (nog niet gecontroleerd)`, ok:null}); break;
+    case 'open': ex.prompts.forEach((p,i)=>{ const r=a.r?.[i]; out.push({q:`${i+1}. ${p.q}`, a:(a.t?.[i]||'(geen antwoord)'), ok:null, self: r==null? null : ['niet','deels','volledig'][r]}); }); break;
+  }
+  return out;
+}
+function renderBon(){
+  document.getElementById('bonName').textContent = state.name || '–';
+  document.getElementById('bonKlas').textContent = state.klas || '–';
+  document.getElementById('bonDate').textContent = new Date().toLocaleDateString('nl-BE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const t = totals(), done = EX.filter(e=>state.sc[e.id]).length, pct = t.m? Math.round(t.s/t.m*100):0;
+  document.getElementById('bonDone').textContent = `${done} van ${EX.length} oefeningen`;
+  document.getElementById('ring').style.setProperty('--p', pct);
+  document.getElementById('ringTxt').textContent = pct+'%';
+  document.getElementById('bonMsg').textContent = verdict(t.s,t.m)[1] + `  (${t.s}/${t.m} punten)`;
+  const missing = EX.filter(e=>!state.sc[e.id]);
+  document.getElementById('bonWarn').textContent = (!state.name||!state.klas ? 'Vul je naam en klas in bij de ingang. ' : '') + (missing.length? `Nog niet afgewerkt: ${missing.map(e=>e.title).join(', ')}.` : '');
+  document.getElementById('scoreTable').innerHTML = `<thead><tr><th>Oefening</th><th style="text-align:right">Score</th></tr></thead><tbody>${scoreRowsHTML()}</tbody><tfoot><tr><td>TOTAAL</td><td class="num">${t.s} / ${t.m}</td></tr></tfoot>`;
+  document.getElementById('answersList').innerHTML = EX.map(ex=>{
+    const sc = state.sc[ex.id]; const room = ROOMS.find(r=>r.id===ex.room);
+    return `<details><summary>${room.nr} · ${esc(ex.title)} <span class="tag ${sc?'ok':''}" style="margin-left:8px">${sc? sc.s+'/'+sc.m : '–/'+ex.max}</span></summary><div class="body">${
+      describe(ex).map(d=>`<p><b>${esc(d.q).replace(/\n/g,'<br>')}</b><br>${esc(d.a).replace(/\n/g,'<br>')} ${d.ok===true?'<span style="color:var(--ok);font-weight:700">✓</span>':d.ok===false?`<span style="color:var(--bad);font-weight:700">✗ (juist: ${esc(d.corr)})</span>`:''}${d.self?` <i>(zelfevaluatie: ${d.self})</i>`:''}</p>`).join('')
+    }</div></details>`;
+  }).join('');
+}
+
+/* ---------- PDF ---------- */
+function latin(s){ return String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/→/g,'->').replace(/[^\x00-\xFF]/g,'').replace(/[ \t]+/g,' ').trim(); }
+function makePDF(){
+  if(!window.jspdf){ toast('De pdf-module is niet geladen. Kies "Opslaan als pdf" in het afdrukvenster.'); document.querySelectorAll('.answers-print details').forEach(d=>d.open=true); setTimeout(()=>window.print(),300); return; }
+  const { jsPDF } = window.jspdf; const doc = new jsPDF({unit:'mm', format:'a4'});
+  const M=16, W=210-2*M; let y=0;
+  const INK=[23,21,59], VIO=[108,76,245], OK=[21,154,99], BAD=[217,61,66], GREY=[90,88,120];
+  const newPage = ()=>{ doc.addPage(); y=18; };
+  const need = h=>{ if(y+h>282) newPage(); };
+  const write = (txt, o={})=>{ const size=o.size||10; doc.setFont('helvetica', o.bold?'bold':(o.italic?'italic':'normal')); doc.setFontSize(size); doc.setTextColor(...(o.color||INK));
+    const lines = doc.splitTextToSize(latin(txt), o.w||W-(o.indent||0)); const lh = size*0.43;
+    lines.forEach(l=>{ need(lh); doc.text(l, M+(o.indent||0), y); y+=lh; }); y += (o.after??1.5); };
+  // kop
+  doc.setFillColor(...INK); doc.rect(0,0,210,34,'F'); doc.setFillColor(200,242,90); doc.rect(0,34,210,2.5,'F');
+  doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(20); doc.text('Taalgarderobe - aankoopbon', M, 16);
+  doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.text('Module taalvariatie - derde graad Nederlands', M, 24);
+  y = 46;
+  const t = totals(), done = EX.filter(e=>state.sc[e.id]).length;
+  write(`Naam: ${state.name||'-'}     Klas: ${state.klas||'-'}     Datum: ${new Date().toLocaleDateString('nl-BE')}`, {bold:true, size:11});
+  write(`Totaalscore: ${t.s} / ${t.m} punten (${t.m?Math.round(t.s/t.m*100):0}%)  -  ${done} van ${EX.length} oefeningen afgewerkt`, {size:11, color:VIO, bold:true, after:4});
+  // scoretabel
+  write('Scorelijst', {bold:true, size:14, after:2});
+  ROOMS.forEach(r=>{ const xs = roomExercises(r.id); if(!xs.length) return;
+    need(8); doc.setFillColor(230,224,255); doc.rect(M, y-4, W, 6, 'F'); write(`${r.nr} - ${r.name}`, {bold:true, after:1.2});
+    xs.forEach(e=>{ const sc = state.sc[e.id]; need(5); doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(...INK);
+      doc.text(latin(e.title), M+3, y); doc.text(sc? `${sc.s} / ${sc.m}` : `- / ${e.max}`, M+W, y, {align:'right'}); y+=5; });
+  });
+  y+=4;
+  // antwoorden
+  newPage();
+  write('Mijn antwoorden', {bold:true, size:14, after:3});
+  EX.forEach(ex=>{
+    const sc = state.sc[ex.id]; const room = ROOMS.find(r=>r.id===ex.room);
+    need(14); doc.setDrawColor(...INK); doc.setLineWidth(.4); doc.line(M, y-1, M+W, y-1); y+=4;
+    write(`${room.nr} - ${ex.title}   [${sc? sc.s+'/'+sc.m : 'niet afgewerkt'}]`, {bold:true, size:11.5, color:VIO, after:2});
+    describe(ex).forEach(d=>{
+      write(d.q, {bold:true, size:9.5, after:.6});
+      let ans = d.a; if(d.self) ans += `   (zelfevaluatie: ${d.self})`;
+      write(ans, {size:9.5, indent:3, after:.6, color: d.ok===true?OK : d.ok===false?BAD : INK});
+      if(d.ok===false) write(`juist: ${d.corr}`, {size:9, indent:3, italic:true, color:GREY, after:.6});
+      y+=1.2;
+    });
+    y+=2;
+  });
+  const pages = doc.getNumberOfPages();
+  for(let p=1;p<=pages;p++){ doc.setPage(p); doc.setFontSize(8); doc.setTextColor(...GREY); doc.setFont('helvetica','normal'); doc.text(`Taalgarderobe - ${latin(state.name||'')} - pagina ${p}/${pages}`, 105, 292, {align:'center'}); }
+  const fn = `Taalgarderobe_${latin(state.name||'leerling').replace(/[^A-Za-z0-9]+/g,'_')}_${latin(state.klas||'').replace(/[^A-Za-z0-9]+/g,'')}.pdf`;
+  doc.save(fn); toast('Je pdf wordt gedownload ✓');
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+function init(){
+  buildNav(); setIllus(); renderFlips(); renderVideos();
+  EX.forEach(e=>render(e.id));
+  const n = document.getElementById('inName'), k = document.getElementById('inKlas');
+  n.value = state.name; k.value = state.klas;
+  n.oninput = ()=>{ state.name = n.value.trim(); save(); };
+  k.oninput = ()=>{ state.klas = k.value.trim(); save(); };
+  document.getElementById('openScores').onclick = openDrawer;
+  document.getElementById('closeScores').onclick = closeDrawer;
+  document.getElementById('shade').onclick = closeDrawer;
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeDrawer(); });
+  document.getElementById('pdfBtn').onclick = ()=>{ if(!state.name){ toast('Vul eerst je naam in bij de ingang.'); return; } makePDF(); };
+  document.getElementById('printBtn').onclick = ()=>{ document.querySelectorAll('.answers-print details').forEach(d=>d.open=true); window.print(); };
+  document.getElementById('resetBtn').onclick = ()=>{ if(confirm('Wil je echt al je antwoorden en scores wissen?')){ state = {name:'',klas:'',ans:{},sc:{}}; save(); location.hash='#ingang'; location.reload(); } };
+  updateProgress();
+  show(location.hash.slice(1) || 'ingang');
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gevoel of werkelijkheid? Literaire stromingen van romantiek tot neoromantiek</title>
+<style>
+:root{
+  --paper:#F6F1E7; --card:#FFFDF8; --ink:#1F1A17; --muted:#6A625A; --line:#E2D9C9; --soft:#EFE8DA;
+  --rom:#7A1F2B; --rea:#3E5A6E; --nat:#5F6B2E; --nre:#C9971F; --neo:#4B2E5C;
+  --ok:#2F6B3F; --okbg:#E4F0E6; --ko:#A3341F; --kobg:#F7E3DE;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.25;margin:0 0 .5em}
+h2{font-size:1.9rem}
+h3{font-size:1.3rem;margin-top:1.4em}
+h4{font-size:1.08rem;margin-top:1.1em}
+p{margin:0 0 .9em}
+a{color:var(--rea)}
+a:hover{color:var(--rom)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--nre);outline-offset:2px}
+.small{font-size:.88rem;color:var(--muted)}
+.kicker{font:600 .75rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.6em}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1240px;margin:0 auto;padding:.7rem 1.2rem;display:flex;align-items:center;gap:1.2rem}
+.brand{font-family:var(--serif);font-size:1.15rem;font-weight:600;white-space:nowrap}
+.brand span{color:var(--rom)}
+.prog{flex:1;display:flex;align-items:center;gap:.7rem;min-width:120px}
+.prog-track{flex:1;height:10px;background:var(--soft);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.prog-fill{height:100%;width:0;background:linear-gradient(90deg,var(--rom),var(--rea),var(--nat),var(--nre),var(--neo));transition:width .4s}
+.prog-label{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.scorechip{font-size:.85rem;background:var(--ink);color:var(--paper);padding:.3rem .7rem;border-radius:99px;white-space:nowrap}
+
+/* layout */
+.layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:250px 1fr;gap:2rem;padding:1.5rem 1.2rem 4rem}
+.stepper{position:sticky;top:72px;align-self:start}
+.stepper ol{list-style:none;margin:0;padding:0;counter-reset:st}
+.stepper li{margin:0 0 .25rem}
+.stepper button{width:100%;text-align:left;background:none;border:0;padding:.5rem .6rem;border-radius:8px;display:flex;gap:.6rem;align-items:center;color:var(--ink)}
+.stepper button:hover{background:var(--soft)}
+.stepper button.active{background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.stepper .num{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.78rem;font-weight:600;color:var(--muted);background:var(--card)}
+.stepper button.done .num{background:var(--ok);border-color:var(--ok);color:#fff}
+.stepper button.active .num{border-color:var(--ink);color:var(--ink)}
+.stepper button.done.active .num{color:#fff}
+.stepper .lbl{font-size:.92rem;line-height:1.25}
+
+main{min-width:0}
+.station{display:none;animation:fade .35s ease}
+.station.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.5rem;margin:0 0 1.2rem}
+.lead{font-size:1.08rem;color:#3a332d;max-width:70ch}
+.navbtns{display:flex;justify-content:space-between;gap:1rem;margin-top:1.5rem}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:.6rem 1.1rem;border-radius:8px;font-weight:600}
+.btn:hover{background:#3a332d}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.check{background:var(--rea);border-color:var(--rea)}
+.btn.check:hover{background:#2f4757}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}
+
+/* forms */
+label.field{display:block;margin:0 0 1rem}
+label.field > span, .qlabel{display:block;font-weight:600;margin-bottom:.35rem}
+input[type=text],textarea,select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #CFC5B3;border-radius:8px;padding:.55rem .7rem}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+textarea.tall{min-height:220px;font-family:var(--serif);font-size:1.05rem}
+select{padding:.5rem .6rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem;margin:0 0 1rem}
+legend{font-weight:600;padding:0 .3rem}
+.opt{display:flex;gap:.55rem;align-items:flex-start;padding:.35rem .4rem;border-radius:6px;cursor:pointer}
+.opt:hover{background:var(--soft)}
+.opt input{margin-top:.3rem}
+.opt.ok{background:var(--okbg)}
+.opt.ko{background:var(--kobg)}
+
+/* colours per movement */
+.c-rom{--c:var(--rom)} .c-rea{--c:var(--rea)} .c-nat{--c:var(--nat)} .c-nre{--c:var(--nre)} .c-neo{--c:var(--neo)}
+.tag{display:inline-block;font:600 .72rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--c);padding:.35rem .55rem;border-radius:5px}
+.c-nre .tag,.tag.c-nre{color:var(--ink)}
+.bar-l{border-left:5px solid var(--c)}
+
+/* start */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:1.5rem;align-items:center}
+.goals{margin:0;padding-left:1.1rem}
+.goals li{margin-bottom:.35rem}
+details.teacher{border:1px dashed #BFB39E;border-radius:8px;padding:.7rem 1rem;background:#FBF8F1}
+details.teacher summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:.5rem .55rem;text-align:left;vertical-align:top}
+th{font-size:.85rem;color:var(--muted);font-weight:600}
+.notice{background:#F3ECF6;border-left:5px solid var(--neo);padding:.8rem 1rem;border-radius:6px;font-size:.93rem;margin:0 0 1rem}
+
+/* pendulum + timeline */
+.pend{width:100%;max-width:640px;display:block;margin:0 auto}
+.pend .swing{transform-origin:320px 22px;animation:swing 4.2s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(32deg)}to{transform:rotate(-32deg)}}
+@media (prefers-reduced-motion:reduce){.pend .swing{animation:none}.station{animation:none}}
+.tl-wrap{overflow-x:auto;padding-bottom:.4rem}
+.tl{position:relative;min-width:680px;height:262px;margin:1rem 0 .5rem}
+.tl .axis{position:absolute;left:0;right:0;top:124px;height:2px;background:var(--ink)}
+.tl .yr{position:absolute;top:132px;font-size:.75rem;color:var(--muted);transform:translateX(-50%)}
+.tl .tick{position:absolute;top:118px;width:1px;height:14px;background:var(--ink)}
+.tl .zone{position:absolute;font:600 .7rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tl .seg{position:absolute;height:44px;border:0;border-radius:8px;background:var(--c);color:#fff;font-weight:600;font-size:.8rem;line-height:1.1;padding:0 .45rem;text-align:left;white-space:normal;box-shadow:0 2px 0 rgba(0,0,0,.12);transition:transform .15s}
+.tl .seg.c-nre{color:var(--ink)}
+.tl .seg:hover{transform:translateY(-2px)}
+.tl .seg.sel{outline:3px solid var(--ink);outline-offset:2px}
+.tl .gap{position:absolute;top:74px;height:30px;border:1px dashed #BFB39E;border-radius:6px;font-size:.72rem;color:var(--muted);display:grid;place-items:center;background:var(--paper);text-align:center;padding:0 .3rem}
+.ctx{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.ctx h4{margin-top:0;font-size:.95rem}
+.ctx div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.8rem}
+.order-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.7rem}
+.order-grid label{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.6rem}
+.order-grid label.ok{background:var(--okbg);border-color:var(--ok)}
+.order-grid label.ko{background:var(--kobg);border-color:var(--ko)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.flip{perspective:1200px;height:400px;border:0;background:none;padding:0;text-align:left}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:1.2rem;overflow:auto}
+.flip .front{background:var(--c);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.flip.c-nre .front{color:var(--ink)}
+.flip .front .big{font-family:var(--serif);font-size:1.75rem;line-height:1.1}
+.flip .front .motto{font-family:var(--serif);font-style:italic;font-size:1.05rem;opacity:.95}
+.flip .back{background:#fff;border:2px solid var(--c);transform:rotateY(180deg);font-size:.9rem}
+.flip .back h4{margin:.2rem 0 .4rem;color:var(--c);font-size:1rem}
+.flip.c-nre .back h4{color:#8a6510}
+.flip .back ul{margin:0 0 .6rem;padding-left:1.1rem}
+.flip .back li{margin-bottom:.2rem}
+.hint{font-size:.78rem;opacity:.85}
+@media (prefers-reduced-motion:reduce){.flip .inner{transition:none}}
+
+/* webquest */
+.wq{border-left:5px solid var(--c);padding:1rem 1.2rem}
+.links{display:flex;flex-wrap:wrap;gap:.5rem;margin:.3rem 0 1rem}
+.links a{display:inline-flex;align-items:center;gap:.35rem;background:#fff;border:1px solid var(--line);padding:.35rem .65rem;border-radius:99px;font-size:.88rem;text-decoration:none;color:var(--ink)}
+.links a:hover{border-color:var(--ink)}
+.links a::after{content:"↗";font-size:.8rem;color:var(--muted)}
+
+/* fragments */
+.frag{border-top:6px solid var(--c)}
+.frag .meta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.frag .title{font-family:var(--serif);font-size:1.25rem}
+.text{font-family:var(--serif);font-size:1.07rem;line-height:1.75;background:#FFFEFA;border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem}
+.text p{margin:0 0 .8em}
+.text.poem p{margin:0 0 1em}
+.text .seg{cursor:pointer;border-radius:3px;padding:0 1px;transition:background .15s}
+.text .seg:hover{background:#F0E9DA}
+.text .seg.h0{background:#F5DF8A}
+.text .seg.h1{background:#F3C7C7}
+.text .seg.h2{background:#C9DFEE}
+.text .gapmark{color:var(--muted)}
+.pens{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.pen{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:.3rem .7rem;font-size:.85rem;display:inline-flex;gap:.4rem;align-items:center}
+.pen .dot{width:14px;height:14px;border-radius:50%}
+.pen.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.gloss{font-size:.85rem;color:var(--muted);margin-top:.6rem}
+.gloss b{color:var(--ink);font-weight:600}
+.reveal{display:none;margin-top:.6rem;padding:.7rem .9rem;border-radius:8px;font-size:.93rem}
+.reveal.show{display:block}
+.reveal.ok{background:var(--okbg)} .reveal.ko{background:var(--kobg)}
+.blindsel{max-width:260px}
+
+/* grids */
+.grid-tbl td,.grid-tbl th{text-align:center}
+.grid-tbl td:first-child,.grid-tbl th:first-child{text-align:left}
+.grid-tbl td.ok{background:var(--okbg)} .grid-tbl td.ko{background:var(--kobg)}
+.grid-tbl input{width:20px;height:20px}
+.kader{border-radius:8px;padding:.9rem 1.1rem;margin:0 0 1rem;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c)}
+.kader h4{margin-top:0}
+.kader ol{margin:0;padding-left:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 1rem}
+.chip{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:.25rem .65rem;font-size:.85rem}
+.wc{font-size:.82rem;color:var(--muted);text-align:right;margin-top:-.7rem;margin-bottom:.8rem}
+
+/* exercises */
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.tab{border:1px solid var(--line);background:var(--card);padding:.5rem .9rem;border-radius:8px;font-weight:600;font-size:.92rem}
+.tab.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tab .sc{font-weight:400;opacity:.8;margin-left:.3rem}
+.expane{display:none}.expane.on{display:block}
+.gaptext{font-family:var(--serif);font-size:1.08rem;line-height:2.1}
+.gaptext input{display:inline-block;width:150px;padding:.15rem .4rem;margin:0 .15rem;font-family:var(--sans);font-size:.95rem}
+.gaptext input.ok{border-color:var(--ok);background:var(--okbg)}
+.gaptext input.ko{border-color:var(--ko);background:var(--kobg)}
+.match-row,.sort-row{display:grid;grid-template-columns:1fr 1.6fr;gap:.8rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.sort-row{grid-template-columns:1.6fr 1fr}
+.match-row .term{font-weight:600;font-family:var(--serif);font-size:1.05rem}
+.match-row.ok select,.sort-row.ok select{border-color:var(--ok);background:var(--okbg)}
+.match-row.ko select,.sort-row.ko select{border-color:var(--ko);background:var(--kobg)}
+.fb{margin-top:.8rem;padding:.7rem 1rem;border-radius:8px;display:none;font-size:.95rem}
+.fb.show{display:block}
+.fb.good{background:var(--okbg)} .fb.mid{background:#FBF1D6} .fb.bad{background:var(--kobg)}
+.mc{margin-bottom:1rem}
+.mc .q{font-weight:600;margin-bottom:.3rem}
+.mc .expl{display:none;font-size:.9rem;color:#3a332d;margin:.3rem 0 0 .4rem}
+.mc.checked .expl{display:block}
+.collapse summary{cursor:pointer;font-weight:600;color:var(--rea)}
+
+/* results */
+.score-tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.score-tbl tr.total td{font-weight:700;border-top:2px solid var(--ink)}
+.meter{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;min-width:80px}
+.meter i{display:block;height:100%;background:var(--rea)}
+.donegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.5rem;margin:.5rem 0 1rem}
+.donegrid div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;font-size:.88rem}
+.donegrid div.y{border-color:var(--ok);background:var(--okbg)}
+
+footer.src{max-width:1240px;margin:0 auto;padding:0 1.2rem 3rem;font-size:.8rem;color:var(--muted)}
+
+/* report (print only) */
+#report{display:none}
+@media print{
+  @page{margin:16mm}
+  body{background:#fff;font-size:10.5pt}
+  .topbar,.layout,footer.src{display:none!important}
+  #report{display:block;font-family:var(--sans);color:#000}
+  #report h1{font-family:var(--serif);font-size:20pt;margin:0 0 4pt}
+  #report h2{font-family:var(--serif);font-size:14pt;margin:16pt 0 6pt;border-bottom:1.5pt solid #000;padding-bottom:3pt;break-after:avoid}
+  #report .qa{margin:0 0 8pt;break-inside:avoid}
+  #report .qa .q{font-weight:600}
+  #report .qa .a{white-space:pre-wrap;border-left:2pt solid #999;padding-left:6pt;margin-top:2pt}
+  #report .empty{color:#888;font-style:italic}
+  #report table{width:100%;border-collapse:collapse;margin:4pt 0 8pt}
+  #report th,#report td{border:0.6pt solid #999;padding:3pt 5pt;font-size:9.5pt}
+}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);padding-top:.8rem}
+  .stepper{min-width:0}
+  .stepper{position:static}
+  .stepper ol{display:flex;overflow-x:auto;gap:.3rem;padding-bottom:.4rem}
+  .stepper li{flex:0 0 auto}
+  .stepper .lbl{display:none}
+  .stepper button.active .lbl{display:inline}
+  .hero,.row2,.ctx{grid-template-columns:1fr}
+  .brand{display:none}
+  .match-row,.sort-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Gevoel <span>of</span> werkelijkheid?</div>
+    <div class="prog" aria-label="Voortgang">
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <div class="prog-label" id="progLabel">0% voltooid</div>
+    </div>
+    <div class="scorechip" id="scoreChip">Score: 0/0</div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="stepper" aria-label="Stations">
+    <ol id="stepList"></ol>
+  </nav>
+
+  <main id="main">
+
+  <!-- ===== 0 START ===== -->
+  <section class="station" data-st="0" data-title="Start">
+    <div class="kicker">Literatuur · 3de graad · Les 24</div>
+    <h2>Gevoel of werkelijkheid?</h2>
+    <div class="hero">
+      <div>
+        <p class="lead">Sinds 1800 slingert de literatuur heen en weer tussen twee polen. De ene keer kiezen schrijvers voor <strong>gevoel en verbeelding</strong>, de andere keer voor <strong>de werkelijkheid zoals ze is</strong>. In dit traject ontdek je hoe romantiek, realisme en naturalisme in de 19de eeuw ontstonden en hoe ze in de 20ste eeuw terugkeerden als nieuw realisme en neoromantiek.</p>
+        <h4>Aan het einde van dit traject kun je …</h4>
+        <ul class="goals">
+          <li>de kenmerken van romantiek, realisme en naturalisme herkennen en benoemen;</li>
+          <li>de kenmerken van nieuw realisme (en popart) en neoromantiek herkennen en benoemen;</li>
+          <li>teksten uit verschillende stromingen verklaren vanuit hun context;</li>
+          <li>zelf creatief schrijven in de stijl van een stroming.</li>
+        </ul>
+      </div>
+      <div class="panel" style="margin:0">
+        <label class="field"><span>Je naam</span><input type="text" data-k="naam" data-q="Naam" autocomplete="name"></label>
+        <label class="field"><span>Klas</span><input type="text" data-k="klas" data-q="Klas" placeholder="bv. 5DA"></label>
+        <p class="small" style="margin:0">Je antwoorden worden automatisch bewaard in deze browser. Op het einde exporteer je alles als pdf.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-top:0">Zo werkt het</h3>
+      <div class="donegrid" id="routeGrid"></div>
+      <p class="small" style="margin:0">De balk bovenaan toont je voortgang. Oefeningen met punten komen in je scorelijst bij station 9.</p>
+    </div>
+
+    <details class="teacher">
+      <summary>Voor de leerkracht: leerplandoelen III-Ned-da</summary>
+      <p class="small" style="margin-top:.6rem">Koppeling met het leerplan Nederlands III-Ned-da (Katholiek Onderwijs Vlaanderen, D/2024/13.758/276).</p>
+      <table>
+        <thead><tr><th>LPD</th><th>Inhoud</th><th>Waar in de app</th></tr></thead>
+        <tbody>
+          <tr><td>LPD 1</td><td>Onderwerp, hoofdgedachte en hoofdpunten bepalen</td><td>Leesfragmenten (4), biografie T'Hooft (5, opdr. 2), leestest (6D)</td></tr>
+          <tr><td>LPD 2</td><td>Relevante informatie selecteren; kritisch omgaan met betrouwbaarheid</td><td>Webquest (3) met beoordeling van de bronnen, zoekopdrachten (5)</td></tr>
+          <tr><td>LPD 4</td><td>Doelgericht schrijven en spreken</td><td>Gedicht schrijven en voorlezen (5, opdr. 5)</td></tr>
+          <tr><td>LPD 5</td><td>Zich creatief uitdrukken met taal</td><td>Opdr. 5 en de herschrijfopdracht (7): de kern van het traject</td></tr>
+          <tr><td>LPD 6</td><td>Doelgericht deelnemen aan interactie</td><td>Mondelinge bespreking (opdr. 3a en 4a), voorlezen</td></tr>
+          <tr><td>LPD 8</td><td>Eigen beleving en interpretatie van literaire teksten verwoorden</td><td>"Raakt het gedicht je?", "Vind je dit poëzie?", vragen bij de fragmenten</td></tr>
+          <tr><td>LPD 9</td><td>Relevantie van literatuur voor leefwereld en samenleving</td><td>Cultfiguren die jong sterven (opdr. 2), popart en de consumptiemaatschappij</td></tr>
+          <tr><td>LPD 10</td><td>Effect van taalvariëteiten</td><td>Dialect in de dialogen bij Buysse (fragment 5)</td></tr>
+          <tr><td>LPD 11</td><td>Inzicht in taalgebruik</td><td>Parlando, readymade, register (opdr. 4), ironie bij Hildebrand en Paaltjens</td></tr>
+          <tr><td>LPD 13</td><td>Woordenschat en vaktaal inzetten</td><td>Kenmerkenkaarten (2), gap fill, matching (6A–B), woordverklaringen</td></tr>
+          <tr><td>LPD 14</td><td>Strategieën inzetten (transversaal)</td><td>Markeerstift, kenmerkenchecklists, zoekstrategieën</td></tr>
+        </tbody>
+      </table>
+      <p class="small" style="margin:.6rem 0 0">Niet gedekt: LPD 3 (samenvatten), LPD 7+ (argumenteren) en LPD 12 (taalsysteem).</p>
+    </details>
+    <div class="navbtns"><span></span><button class="btn" data-go="1">Start het traject →</button></div>
+  </section>
+
+  <!-- ===== 1 SLINGER ===== -->
+  <section class="station" data-st="1" data-title="De slinger">
+    <div class="kicker">Station 1</div>
+    <h2>De slinger van de literatuur</h2>
+    <p class="lead">Een nieuwe stroming ontstaat bijna altijd als reactie op de vorige. Wie te veel gevoel ziet, zoekt de werkelijkheid op. Wie de werkelijkheid te kaal vindt, zoekt opnieuw het gevoel. Klik op een stroming op de tijdlijn om de context te bekijken.</p>
+
+    <div class="panel">
+      <svg class="pend" viewBox="0 0 640 230" role="img" aria-label="Slinger die heen en weer gaat tussen gevoel en werkelijkheid">
+        <path d="M110 190 Q320 300 530 190" fill="none" stroke="#BFB39E" stroke-width="2" stroke-dasharray="5 6"/>
+        <line x1="270" y1="22" x2="370" y2="22" stroke="#1F1A17" stroke-width="3"/>
+        <g class="swing">
+          <line x1="320" y1="22" x2="320" y2="205" stroke="#1F1A17" stroke-width="2"/>
+          <circle cx="320" cy="205" r="17" fill="#1F1A17"/>
+        </g>
+        <circle cx="320" cy="22" r="5" fill="#1F1A17"/>
+        <text x="20" y="120" font-family="Georgia,serif" font-size="17" fill="#7A1F2B" font-weight="600">GEVOEL &amp;</text>
+        <text x="20" y="142" font-family="Georgia,serif" font-size="17" fill="#7A1F2B" font-weight="600">VERBEELDING</text>
+        <text x="20" y="162" font-family="system-ui,sans-serif" font-size="12" fill="#6A625A">romantiek · neoromantiek</text>
+        <text x="620" y="120" text-anchor="end" font-family="Georgia,serif" font-size="17" fill="#3E5A6E" font-weight="600">DE WERKELIJKHEID</text>
+        <text x="620" y="142" text-anchor="end" font-family="Georgia,serif" font-size="17" fill="#3E5A6E" font-weight="600">ZOALS ZE IS</text>
+        <text x="620" y="162" text-anchor="end" font-family="system-ui,sans-serif" font-size="12" fill="#6A625A">realisme · naturalisme · nieuw realisme</text>
+      </svg>
+
+      <div class="tl-wrap"><div class="tl" id="timeline"></div></div>
+      <div id="ctxPanel" class="panel bar-l c-rom" style="margin:0;background:#FFFEFA"></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-top:0">Check: zet de stromingen in de juiste volgorde</h3>
+      <p>Geef elke stroming een nummer van 1 (oudste) tot 5 (jongste). Let op: sommige stromingen overlappen in tijd. Kijk dan naar het beginjaar.</p>
+      <div class="order-grid" id="orderGrid"></div>
+      <div class="btnrow"><button class="btn check" data-check="tijdlijn">Controleer</button></div>
+      <div class="fb" id="fb-tijdlijn"></div>
+    </div>
+    <div class="navbtns"><button class="btn ghost" data-go="0">← Vorige</button><button class="btn" data-go="2">Volgende →</button></div>
+  </section>
+
+  <!-- ===== 2 KENMERKEN ===== -->
+  <section class="station" data-st="2" data-title="Kenmerkenkaarten">
+    <div class="kicker">Station 2</div>
+    <h2>Kenmerkenkaarten</h2>
+    <p class="lead">Draai elke kaart om. Op de achterkant vind je de kenmerken, belangrijke auteurs en sleutelbegrippen. Je hebt ze nodig voor alle volgende stations.</p>
+    <div class="cards" id="cards"></div>
+    <p class="small" id="flipCount" style="margin-top:1rem"></p>
+    <div class="navbtns"><button class="btn ghost" data-go="1">← Vorige</button><button class="btn" data-go="3">Volgende →</button></div>
+  </section>
+
+  <!-- ===== 3 WEBQUEST ===== -->
+  <section class="station" data-st="3" data-title="Webquest">
+    <div class="kicker">Station 3</div>
+    <h2>Webquest: ga zelf op zoek</h2>
+    <p class="lead">Gebruik de websites hieronder om de kenmerken van elke stroming te onderzoeken. Noteer ze <strong>in je eigen woorden</strong>, niet geknipt en geplakt. Vul minstens drie stromingen in. Beoordeel ook hoe betrouwbaar je bron is.</p>
+    <div id="webquest"></div>
+    <div class="panel">
+      <label class="field"><span>Waaraan herken je een betrouwbare bron? Was de site die je gebruikte betrouwbaar? Leg uit.</span>
+        <textarea data-k="wq_reflectie" data-q="Webquest: waaraan herken je een betrouwbare bron?"></textarea></label>
+    </div>
+    <div class="navbtns"><button class="btn ghost" data-go="2">← Vorige</button><button class="btn" data-go="4">Volgende →</button></div>
+  </section>
+
+  <!-- ===== 4 FRAGMENTEN ===== -->
+  <section class="station" data-st="4" data-title="Leesfragmenten">
+    <div class="kicker">Station 4</div>
+    <h2>Leesfragmenten uit de 19de eeuw</h2>
+    <p class="lead">Lees de vijf fragmenten. Telkens doe je drie dingen:</p>
+    <ol>
+      <li><strong>Blinde proeverij:</strong> kies tot welke stroming het fragment behoort.</li>
+      <li><strong>Markeerstift:</strong> kies een kenmerk en klik op de zinnen of versregels die dat kenmerk tonen. Klik opnieuw om de markering weg te halen.</li>
+      <li><strong>Vraag:</strong> beantwoord de vraag bij het fragment.</li>
+    </ol>
+    <div id="fragments"></div>
+    <div class="panel">
+      <p style="margin:0">Heb je bij alle vijf fragmenten een stroming gekozen? Controleer dan je keuzes.</p>
+      <div class="btnrow"><button class="btn check" data-check="blind">Controleer de blinde proeverij</button></div>
+      <div class="fb" id="fb-blind"></div>
+    </div>
+    <div class="navbtns"><button class="btn ghost" data-go="3">← Vorige</button><button class="btn" data-go="5">Volgende →</button></div>
+  </section>
+
+  <!-- ===== 5 OPDRACHTEN ===== -->
+  <section class="station" data-st="5" data-title="Opdrachten 20ste eeuw">
+    <div class="kicker">Station 5</div>
+    <h2>De slinger in de 20ste eeuw</h2>
+    <p class="lead">In de jaren 60 zwaait de slinger naar de werkelijkheid (nieuw realisme en popart). Rond 1970 zwaait hij terug naar het gevoel (neoromantiek). De teksten zoek je deze keer zelf op.</p>
+
+    <!-- opdracht 1 -->
+    <div class="panel bar-l c-neo">
+      <span class="tag c-neo">Neoromantiek</span>
+      <h3>Opdracht 1: een gedicht van Jotie T'Hooft</h3>
+      <p>Jotie T'Hooft (1956–1977) is de bekendste Vlaamse neoromantische dichter. Zijn bundels heten <em>Schreeuwlandschap</em> (1975), <em>Junkieverdriet</em> (1976) en <em>Poezebeest</em> (1978). Zoek zelf een gedicht van hem, online of in de bibliotheek. Je kunt bijvoorbeeld zoeken naar "Schuldbekentenis".</p>
+      <div class="links">
+        <a href="https://www.google.com/search?q=Jotie+T%27Hooft+gedicht" target="_blank" rel="noopener">Zoek een gedicht van Jotie T'Hooft</a>
+        <a href="https://dbnl.org/tekst/zuid004krit01_01/kll00555.php" target="_blank" rel="noopener">DBNL: Kritisch Lexicon over T'Hooft</a>
+      </div>
+      <div class="notice">Deze opdracht gaat over drugs en zelfdoding. Raakt dit onderwerp je persoonlijk? Praat erover met je leerkracht of het CLB. Je kunt ook anoniem terecht bij Awel (102) of de Zelfmoordlijn (1813).</div>
+      <div class="row2">
+        <label class="field"><span>Titel van het gedicht (en bundel)</span><input type="text" data-k="o1_titel" data-q="Opdr. 1: titel van het gedicht"></label>
+        <label class="field"><span>Waar vond je het gedicht? (website of boek)</span><input type="text" data-k="o1_bron" data-q="Opdr. 1: bron"></label>
+      </div>
+      <label class="field"><span>a. Raakt het gedicht je? Waarom (niet)?</span><textarea data-k="o1_raakt" data-q="Opdr. 1a: Raakt het gedicht je? Waarom (niet)?"></textarea></label>
+      <label class="field"><span>b. Wat suggereert de titel van het gedicht?</span><textarea data-k="o1_titelsugg" data-q="Opdr. 1b: Wat suggereert de titel?"></textarea></label>
+      <label class="field"><span>c. Kies uit elke strofe één versregel die toont hoe de dichter zich voelt, bijvoorbeeld niet thuis in de wereld. Schrijf de versregel over en leg kort uit.</span><textarea data-k="o1_bewijs" data-q="Opdr. 1c: versregels als bewijs"></textarea></label>
+      <fieldset>
+        <legend>d. Welke kenmerken van de neoromantiek vind je terug? Vink aan.</legend>
+        <label class="opt"><input type="checkbox" data-k="o1_k1" data-q="Opdr. 1d: kenmerk 1 (gevoel en subjectiviteit)"> 1. Ruimte voor gevoelens en subjectiviteit</label>
+        <label class="opt"><input type="checkbox" data-k="o1_k2" data-q="Opdr. 1d: kenmerk 2 (romantische thema's)"> 2. Thema's uit de romantiek: melancholie, doodsverlangen …</label>
+        <label class="opt"><input type="checkbox" data-k="o1_k3" data-q="Opdr. 1d: kenmerk 3 (de mens / het ik)"> 3. De mens (vaak het ik van de dichter) is het onderwerp</label>
+        <label class="opt"><input type="checkbox" data-k="o1_k4" data-q="Opdr. 1d: kenmerk 4 (klassieke vorm, eindrijm)"> 4. Klassieke vorm (bv. sonnet) en eindrijm</label>
+      </fieldset>
+      <label class="field"><span>Geef bij elk aangevinkt kenmerk een voorbeeld uit het gedicht.</span><textarea data-k="o1_kuitleg" data-q="Opdr. 1d: voorbeelden bij de kenmerken"></textarea></label>
+    </div>
+
+    <!-- opdracht 2 -->
+    <div class="panel bar-l c-neo">
+      <span class="tag c-neo">Neoromantiek</span>
+      <h3>Opdracht 2: een zeer treurige prins</h3>
+      <p>De neoromantiek bracht het gevoel terug in de poëzie. T'Hooft wordt vaak een cultfiguur en een icoon van de "zwarte romantiek" genoemd. Zoek informatie over zijn leven.</p>
+      <div class="links">
+        <a href="https://dbnl.org/tekst/zuid004krit01_01/kll00555.php" target="_blank" rel="noopener">DBNL: biografie in het Kritisch Lexicon</a>
+        <a href="https://www.vrt.be/vrtnws/nl/2017/10/06/jotie-t-hooft-40-jaar-dood/" target="_blank" rel="noopener">VRT NWS: 40 jaar geleden overleden</a>
+      </div>
+      <label class="field"><span>a. Noteer minstens vier feiten uit zijn leven die tonen dat hij een extreem romantische figuur was. Vermeld je bron.</span><textarea data-k="o2_feiten" data-q="Opdr. 2a: feiten die tonen dat T'Hooft een romantische figuur was"></textarea></label>
+      <label class="field"><span>b. Lees opnieuw "Aan Rika" van Piet Paaltjens (fragment 2 in station 4). Hoe spreken Paaltjens (1867) en T'Hooft (1975) over de dood? Wat is het verschil in toon?</span><textarea data-k="o2_vergelijk" data-q="Opdr. 2b: vergelijking Paaltjens en T'Hooft"></textarea></label>
+      <label class="field"><span>c. T'Hooft wordt vergeleken met muzikanten als Jimi Hendrix, Janis Joplin, Jim Morrison en Kurt Cobain. Waarom worden kunstenaars die jong sterven vaak een cultfiguur? Wat vind jij van zo'n verheerlijking?</span><textarea data-k="o2_cult" data-q="Opdr. 2c: cultfiguren die jong sterven"></textarea></label>
+    </div>
+
+    <!-- opdracht 3 -->
+    <div class="panel bar-l c-nre">
+      <span class="tag c-nre">Nieuw realisme · popart</span>
+      <h3>Opdracht 3: popart</h3>
+      <p>In de jaren 60 zocht de kunst rechtstreeks aansluiting bij de alledaagse werkelijkheid. In de schilderkunst heette dat de popart (<em>popular art</em>).</p>
+      <div class="kader c-nre">
+        <h4>Kenmerken van de popart</h4>
+        <ol>
+          <li>Popartwerken zijn vaak in de eerste plaats <strong>decoratief</strong>. Ze bevatten geen diepere boodschap.</li>
+          <li>Ze <strong>ontlenen</strong> hun onderwerpen en zelfs hun stijl aan stripverhalen, reclame, kranten, tijdschriften …</li>
+          <li><strong>Readymades</strong>, gebruiksvoorwerpen uit de consumptiemaatschappij en afbeeldingen van beroemdheden worden het onderwerp van een kunstwerk.</li>
+        </ol>
+      </div>
+      <p>Zoek deze drie kunstwerken online op:</p>
+      <div class="links">
+        <a href="https://www.google.com/search?tbm=isch&amp;q=Andy+Warhol+Marilyn+Monroe+1962" target="_blank" rel="noopener">Andy Warhol, Marilyn Monroe (1962)</a>
+        <a href="https://www.google.com/search?tbm=isch&amp;q=Rosalyn+Drexler+The+Defenders+1963" target="_blank" rel="noopener">Rosalyn Drexler, The Defenders (1963)</a>
+        <a href="https://www.google.com/search?tbm=isch&amp;q=Keith+Haring+Cup+Man+1989" target="_blank" rel="noopener">Keith Haring, Cup Man (1989)</a>
+      </div>
+      <label class="field"><span>a. Beschrijf kort wat je op elk werk ziet. (Je bespreekt dit daarna mondeling in de klas.)</span><textarea data-k="o3_beschrijf" data-q="Opdr. 3a: beschrijving van de kunstwerken"></textarea></label>
+      <p class="qlabel">b. Welke kenmerken uit het kader zijn van toepassing? Vink aan.</p>
+      <div class="tl-wrap"><table class="grid-tbl" id="grid-pop"></table></div>
+      <div class="btnrow"><button class="btn check" data-check="popart">Controleer</button></div>
+      <div class="fb" id="fb-popart"></div>
+    </div>
+
+    <!-- opdracht 4 -->
+    <div class="panel bar-l c-nre">
+      <span class="tag c-nre">Nieuw realisme</span>
+      <h3>Opdracht 4: nieuw-realistische poëzie</h3>
+      <div class="kader c-nre">
+        <h4>Nieuw-realistische dichters …</h4>
+        <ol>
+          <li>vinden dat <strong>alles onderwerp</strong> van een gedicht kan zijn;</li>
+          <li>tonen het <strong>ongewone en verrassende</strong> in <strong>alledaagse dingen</strong>;</li>
+          <li>gebruiken <strong>readymades</strong>, kant-en-klare teksten die ze in hun gedichten opnemen;</li>
+          <li>schrijven gedichten die je niet moet voordragen, maar vertellen in <strong>parlandotoon</strong> of gewone spreektoon.</li>
+        </ol>
+      </div>
+      <p>Zoek deze drie gedichten online op en lees ze aandachtig:</p>
+      <div class="links">
+        <a href="https://www.google.com/search?q=K.+Schippers+%22De+autobezitter%22+gedicht" target="_blank" rel="noopener">K. Schippers, "De autobezitter"</a>
+        <a href="https://www.google.com/search?q=Cees+Buddingh+%22Dordrecht%2C+25+november+1963%22" target="_blank" rel="noopener">Cees Buddingh', "Dordrecht, 25 november 1963"</a>
+        <a href="https://www.google.com/search?q=Cees+Buddingh+%22Pluk+de+dag%22+marmite" target="_blank" rel="noopener">Cees Buddingh', "Pluk de dag"</a>
+      </div>
+      <label class="field"><span>a. Vind je dit poëzie? Waarom (niet)? (Je bespreekt dit daarna mondeling.)</span><textarea data-k="o4_poezie" data-q="Opdr. 4a: Vind je dit poëzie? Waarom (niet)?"></textarea></label>
+      <p class="qlabel">b. Welke kenmerken uit het kader zijn van toepassing? Vink aan.</p>
+      <div class="tl-wrap"><table class="grid-tbl" id="grid-nr"></table></div>
+      <div class="btnrow"><button class="btn check" data-check="nrgrid">Controleer</button></div>
+      <div class="fb" id="fb-nrgrid"></div>
+      <label class="field" style="margin-top:1rem"><span>c. "Dordrecht, 25 november 1963" is een bestaande mededeling. Wat verandert er als je zo'n tekst als gedicht leest?</span><textarea data-k="o4_effect" data-q="Opdr. 4c: effect van een readymade als gedicht"></textarea></label>
+    </div>
+
+    <!-- opdracht 5 -->
+    <div class="panel bar-l c-nre">
+      <span class="tag c-nre">Schrijfopdracht</span>
+      <h3>Opdracht 5: jouw nieuw-realistisch gedicht</h3>
+      <p>Schrijf een gedicht in nieuw-realistische stijl over een alledaagse gebeurtenis op school. Lees het daarna voor aan je klasgenoten.</p>
+      <p class="small" style="margin-bottom:.2rem">Inspiratie nodig?</p>
+      <div class="chips"><span class="chip">de bel van 10.10 uur</span><span class="chip">de rij aan de microgolf</span><span class="chip">een bericht op Smartschool</span><span class="chip">het menu van de refter</span><span class="chip">de printer die vastloopt</span><span class="chip">een uitgevallen les</span></div>
+      <label class="field"><span>Titel</span><input type="text" data-k="o5_titel" data-q="Opdr. 5: titel van mijn gedicht"></label>
+      <label class="field"><span>Mijn gedicht</span><textarea class="tall" data-k="o5_gedicht" data-q="Opdr. 5: mijn nieuw-realistisch gedicht" id="o5gedicht"></textarea></label>
+      <div class="wc" id="o5wc">0 woorden</div>
+      <fieldset>
+        <legend>Checklist: welke kenmerken gebruik je?</legend>
+        <label class="opt"><input type="checkbox" data-k="o5_c1" data-q="Opdr. 5 checklist: alledaags onderwerp"> Ik koos een gewoon, alledaags onderwerp.</label>
+        <label class="opt"><input type="checkbox" data-k="o5_c2" data-q="Opdr. 5 checklist: het verrassende in het gewone"> Ik toon iets ongewoons of verrassends in dat alledaagse.</label>
+        <label class="opt"><input type="checkbox" data-k="o5_c3" data-q="Opdr. 5 checklist: readymade"> Ik verwerk een readymade (een bestaande tekst, bv. een bericht of een menu).</label>
+        <label class="opt"><input type="checkbox" data-k="o5_c4" data-q="Opdr. 5 checklist: parlando"> Ik schrijf in gewone spreektoon, zonder plechtige beeldspraak.</label>
+      </fieldset>
+    </div>
+    <div class="navbtns"><button class="btn ghost" data-go="4">← Vorige</button><button class="btn" data-go="6">Volgende →</button></div>
+  </section>
+
+  <!-- ===== 6 OEFENINGEN ===== -->
+  <section class="station" data-st="6" data-title="Oefeningen">
+    <div class="kicker">Station 6</div>
+    <h2>Oefeningen</h2>
+    <p class="lead">Vier oefeningen op woordenschat, kenmerken en tekstbegrip. Na het controleren zie je je score en de verbeteringen.</p>
+    <div class="tabs" id="exTabs">
+      <button class="tab on" data-tab="gap">A. Gap fill <span class="sc" data-sc="gap"></span></button>
+      <button class="tab" data-tab="match">B. Matching <span class="sc" data-sc="match"></span></button>
+      <button class="tab" data-tab="sort">C. Sorteren <span class="sc" data-sc="sort"></span></button>
+      <button class="tab" data-tab="lees">D. Leestest <span class="sc" data-sc="lees"></span></button>
+    </div>
+
+    <div class="expane on panel" data-pane="gap">
+      <h3 style="margin-top:0">A. Vul de ontbrekende woorden in</h3>
+      <p>Kies uit de woordenbank. Twee woorden heb je niet nodig.</p>
+      <div class="chips" id="wordbank"></div>
+      <div class="gaptext" id="gaptext"></div>
+      <div class="btnrow"><button class="btn check" data-check="gap">Controleer</button></div>
+      <div class="fb" id="fb-gap"></div>
+    </div>
+
+    <div class="expane panel" data-pane="match">
+      <h3 style="margin-top:0">B. Koppel elk begrip aan de juiste omschrijving</h3>
+      <div id="matchList"></div>
+      <div class="btnrow"><button class="btn check" data-check="match">Controleer</button></div>
+      <div class="fb" id="fb-match"></div>
+    </div>
+
+    <div class="expane panel" data-pane="sort">
+      <h3 style="margin-top:0">C. Bij welke stroming hoort dit kenmerk?</h3>
+      <div id="sortList"></div>
+      <div class="btnrow"><button class="btn check" data-check="sort">Controleer</button></div>
+      <div class="fb" id="fb-sort"></div>
+    </div>
+
+    <div class="expane panel" data-pane="lees">
+      <h3 style="margin-top:0">D. Leestest: Marcellus Emants, <em>Een nagelaten bekentenis</em> (1894)</h3>
+      <details class="collapse" open><summary>Toon of verberg de tekst</summary><div class="text" id="leesText" style="margin-top:.6rem"></div></details>
+      <div id="leesQs" style="margin-top:1.2rem"></div>
+      <div class="btnrow"><button class="btn check" data-check="lees">Controleer</button></div>
+      <div class="fb" id="fb-lees"></div>
+    </div>
+    <div class="navbtns"><button class="btn ghost" data-go="5">← Vorige</button><button class="btn" data-go="7">Volgende →</button></div>
+  </section>
+
+  <!-- ===== 7 CREATIEF ===== -->
+  <section class="station" data-st="7" data-title="Creatief herschrijven">
+    <div class="kicker">Station 7</div>
+    <h2>Laat de slinger zwaaien: herschrijf een fragment</h2>
+    <p class="lead">Kies één bestaand fragment en herschrijf het in de stijl van een andere stroming. Zo merk je hoe sterk een stroming bepaalt wat je ziet en hoe je het zegt.</p>
+    <div class="panel">
+      <fieldset data-q="Herschrijfopdracht: gekozen opdracht" data-rk="cr_keuze">
+        <legend>Kies je opdracht</legend>
+        <label class="opt"><input type="radio" name="cr_keuze" value="A" data-k="cr_keuze"> <span><strong>A. Romantiek → nieuw realisme.</strong> Herschrijf het begin van <em>De Leeuw van Vlaenderen</em> (fragment 1) als een nuchter, alledaags verslag van een rit door Roeselare vandaag.</span></label>
+        <label class="opt"><input type="radio" name="cr_keuze" value="B" data-k="cr_keuze"> <span><strong>B. Realisme → naturalisme.</strong> Herschrijf de reizigers in de diligence van Hildebrand (fragment 3) zo dat erfelijkheid en milieu hun lot bepalen. Somber, zonder humor of moraal.</span></label>
+        <label class="opt"><input type="radio" name="cr_keuze" value="C" data-k="cr_keuze"> <span><strong>C. Nieuw realisme → neoromantiek.</strong> Herschrijf je eigen gedicht uit opdracht 5 als neoromantisch gedicht: het ik, gevoel, melancholie, een klassieke vorm met eindrijm.</span></label>
+      </fieldset>
+      <div class="kader" id="crTips" style="display:none"></div>
+      <label class="field"><span>Mijn herschreven tekst</span><textarea class="tall" data-k="cr_tekst" data-q="Herschrijfopdracht: mijn tekst" id="crTekst"></textarea></label>
+      <div class="wc" id="crwc">0 woorden</div>
+      <label class="field"><span>Welke kenmerken van de nieuwe stroming heb je gebruikt? Wat heb je uit het origineel weggelaten of veranderd?</span><textarea data-k="cr_reflectie" data-q="Herschrijfopdracht: reflectie"></textarea></label>
+    </div>
+    <div class="navbtns"><button class="btn ghost" data-go="6">← Vorige</button><button class="btn" data-go="8">Volgende →</button></div>
+  </section>
+
+  <!-- ===== 8 EXIT TICKET ===== -->
+  <section class="station" data-st="8" data-title="Exit ticket">
+    <div class="kicker">Station 8</div>
+    <h2>Exit ticket</h2>
+    <p class="lead">Zes vragen over de kern van dit traject. Je kunt het exit ticket maar één keer indienen. Lees dus goed.</p>
+    <div class="panel">
+      <div id="exitQs"></div>
+      <label class="field"><span>Wat neem je mee uit dit traject? Formuleer het in één zin.</span><textarea data-k="exit_open" data-q="Exit ticket: wat neem ik mee?" style="min-height:70px"></textarea></label>
+      <div class="btnrow"><button class="btn check" data-check="exit" id="exitBtn">Exit ticket indienen</button></div>
+      <div class="fb" id="fb-exit"></div>
+    </div>
+    <div class="navbtns"><button class="btn ghost" data-go="7">← Vorige</button><button class="btn" data-go="9">Naar je resultaten →</button></div>
+  </section>
+
+  <!-- ===== 9 RESULTATEN ===== -->
+  <section class="station" data-st="9" data-title="Scorelijst &amp; export">
+    <div class="kicker">Station 9</div>
+    <h2>Scorelijst en export</h2>
+    <div class="panel">
+      <h3 style="margin-top:0">Je voortgang</h3>
+      <div class="donegrid" id="doneGrid"></div>
+      <h3>Je scores</h3>
+      <table class="score-tbl" id="scoreTbl"></table>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">Exporteer als pdf</h3>
+      <p>Klik op de knop. Je browser opent het afdrukvenster: kies als printer <strong>"Opslaan als pdf"</strong> en dien het bestand in zoals je leerkracht vraagt. De pdf bevat je naam, je scorelijst en al je ingevulde antwoorden.</p>
+      <div class="btnrow">
+        <button class="btn" id="exportBtn">Exporteer als pdf</button>
+        <button class="btn ghost" id="resetBtn">Alles wissen en opnieuw beginnen</button>
+      </div>
+      <div class="fb" id="exportMsg"></div>
+    </div>
+    <div class="navbtns"><button class="btn ghost" data-go="8">← Vorige</button><span></span></div>
+  </section>
+  </main>
+</div>
+
+<footer class="src">
+  <p><strong>Bronnen van de fragmenten</strong> (DBNL, publiek domein): H. Conscience, <em>De Leeuw van Vlaenderen</em> (1838, eerste druk); P. Paaltjens (F. HaverSchmidt), "Aan Rika", <em>Snikken en grimlachjes</em> (1867; tekst 10de druk ca. 1906); Hildebrand (N. Beets), "De familie Stastok", <em>Camera Obscura</em> (7de druk 1871); M. Emants, <em>Een nagelaten bekentenis</em> (1894); C. Buysse, <em>Het recht van de sterkste</em> (1893; tekst naar de druk van 1972). Met […] zijn weglatingen aangeduid.</p>
+</footer>
+
+<div id="report"></div>
+
+<script>
+/* ================== DATA ================== */
+const STATIONS=["Start","De slinger","Kenmerkenkaarten","Webquest","Leesfragmenten","Opdrachten 20ste eeuw","Oefeningen","Creatief herschrijven","Exit ticket","Scorelijst & export"];
+const MOV={
+  rom:{naam:"Romantiek",cls:"c-rom"},
+  rea:{naam:"Realisme",cls:"c-rea"},
+  nat:{naam:"Naturalisme",cls:"c-nat"},
+  nre:{naam:"Nieuw realisme",cls:"c-nre"},
+  neo:{naam:"Neoromantiek",cls:"c-neo"}
+};
+
+const TIMELINE=[
+ {id:"rom",van:1800,tot:1860,pos:"up",row:0,periode:"1800–1860",
+  reactie:"Reactie op de Verlichting, die het verstand centraal zette. De romantici stellen daar gevoel, verbeelding en het onverklaarbare tegenover.",
+  maats:"Na de Franse Revolutie en Napoleon groeit het nationalisme. België wordt onafhankelijk in 1830 en de Vlaamse beweging ontstaat. Hendrik Conscience 'leert zijn volk lezen' met historische romans.",
+  kunst:"Schilders als Gustaf Wappers (aan hem droeg Conscience <em>De Leeuw van Vlaenderen</em> op) verheerlijken het nationale verleden. Grote natuurtaferelen, ruïnes en nachtelijke landschappen.",
+  slinger:"← Gevoel en verbeelding"},
+ {id:"rea",van:1840,tot:1880,pos:"down",row:0,periode:"1840–1880",
+  reactie:"Reactie op de overdreven verbeelding en het pathos van de romantiek. De schrijver wil de werkelijkheid zo getrouw mogelijk weergeven.",
+  maats:"De burgerij wordt de belangrijkste klasse. Wetenschap en techniek groeien snel (spoorwegen, stoommachines). Er komt meer aandacht voor feiten en waarneming.",
+  kunst:"De fotografie wordt uitgevonden (de <em>camera obscura</em> was haar voorloper). Schilders zoals Gustave Courbet schilderen gewone mensen in plaats van helden.",
+  slinger:"Werkelijkheid →"},
+ {id:"nat",van:1880,tot:1910,pos:"down",row:1,periode:"1880–1910",
+  reactie:"Een radicalere uitwerking van het realisme. De schrijver werkt als een wetenschapper: hij observeert, analyseert en experimenteert.",
+  maats:"Darwins evolutieleer en de erfelijkheidsleer veranderen het mensbeeld. De industrialisering zorgt voor armoede in fabrieksbuurten en op het platteland: 'de sociale kwestie'.",
+  kunst:"Émile Zola schrijft in Frankrijk 'experimentele romans'. In Nederland en Vlaanderen volgen Couperus, Emants en Buysse. Ook het toneel wordt naturalistisch.",
+  slinger:"Werkelijkheid →→"},
+ {id:"nre",van:1960,tot:1975,pos:"down",row:0,periode:"vanaf ca. 1960 (Vlaanderen ca. 1965)",
+  reactie:"Reactie op de Vijftigers, die met veel beeldspraak 'onbegrijpelijke' poëzie schreven. De nieuw-realisten willen het gewone leven zelf tot poëzie maken.",
+  maats:"Welvaart en consumptiemaatschappij: televisie, reclame, auto's, supermarkten. De werkelijkheid zit vol kant-en-klare beelden en teksten.",
+  kunst:"Popart (Andy Warhol, Rosalyn Drexler). Het fietswiel op een keukenkrukje van Marcel Duchamp (1913) is de grote inspiratie voor de readymade.",
+  slinger:"Werkelijkheid →"},
+ {id:"neo",van:1970,tot:1980,pos:"up",row:0,periode:"1970–1980",
+  reactie:"Gedeeltelijk een reactie op het nieuw realisme. Gevoel, subjectiviteit en het ik van de dichter keren terug.",
+  maats:"Na mei '68 en de hippiebeweging: een tegencultuur met rockmuziek, drugs en het verlangen naar een ander leven.",
+  kunst:"Rocksterren worden romantische idolen: Jimi Hendrix, Janis Joplin en Jim Morrison sterven jong. Dichters zoals Jotie T'Hooft groeien uit tot cultfiguren.",
+  slinger:"← Gevoel en verbeelding"}
+];
+
+const CARDS=[
+ {id:"rom",periode:"1800–1860",motto:"Het gevoel weet meer dan het verstand.",
+  kenm:["Gevoel, verbeelding en subjectiviteit staan boven het verstand","Het ik van de schrijver staat centraal: de kunstenaar als eenzaam, onbegrepen genie","Verheerlijking van de natuur, vaak als spiegel van de gemoedstoestand","Heimwee naar het verleden (vooral de middeleeuwen) en liefde voor het eigen volk","Weltschmerz: melancholie, onbereikbare liefde, doodsverlangen","Belangstelling voor het exotische, het geheimzinnige en het bovennatuurlijke"],
+  auteurs:"Hendrik Conscience (<em>De Leeuw van Vlaenderen</em>), Willem Bilderdijk, Piet Paaltjens (romantiek met ironie)",
+  begr:"historische roman · idealiseren · Weltschmerz · melancholie"},
+ {id:"rea",periode:"1840–1880",motto:"Schrijf de wereld zoals ze is.",
+  kenm:["De werkelijkheid wordt zo getrouw en objectief mogelijk weergegeven","Gewone mensen en het alledaagse leven, vooral van de burgerij","Nauwkeurige observatie en veel details","Personages zijn herkenbare types","De schrijver wil de lezer vaak nog iets leren of verbeteren (moraal)","Vaak humor en ironie"],
+  auteurs:"Hildebrand (Nicolaas Beets, <em>Camera Obscura</em>), Virginie en Rosalie Loveling, Anton Bergmann",
+  begr:"observatie · objectiviteit · typering · burgerij"},
+ {id:"nat",periode:"1880–1910",motto:"De mens is een product van zijn omstandigheden.",
+  kenm:["Radicaal realisme met een wetenschappelijke aanpak: de roman als experiment (Zola)","Determinisme: de mens wordt bepaald door erfelijkheid, milieu en tijd","Personages zijn machteloos, vaak zwak of zenuwziek; de ondergang is onvermijdelijk (fatalisme)","Aandacht voor het lelijke: armoede, ziekte, geweld, seksualiteit, het dierlijke in de mens","Geen moraal: de schrijver oordeelt niet","Uiterst gedetailleerde beschrijvingen, ook van de omgeving"],
+  auteurs:"Émile Zola, Louis Couperus (<em>Eline Vere</em>), Marcellus Emants (<em>Een nagelaten bekentenis</em>), Cyriel Buysse (<em>Het recht van de sterkste</em>)",
+  begr:"determinisme · erfelijkheid · milieu · fatalisme"},
+ {id:"nre",periode:"vanaf ca. 1960",motto:"Het leven zelf is de poëzie.",
+  kenm:["Alles kan onderwerp van een gedicht zijn","Het ongewone en verrassende in alledaagse dingen tonen","Readymades: kant-en-klare teksten opnemen in een gedicht","Parlando: gewone spreektoon, geen plechtige voordracht","Weinig of geen beeldspraak, geen pathos","Verwant aan de popart in de beeldende kunst"],
+  auteurs:"K. Schippers, J. Bernlef, Cees Buddingh', Armando; in Vlaanderen o.a. Herman de Coninck en Roland Jooris",
+  begr:"readymade · parlando · popart · alledaagsheid"},
+ {id:"neo",periode:"1970–1980",motto:"Het ik en het gevoel keren terug.",
+  kenm:["Opnieuw ruimte voor gevoelens en subjectiviteit","Thema's uit de romantiek komen terug: melancholie, doodsverlangen …","De mens, vaak het ik van de dichter zelf, wordt weer het onderwerp in plaats van voorwerpen","Terug naar traditionele poëzie: klassieke vormen (bv. het sonnet) en eindrijm","Ontstaat deels als reactie op het nieuw realisme"],
+  auteurs:"Jotie T'Hooft (<em>Schreeuwlandschap</em>, <em>Junkieverdriet</em>), Luuk Gruwez; in Nederland o.a. Kees Ouwens en Jan Waterman",
+  begr:"subjectiviteit · sonnet · eindrijm · doodsverlangen"}
+];
+
+const WQ=[
+ {id:"rom",links:[["Literatuurgeschiedenis.org: Romantiek","https://www.literatuurgeschiedenis.org/stromingen/romantiek"],["DBNL: De Leeuw van Vlaenderen","https://dbnl.org/tekst/cons001leeu01_01/index.php"],["DBNL: Snikken en grimlachjes","https://www.dbnl.org/tekst/have010snik03_01/"]]},
+ {id:"rea",links:[["Literatuurgeschiedenis.org: Realisme","https://www.literatuurgeschiedenis.org/stromingen/realisme-1840-1880"],["DBNL: Camera Obscura","https://dbnl.org/tekst/beet005came07_01/"]]},
+ {id:"nat",links:[["Literatuurgeschiedenis.org: Naturalisme","https://www.literatuurgeschiedenis.org/stromingen/naturalisme-1880-1910"],["DBNL: Algemeen letterkundig lexicon, naturalisme","https://dbnl.org/tekst/dela012alge01_01/dela012alge01_01_02538.php"],["DBNL: Kenmerken van de naturalistische roman","https://www.dbnl.org/tekst/anbe001kenm01_01/anbe001kenm01_01_0001.php"]]},
+ {id:"nre",links:[["DBNL: Het nieuwe realisme in Amsterdam","https://www.dbnl.org/tekst/anbe001gesc03_01/anbe001gesc03_01_0014.php"],["DBNL: Nieuw-realistische poëzie in Vlaanderen","https://dbnl.org/tekst/_die004197201_01/_die004197201_01_0059.php"],["Literatuurgeschiedenis.org: Postmodernisme (1960–2000)","https://www.literatuurgeschiedenis.org/stromingen/postmodernisme-1960-2000"]]},
+ {id:"neo",links:[["DBNL: Kritisch Lexicon, Jotie T'Hooft","https://dbnl.org/tekst/zuid004krit01_01/kll00555.php"],["VRT NWS: Jotie T'Hooft, 40 jaar dood","https://www.vrt.be/vrtnws/nl/2017/10/06/jotie-t-hooft-40-jaar-dood/"]]}
+];
+
+/* Fragments: paragraphs = arrays of segments; "…" = omission */
+const FRAGS=[
+ {id:"f1",mov:"rom",nr:1,auteur:"Hendrik Conscience",titel:"De Leeuw van Vlaenderen",jaar:"1838",poem:false,
+  noot:"Oorspronkelijke spelling van 1838: <i>y</i> = ij, <i>ae</i> = aa.",
+  pars:[
+   ["De roode morgenzon blonk twyfelachtig in het oosten, en was nog met een kleed van nachtwolken omgeven, terwyl haer zevenkleurig beeld zich glinsterend in elken dauwdruppel herhaelde;","de blaeuwe dampen der aerde hingen als een onvatbaer weefsel aen de toppen der boomen, en de kelken der ontwelkende bloemen openden zich met liefde om de jongste strael van het daglicht te ontvangen.","De nachtegael had zyne zoete liederen reeds meermalen gedurende de schemering herhaeld, maer nu verdoofde het verwarde geschater van mindere zangers zyne verleidende toonen."],
+   ["Een hoop ridderen rende stilzwygend door de velden van Rousselare.","Het gerammel hunner uitrusting en de zware stappen hunner dravers, verschrikten de vreedzame bewooners der wouden; want van tyd tot tyd wierp een hert zich uit het kreupelbosch, en vluchtte sneller dan de wind voor dit nakend gevaer.","…"],
+   ["Een jonge man ging te voet voor hen in de baen.","Lange golvende haren rolden op zyne breede schouders: blaeuwe glinsterende oogen stonden vlammend onder zyne blonde wenkbraeuwen, en een jonge baerd krulde op zyne kin.","Een wollen kolder met eenen gordel was zyn kleedsel, en een kruismes in eene lederen scheede zyn wapen.","Zichtbaer was het op zyn gelaet, dat het gezelschap, aen hetwelk hy ten leidsman diende, hem niet aengenaem was.","…","Lang van gestalte en buitengewoon sterk van leden, stapte de jongeling zoo snel voort, dat de peerden moeite hadden, om hem op eenen tred by te houden."]
+  ],
+  pens:["Verheerlijkte natuur","Verheerlijkt verleden","Geïdealiseerde held"],
+  gloss:{"dravers":"paarden","Rousselare":"Roeselare","kolder":"kledingstuk over de wapenrusting","kruismes":"dolk","leidsman":"gids","nakend":"naderend"},
+  vraag:"Hoe wordt de jonge man voorgesteld? Waarom past die voorstelling bij de romantiek?",
+  uitleg:"Romantiek. De natuur wordt geïdealiseerd (de nachtegaal, de bloemen die zich 'met liefde' openen), het verhaal speelt in de middeleeuwen (de Guldensporenslag van 1302) en de jonge Vlaming is een geïdealiseerde volksheld: lang, sterk, met vlammende ogen."},
+ {id:"f2",mov:"rom",nr:2,auteur:"Piet Paaltjens",titel:"Aan Rika",jaar:"1867",poem:true,
+  noot:"Piet Paaltjens is het pseudoniem van François HaverSchmidt. Hij schreef laat-romantische poëzie met een ironische knipoog.",
+  pars:[
+   ["Slechts éénmaal heb ik u gezien. Gij waart","Gezeten in een sneltrein, die den trein","Waar ik mee reed passeerde in volle vaart.","De kennismaking kon niet korter zijn."],
+   ["En toch, zij duurde lang genoeg om mij","Het eindloos levenspad met fletsen lach","Te doen vervolgen. Ach! geen enkel blij","Glimlachje liet ik meer, sinds ik u zag."],
+   ["Waarom ook hebt gij van dat blonde haar,","Daar de engelen aan te kennen zijn? En dan,","Waarom blauwe oogen, wonderdiep en klaar?","Gij wist toch, dat ik daar niet tegen kan!"],
+   ["En waarom mij dan zoo voorbijgesneld,","En niet, als 't weerlicht, 't rijtuig opgerukt,","En om mijn hals uw armen vastgekneld,","En op mijn mond uw lippen vastgedrukt?"],
+   ["Gij vreesdet mooglijk voor een spoorwegramp?","Maar, Rika, wat kan zaalger voor mij zijn,","Dan, onder helsch geratel en gestamp,","Met u verplet te worden door één trein?"]
+  ],
+  pens:["Onbereikbare liefde","Melancholie en doodsverlangen","Ironie"],
+  gloss:{"fletsen":"flauwe, doffe","opgerukt":"opengerukt","zaalger":"zaliger, gelukkiger","verplet":"verpletterd"},
+  vraag:"Hoe ernstig is het doodsverlangen in dit gedicht? Waaraan merk je dat de dichter met de romantiek lacht?",
+  uitleg:"Romantiek, maar met ironie. Alle romantische thema's zijn aanwezig: de onbereikbare geliefde, eeuwige droefheid, doodsverlangen. Door de overdrijving (verliefd na één blik vanuit een trein, samen sterven in een treinramp) lacht Paaltjens tegelijk met de romantische pose."},
+ {id:"f3",mov:"rea",nr:3,auteur:"Hildebrand (Nicolaas Beets)",titel:"Camera Obscura, 'De familie Stastok'",jaar:"1839",poem:false,
+  noot:"Een <i>camera obscura</i> is de voorloper van het fototoestel. De titel zegt al wat de schrijver wil: de werkelijkheid vastleggen.",
+  pars:[
+   ["In het kleine stadje D - werd, op een woensdag in de maand october, des namiddags omstreeks één ure, de steile ijzeren trede neergelaten van eene gele diligence, rijdende over D - van C - tot E - vice versa, en uit dezelve daalde, tot groote bemoddering van dengenen die hem onmiddelijk volgde, en die niemand anders was dan zijn eigen cloak, uw onderdanige dienaar Hildebrand.","Hij had gereisd met een bleeke dame, die het rooken had verboden en gedurig de kronkelbochten van haar boa had zitten te verschikken, dan eens had gezucht, dan eens ingesluimerd was, dan eens eau de cologne genomen, dan weer eens geslapen had, en altijddoor leelijk geweest was.","…","Vóór den zilveren zat een knorrig, groot, dik man, dien ikzelf niet toe dorst spreken, want hij had twee jassen over elkaar aan, een dikken rotting in de hand, een kleur als of hij zoo pas van een vechtpartij kwam, en een uitdrukking even als of hij zich gereed maakte met den eersten die hem toesprak een vechtpartij te beginnen; 't was ongetwijfeld een commissaris van politie, of een plaatsmajoor in politiek.","…","Daar naast - maar wat heb ik er aan, mijn talent te toonen in 't beschrijven van een reisgezelschap, dat volstrekt niet piquant was, en dat ik aan 't begin van dit opstel reeds vaarwel had gezegd!"],
+   ["…","Het mannetje, dat voor mij stond, had zijn opvoeding waarschijnlijk in een weeshuis begonnen, en was nu bezig haar in een diaconiehuis te voltooien.","Hij was hoog in de schouders, en stijf van knieën; droeg een langen bruinen duffelschen jas, met het teeken zijner orde op de mouw, en had onder den arm een versleten portefeuilletje, waarin de boeken van een of ander leesgezelschap werden rondgebracht."]
+  ],
+  pens:["Gedetailleerde observatie","Gewone mensen","Humor en ironie"],
+  gloss:{"diligence":"postkoets","bemoddering":"bespatting met modder","cloak":"mantel","boa":"lange sjaal van veren of bont","rotting":"wandelstok","piquant":"pikant, interessant","diaconiehuis":"armenhuis van de kerk","duffelschen":"van dikke wollen stof"},
+  vraag:"Welke details vertellen je iets over het karakter of de klasse van de reizigers? Geef twee voorbeelden.",
+  uitleg:"Realisme. Hildebrand observeert gewone, burgerlijke mensen tot in de kleinste details (kleding, gebaren, wandelstok). Hij typeert ze met humor en ironie, maar de werkelijkheid blijft herkenbaar en wordt niet verheerlijkt."},
+ {id:"f4",mov:"nat",nr:4,auteur:"Marcellus Emants",titel:"Een nagelaten bekentenis",jaar:"1894",poem:false,
+  noot:"De ik-verteller, Willem Termeer, schrijft na de dood van zijn vrouw Anna een 'bekentenis'.",
+  pars:[
+   ["Mijn vrouw is dood en al begraven.","Ik ben alleen in huis, alleen met de twee meiden.","Dus ben ik weer vrij; maar wat baat me nu die vrijheid?","…"],
+   ["Ik ben te bang voor elke opwinding, te bang voor een glas wijn, te bang voor muziek, te bang voor een vrouw; want alleen in mijn nuchtere morgenstemming ben ik me zelf meester en zeker te zullen zwijgen over mijn daad.","…"],
+   ["Zoo dikwijls ik in de spiegel kijk - nog altijd mijn gewoonte - verbaast het me, dat zoo'n bleek, tenger, onbeduidend mannetje met doffe blik, krachteloos geopende mond - velen zullen zeggen: dat mispunt - in staat is geweest zijn vrouw.... de vrouw, die hij op zijn manier toch lief heeft gehad..... te vermoorden.","…"],
+   ["In de zeldzame glasheldere, nuchtere oogenblikken, dat ik mijn verleden, als een reeks van schakels, door de noodzakelijkheid aaneengesmeed, achter me uitgestrekt ontwaarde en die ketening zag voortloopen tot in de horizont van mijn toekomst, begon ik te begrijpen, dat mijn onhandigheid, mijn gebrek aan moed en volharding, mijn behoefte aan emotie, mijn hang naar het verbodene slechts de giftige bloesems waren van zaadkorrels in mijn voorouders ontkiemd.","De wortels reikten over me heen tot in afgesloten levens en daarom zou ik ze nimmer kunnen uitroeien."]
+  ],
+  pens:["Erfelijkheid","Fatalisme (machteloosheid)","Ontleding van de psyche"],
+  gloss:{"meiden":"dienstmeisjes","onbeduidend":"zonder betekenis","mispunt":"onaangenaam mens","volharding":"doorzettingsvermogen","ontwaarde":"zag","nimmer":"nooit"},
+  vraag:"Wie of wat is volgens de verteller verantwoordelijk voor zijn karakter? Citeer een zinsdeel als bewijs.",
+  uitleg:"Naturalisme. De verteller ontleedt zichzelf als een wetenschapper. Zijn zwakheden zijn 'zaadkorrels in mijn voorouders ontkiemd' (erfelijkheid) en zijn leven is een ketting van 'door de noodzakelijkheid aaneengesmeed[e]' schakels (determinisme, fatalisme). Hij is geen held maar een bleek, zwak 'mannetje'."},
+ {id:"f5",mov:"nat",nr:5,auteur:"Cyriel Buysse",titel:"Het recht van de sterkste",jaar:"1893",poem:false,
+  noot:"Het verhaal speelt in een arm Oost-Vlaams dorp, tussen landarbeiders en stropers. Tekst naar de druk van 1972.",
+  pars:[
+   ["REUS, de wenkbrauwen gefronst, staakte schielijk het dansen.","Maar 't duurde slechts een ogenblik: hij slaakte, dof, een vloek en zijn beide grove handen om Witte Manses middel geslagen, mengde hij zich weder met haar in de wilde, beestachtige drom.","Hij had de zachte glimlach opgevangen, die Maria Beert, onder het dansen met een boerenzoon, naar Slimke Snoeck had gericht.","Een steek van jaloezie schoot in zijn hart en plots, met het vlugge, onberedeneerde beslissingsvermogen van een bruut, besloot hij, dat Maria zijn lief zou worden."],
+   ["Een vlam schoot uit zijn oog en woest, als ware 't nu Maria zelf, die hij in de armen hield, duwde hij Witte Manse enger tegen zijn brede borst.","Hij was groot van gestalte en zwaar van lichaamsbouw, met bolle wangen, met een breed, steenrood gezicht en grote, stuur en stout kijkende ogen.","…","Hij droeg een donkerkleurig, lomp gesneden pak, te kort van buis, te kort van broek; een schitterend blauwzijden dasje wuifde om zijn stoere hals; zijn zware, met grove spijkers beslagen schoenen maakten, het gekerm der harmonika en het gedruis van de dansers overheersend, een hard schrapend geluid over de morsige, vuilrode herbergvloer."],
+   ["De polka was geëindigd. Reus liet Witte Manse los en stapte recht, door het nog woelend volk, naar Maria toe."],
+   ["- Maria, wilt ge met mij 'n glas bier drinken? vroeg hij haar.","…"],
+   ["- Watblief? vroeg zij werktuiglijk, met een zweem van angst in de blik."],
+   ["- Of ge 'n glas bier wilt drinken? Zijt ge dan doof? herhaalde hij luider, haar driest met zijn vorsende ogen aankijkend."],
+   ["Zij had het woord op de tong om te weigeren, maar een soort van instinctmatige vrees weerhield haar en zij deed het niet.","…"],
+   ["Doch Witte Manse had er hen gevolgd."],
+   ["- 't Es scheune, dàt, mij te verloaten om een andere te trakteren! wierp zij Reus stout verwijtend toe. Trakteer mij dan tenminste ook!","…"],
+   ["- Sakerdzju! 'k Zal zeker moeten eindigen mee heel d'herberg te trakteren! overdreef hij."]
+  ],
+  pens:["Milieu (armoede, omgeving)","Het dierlijke in de mens","Dialect en spreektaal"],
+  gloss:{"schielijk":"plots","drom":"menigte","knevel":"snor","stuur":"nors","buis":"jasje","morsig":"vuil","vorsend":"onderzoekend","'t Es scheune, dàt":"dat is mooi (ironisch)","verloaten":"verlaten","Sakerdzju":"vloek (van het Franse 'sacré Dieu')","mee":"met"},
+  vraag:"Welke woorden in de dialogen zijn dialect? Wat is het effect van die spreektaal op jou als lezer?",
+  uitleg:"Naturalisme. Reus wordt beschreven als een 'bruut' in een 'beestachtige drom': het dierlijke in de mens. Het armoedige milieu (de 'morsige, vuilrode herbergvloer') bepaalt de personages, en Maria is machteloos tegenover 'het recht van de sterkste'. Het dialect maakt het milieu nog echter."}
+];
+
+const POP_ROWS=[["warhol","Andy Warhol, Marilyn Monroe"],["drexler","Rosalyn Drexler, The Defenders"],["haring","Keith Haring, Cup Man"]];
+/* key: 1 = must check, 0 = must not, 2 = either accepted */
+const POP_KEY={warhol:[1,0,1],drexler:[0,1,0],haring:[1,2,0]};
+const NR_ROWS=[["auto","De autobezitter (Schippers)"],["dord","Dordrecht, 25 november 1963 (Buddingh')"],["pluk","Pluk de dag (Buddingh')"]];
+const NR_KEY={auto:[1,1,0,1],dord:[1,0,1,1],pluk:[1,1,0,1]};
+
+const ORDER=[["nat","Naturalisme"],["neo","Neoromantiek"],["rom","Romantiek"],["nre","Nieuw realisme"],["rea","Realisme"]];
+const ORDER_KEY={rom:1,rea:2,nat:3,nre:4,neo:5};
+
+const GAP={
+ words:["gevoel","natuur","verleden","melancholie","objectief","experiment","erfelijkheid","milieu","determinisme","readymades","parlandotoon","neoromantiek"],
+ distract:["sonnet","popart"],
+ text:"In de romantiek (1800–1860) staan [gevoel] en verbeelding centraal. Schrijvers verheerlijken de [natuur] en het [verleden], zoals Conscience in <em>De Leeuw van Vlaenderen</em>. Typisch is ook de [melancholie]: een droevige stemming die soms tot doodsverlangen leidt. Het realisme wil de werkelijkheid zo [objectief] mogelijk weergeven, met veel oog voor het alledaagse leven. Het naturalisme gaat nog verder: Zola zag de roman als een wetenschappelijk [experiment]. Personages worden bepaald door [erfelijkheid] en [milieu]. Die opvatting heet [determinisme]. In de jaren zestig zoeken de nieuw-realisten de poëzie in het alledaagse. Ze gebruiken [readymades], kant-en-klare teksten, en schrijven in [parlandotoon]. Rond 1970 reageert de [neoromantiek] daartegen: het ik en het gevoel keren terug."
+};
+
+const MATCH=[
+ ["readymade","een bestaande, kant-en-klare tekst of voorwerp dat zonder veel aanpassing kunst wordt"],
+ ["parlando","gewone spreektoon in een gedicht"],
+ ["determinisme","de opvatting dat de mens bepaald wordt door erfelijkheid, milieu en tijd"],
+ ["milieu","de sociale omgeving waarin iemand opgroeit en leeft"],
+ ["Weltschmerz","diepe droefheid over de onvolmaaktheid van de wereld"],
+ ["popart","kunststroming die beelden uit reclame, strips en de consumptiemaatschappij gebruikt"],
+ ["historische roman","verhaal dat zich afspeelt in een vaak verheerlijkt verleden"],
+ ["idealiseren","iets mooier voorstellen dan het in werkelijkheid is"],
+ ["sonnet","klassieke dichtvorm van veertien versregels"],
+ ["fatalisme","de overtuiging dat je niets aan je lot kunt veranderen"]
+];
+
+const SORT=[
+ ["Verheerlijking van de middeleeuwen en het eigen volk","rom"],
+ ["De kunstenaar als eenzaam, onbegrepen genie","rom"],
+ ["Nauwkeurige beschrijving van het burgerlijke dagelijkse leven","rea"],
+ ["De schrijver wil de lezer nog iets leren of verbeteren","rea"],
+ ["Personages zijn machteloos tegenover erfelijkheid en milieu","nat"],
+ ["De roman als wetenschappelijk experiment","nat"],
+ ["Armoede, ziekte en het lelijke, zonder moraal","nat"],
+ ["Alles kan onderwerp van een gedicht zijn","nre"],
+ ["Een mededeling van de oudercommissie wordt een gedicht","nre"],
+ ["Gedichten in gewone spreektoon","nre"],
+ ["Terugkeer naar klassieke vormen zoals het sonnet en eindrijm","neo"],
+ ["Het eigen ik van de dichter wordt weer het onderwerp","neo"]
+];
+
+const LEES=[
+ {q:"Wat heeft de verteller gedaan?",o:["Hij is zijn vrouw ontvlucht.","Hij heeft zijn vrouw vermoord.","Hij heeft zijn twee meiden ontslagen.","Hij heeft zijn erfenis verloren."],a:1,e:"Hij is verbaasd dat zo'n 'onbeduidend mannetje' in staat was 'zijn vrouw … te vermoorden'."},
+ {q:"Waarom is hij bang voor wijn, muziek en vrouwen?",o:["Hij is ziek en mag niets meer.","Hij rouwt en wil niet genieten.","Opwinding zou hem kunnen doen praten over zijn daad.","Zijn schoonouders verbieden het hem."],a:2,e:"Alleen in zijn 'nuchtere morgenstemming' is hij 'zeker te zullen zwijgen over mijn daad'."},
+ {q:"Hoe beschrijft de verteller zichzelf in de spiegel?",o:["Als een sterke, trotse man.","Als een bleek, tenger, onbeduidend mannetje.","Als een verdrietige weduwnaar.","Als een knappe, jonge man."],a:1,e:"Het personage is geen held: hij is zwak en ziekelijk, typisch voor het naturalisme."},
+ {q:"Wat bedoelt hij met 'de giftige bloesems … van zaadkorrels in mijn voorouders ontkiemd'?",o:["Hij heeft zijn tuin verwaarloosd.","Zijn slechte eigenschappen heeft hij geërfd van zijn voorouders.","Zijn voorouders waren tuiniers.","Hij heeft zijn vrouw vergiftigd met planten."],a:1,e:"Beeldspraak voor erfelijkheid: de wortels van zijn karakter liggen bij zijn voorouders."},
+ {q:"Welk naturalistisch kenmerk toont de vorige vraag het duidelijkst?",o:["Verheerlijking van het verleden","Determinisme door erfelijkheid","Parlandotoon","Moraal: de lezer verbeteren"],a:1,e:"De mens wordt bepaald door erfelijkheid (en milieu): determinisme."},
+ {q:"Zijn verleden is 'een reeks van schakels, door de noodzakelijkheid aaneengesmeed'. Wat drukt dat beeld uit?",o:["Dat hij in de gevangenis zat.","Dat hij vrij kon kiezen.","Dat alles in zijn leven onvermijdelijk zo moest gebeuren.","Dat hij hard werkte als smid."],a:2,e:"Een ketting zonder uitweg: fatalisme. Het personage is machteloos tegenover zijn lot."},
+ {q:"Waarom past deze ik-figuur niet in de romantiek?",o:["Hij ontleedt zichzelf koel als een zwak, ziekelijk mens in plaats van een geïdealiseerde held te zijn.","Hij spreekt over de dood.","Hij schrijft in de ik-vorm.","Hij is verliefd geweest."],a:0,e:"Doodsverlangen en het ik komen ook in de romantiek voor. Het verschil zit in de nuchtere, 'wetenschappelijke' zelfontleding zonder idealisering."},
+ {q:"Wat betekent 'volharding' in 'mijn gebrek aan moed en volharding'?",o:["Vriendelijkheid","Doorzettingsvermogen","Geduld met anderen","Eerlijkheid"],a:1,e:"Volharding = doorzetten, niet opgeven."}
+];
+
+const EXIT=[
+ {q:"Welke stroming ziet de mens als een product van erfelijkheid en milieu?",o:["Romantiek","Realisme","Naturalisme","Neoromantiek"],a:2},
+ {q:"In 1975 schrijft een dichter een sonnet over zijn eigen eenzaamheid en zijn verlangen naar de dood. Bij welke stroming past dat?",o:["Nieuw realisme","Neoromantiek","Naturalisme","Realisme"],a:1},
+ {q:"Wat is een readymade in de poëzie?",o:["Een gedicht dat je snel schrijft","Een bestaande tekst die als gedicht wordt gebruikt","Een gedicht met eindrijm","Een gedicht over een schilderij"],a:1},
+ {q:"Wat is het belangrijkste verschil tussen realisme en naturalisme?",o:["Het realisme schrijft over gewone mensen, het naturalisme over helden.","Het naturalisme is wetenschappelijk en deterministisch en oordeelt niet; het realisme heeft vaak nog een moraal.","Het naturalisme schrijft alleen gedichten.","Er is geen verschil."],a:1},
+ {q:"Waarom ontstaat de neoromantiek rond 1970?",o:["Als reactie op de middeleeuwen","Gedeeltelijk als reactie op het nieuw realisme: gevoel en subjectiviteit keren terug","Omdat Zola romans schreef","Om reclameteksten te verzamelen"],a:1},
+ {q:"Welke uitspraak past het best bij de romantiek?",o:["'Alles kan onderwerp van een gedicht zijn.'","'De mens is een proefpersoon.'","'Het gevoel weet meer dan het verstand.'","'Schrijf in gewone spreektoon.'"],a:2}
+];
+
+const SCORE_ITEMS=[
+ ["tijdlijn","Station 1: volgorde van de stromingen",5],
+ ["blind","Station 4: blinde proeverij",5],
+ ["popart","Station 5: popart-raster",9],
+ ["nrgrid","Station 5: nieuw-realisme-raster",12],
+ ["gap","Station 6A: gap fill",12],
+ ["match","Station 6B: matching",10],
+ ["sort","Station 6C: sorteren",12],
+ ["lees","Station 6D: leestest",8],
+ ["exit","Station 8: exit ticket",6]
+];
+
+const CR_TIPS={
+ A:"<h4>Tips: van romantiek naar nieuw realisme</h4><ul><li>Laat de nachtegaal, de dauwdruppels en de heldhaftige jongeling weg.</li><li>Kies een alledaags detail: de bus, een parkeerplaats, een tankstation.</li><li>Schrijf in gewone spreektoon (parlando), zonder plechtige beeldspraak.</li><li>Verwerk eventueel een readymade: een verkeersbord, een dienstregeling, een reclametekst.</li></ul>",
+ B:"<h4>Tips: van realisme naar naturalisme</h4><ul><li>Laat de humor en de ironische verteller weg: niemand lacht nog.</li><li>Toon hoe erfelijkheid en milieu de reizigers bepalen (armoede, ziekte, drank, zenuwen).</li><li>Beschrijf het lelijke tot in detail: geuren, vuil, vermoeide lichamen.</li><li>Geen moraal en geen happy end: de personages kunnen niet ontsnappen.</li></ul>",
+ C:"<h4>Tips: van nieuw realisme naar neoromantiek</h4><ul><li>Maak van de gebeurtenis een spiegel van je gevoel: wat doet dit met het ik?</li><li>Gebruik romantische thema's: melancholie, eenzaamheid, verlangen naar iets dat onbereikbaar is.</li><li>Kies een klassieke vorm: kwatrijnen of een sonnet (14 verzen), met eindrijm.</li><li>Gebruik weer beeldspraak.</li></ul>"
+};
+
+/* ================== STATE ================== */
+const KEY="slinger-literatuur-5da-v1";
+let S={a:{},s:{},hl:{},flip:{},exitDone:false,cur:0};
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(S,o);}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+load();
+
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z]/g,"");
+
+/* ================== BUILD ================== */
+function buildStepper(){
+  $("#stepList").innerHTML=STATIONS.map((t,i)=>`<li><button data-go="${i}" id="step${i}"><span class="num">${i}</span><span class="lbl">${esc(t)}</span></button></li>`).join("");
+  $("#routeGrid").innerHTML=STATIONS.slice(1).map((t,i)=>`<div><strong>${i+1}.</strong> ${esc(t)}</div>`).join("");
+}
+
+function buildTimeline(){
+  const tl=$("#timeline"),min=1795,max=2006,pct=y=>((y-min)/(max-min)*100);
+  let h=`<div class="axis"></div><div class="zone" style="left:0;top:4px">↑ Gevoel &amp; verbeelding</div><div class="zone" style="left:0;bottom:2px">↓ De werkelijkheid zoals ze is</div>`;
+  [1800,1820,1840,1860,1880,1900,1920,1940,1960,1980,2000].forEach(y=>{h+=`<div class="tick" style="left:${pct(y)}%"></div><div class="yr" style="left:${pct(y)}%">${y}</div>`;});
+  h+=`<div class="gap" style="left:${pct(1912)}%;width:${pct(1958)-pct(1912)}%">1910–1960: o.a. symbolisme, modernisme, Vijftigers</div>`;
+  TIMELINE.forEach(t=>{
+    const top=t.pos==="up"?(t.row?20:62):(t.row?208:160);
+    const w=Math.max(pct(t.tot)-pct(t.van),11);
+    h+=`<button class="seg ${MOV[t.id].cls}" data-tl="${t.id}" style="left:${pct(t.van)}%;width:${w}%;top:${top}px">${MOV[t.id].naam}</button>`;
+  });
+  tl.innerHTML=h;
+  showCtx("rom");
+  $$(".seg",tl).forEach(b=>b.addEventListener("click",()=>showCtx(b.dataset.tl)));
+}
+function showCtx(id){
+  const t=TIMELINE.find(x=>x.id===id),p=$("#ctxPanel");
+  p.className="panel bar-l "+MOV[id].cls; p.style.margin="0"; p.style.background="#FFFEFA";
+  p.innerHTML=`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;align-items:baseline"><h3 style="margin:0">${MOV[id].naam} <span class="small">${t.periode}</span></h3><span class="small">Slinger: ${t.slinger}</span></div>
+  <div class="ctx"><div><h4>Reactie op …</h4>${t.reactie}</div><div><h4>Maatschappij &amp; wetenschap</h4>${t.maats}</div><div><h4>Kunst &amp; cultuur</h4>${t.kunst}</div></div>`;
+  $$("#timeline .seg").forEach(b=>b.classList.toggle("sel",b.dataset.tl===id));
+}
+function buildOrder(){
+  $("#orderGrid").innerHTML=ORDER.map(([id,n])=>`<label id="ord-${id}" class="${MOV[id].cls}"><span class="tag ${MOV[id].cls}">${n}</span><select data-k="ord_${id}" data-q="Volgorde: ${n}" style="margin-top:.5rem"><option value="">nummer …</option>${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join("")}</select></label>`).join("");
+}
+
+function buildCards(){
+  $("#cards").innerHTML=CARDS.map(c=>`<button class="flip ${MOV[c.id].cls}" data-card="${c.id}" aria-label="Kaart ${MOV[c.id].naam} omdraaien"><div class="inner">
+    <div class="face front"><div><div class="hint">${c.periode}</div><div class="big">${MOV[c.id].naam}</div></div><div class="motto">"${c.motto}"</div><div class="hint">Klik om te draaien ↻</div></div>
+    <div class="face back"><h4>Kenmerken</h4><ul>${c.kenm.map(k=>`<li>${k}</li>`).join("")}</ul><h4>Auteurs</h4><p style="margin:0 0 .5rem">${c.auteurs}</p><h4>Sleutelbegrippen</h4><p style="margin:0">${c.begr}</p></div>
+  </div></button>`).join("");
+  $$(".flip").forEach(b=>{
+    if(S.flip[b.dataset.card]) b.dataset.seen="1";
+    b.addEventListener("click",()=>{b.classList.toggle("on");S.flip[b.dataset.card]=true;save();updateFlipCount();updateProgress();});
+  });
+  updateFlipCount();
+}
+function updateFlipCount(){const n=Object.keys(S.flip).length;$("#flipCount").textContent=`Je bekeek ${n} van de 5 kaarten.`;}
+
+function buildWQ(){
+  $("#webquest").innerHTML=WQ.map(w=>`<div class="panel wq ${MOV[w.id].cls}"><span class="tag ${MOV[w.id].cls}">${MOV[w.id].naam}</span>
+   <div class="links" style="margin-top:.7rem">${w.links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>
+   <label class="field"><span>Drie kenmerken in je eigen woorden</span><textarea data-k="wq_${w.id}_ken" data-q="Webquest ${MOV[w.id].naam}: drie kenmerken"></textarea></label>
+   <div class="row2"><label class="field"><span>Een auteur en een werk</span><input type="text" data-k="wq_${w.id}_aut" data-q="Webquest ${MOV[w.id].naam}: auteur en werk"></label>
+   <label class="field"><span>Hoe betrouwbaar is de bron die je gebruikte?</span><select data-k="wq_${w.id}_betr" data-q="Webquest ${MOV[w.id].naam}: betrouwbaarheid bron"><option value="">kies …</option><option>Zeer betrouwbaar</option><option>Betrouwbaar</option><option>Twijfelachtig</option></select></label></div>
+  </div>`).join("");
+}
+
+function buildFrags(){
+  $("#fragments").innerHTML=FRAGS.map(f=>{
+    let si=0;
+    const body=f.pars.map(p=>"<p>"+p.map(s=>{
+      if(s==="…") return `<span class="gapmark">[…]</span>`;
+      const i=si++;return `<span class="seg" data-f="${f.id}" data-i="${i}">${esc(s)}</span>`;
+    }).join(f.poem?"<br>":" ")+"</p>").join("");
+    return `<div class="panel frag ${MOV[f.mov].cls}" id="frag-${f.id}">
+     <div class="meta"><div><div class="kicker" style="margin:0">Fragment ${f.nr}</div><div class="title">${esc(f.auteur)}, <em>${esc(f.titel)}</em> (${f.jaar})</div></div>
+     <label class="blindsel"><span class="small">Blinde proeverij: welke stroming?</span><select data-k="blind_${f.id}" data-q="Fragment ${f.nr}: gekozen stroming"><option value="">kies …</option><option value="rom">Romantiek</option><option value="rea">Realisme</option><option value="nat">Naturalisme</option></select></label></div>
+     <p class="small">${f.noot}</p>
+     <div class="pens" data-pens="${f.id}">${f.pens.map((p,i)=>`<button class="pen${i===0?" on":""}" data-pen="${i}"><span class="dot" style="background:${["#F5DF8A","#F3C7C7","#C9DFEE"][i]}"></span>${esc(p)}</button>`).join("")}</div>
+     <div class="text${f.poem?" poem":""}">${body}</div>
+     <div class="gloss">${Object.entries(f.gloss).map(([w,d])=>`<b>${esc(w)}</b>: ${esc(d)}`).join(" · ")}</div>
+     <div class="reveal" id="rev-${f.id}"></div>
+     <label class="field" style="margin-top:1rem"><span>${esc(f.vraag)}</span><textarea data-k="frag_${f.id}_vraag" data-q="Fragment ${f.nr} (${esc(f.auteur)}): ${esc(f.vraag)}"></textarea></label>
+    </div>`;
+  }).join("");
+  const pen={};
+  FRAGS.forEach(f=>pen[f.id]=0);
+  $$(".pens").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest(".pen");if(!b)return;$$(".pen",g).forEach(x=>x.classList.remove("on"));b.classList.add("on");pen[g.dataset.pens]=+b.dataset.pen;}));
+  $$("#fragments .seg").forEach(s=>s.addEventListener("click",()=>{
+    const f=s.dataset.f,i=s.dataset.i;S.hl[f]=S.hl[f]||{};
+    if(S.hl[f][i]===pen[f]) delete S.hl[f][i]; else S.hl[f][i]=pen[f];
+    save();paintHL();
+  }));
+  paintHL();
+}
+function paintHL(){
+  $$("#fragments .seg").forEach(s=>{const v=(S.hl[s.dataset.f]||{})[s.dataset.i];s.classList.remove("h0","h1","h2");if(v!==undefined)s.classList.add("h"+v);});
+}
+
+function buildGrid(id,rows,cols,prefix){
+  $(id).innerHTML=`<thead><tr><th></th>${cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map(([k,n])=>`<tr><td>${esc(n)}</td>${cols.map((c,j)=>`<td id="${prefix}-${k}-${j}"><input type="checkbox" data-k="${prefix}_${k}_${j}" aria-label="${esc(n)}: ${c}"></td>`).join("")}</tr>`).join("")}</tbody>`;
+}
+
+function buildGap(){
+  const bank=[...GAP.words,...GAP.distract].sort((a,b)=>a.localeCompare(b));
+  $("#wordbank").innerHTML=bank.map(w=>`<span class="chip">${w}</span>`).join("");
+  let i=0;
+  $("#gaptext").innerHTML=GAP.text.replace(/\[([^\]]+)\]/g,()=>{const n=i++;return `<input type="text" data-k="gap_${n}" data-q="Gap fill ${n+1}" aria-label="Open plek ${n+1}" autocomplete="off" spellcheck="false">`;});
+}
+function shuffled(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildMatch(){
+  const defs=shuffled(MATCH.map((m,i)=>i),7);
+  $("#matchList").innerHTML=MATCH.map(([t],i)=>`<div class="match-row" id="mr-${i}"><div class="term">${esc(t)}</div><select data-k="match_${i}" data-q="Matching: ${esc(t)}"><option value="">kies de omschrijving …</option>${defs.map(d=>`<option value="${d}">${esc(MATCH[d][1])}</option>`).join("")}</select></div>`).join("");
+}
+function buildSort(){
+  $("#sortList").innerHTML=SORT.map(([t],i)=>`<div class="sort-row" id="sr-${i}"><div>${esc(t)}</div><select data-k="sort_${i}" data-q="Sorteren: ${esc(t)}"><option value="">kies de stroming …</option>${Object.keys(MOV).map(k=>`<option value="${k}">${MOV[k].naam}</option>`).join("")}</select></div>`).join("");
+}
+function buildMC(target,list,prefix){
+  $(target).innerHTML=list.map((m,i)=>`<fieldset class="mc" id="${prefix}-${i}" data-q="${esc((i+1)+". "+m.q)}" data-rk="${prefix}_${i}"><legend class="q">${i+1}. ${esc(m.q)}</legend>${m.o.map((o,j)=>`<label class="opt" id="${prefix}-${i}-${j}"><input type="radio" name="${prefix}_${i}" value="${j}" data-k="${prefix}_${i}"> <span>${esc(o)}</span></label>`).join("")}${m.e?`<div class="expl">${esc(m.e)}</div>`:""}</fieldset>`).join("");
+}
+function buildLeesText(){
+  const f=FRAGS.find(x=>x.id==="f4");
+  $("#leesText").innerHTML=f.pars.map(p=>"<p>"+p.map(s=>s==="…"?'<span class="gapmark">[…]</span>':esc(s)).join(" ")+"</p>").join("")+`<div class="gloss">${Object.entries(f.gloss).map(([w,d])=>`<b>${esc(w)}</b>: ${esc(d)}`).join(" · ")}</div>`;
+}
+
+/* ================== INPUT BINDING ================== */
+function restoreInputs(){
+  $$("[data-k]").forEach(el=>{
+    const v=S.a[el.dataset.k];if(v===undefined)return;
+    if(el.type==="checkbox") el.checked=!!v;
+    else if(el.type==="radio") el.checked=(el.value===v);
+    else el.value=v;
+  });
+}
+document.addEventListener("input",onInput);document.addEventListener("change",onInput);
+function onInput(e){
+  const el=e.target;if(!el.dataset||!el.dataset.k)return;
+  if(el.type==="checkbox") S.a[el.dataset.k]=el.checked;
+  else if(el.type==="radio"){if(el.checked)S.a[el.dataset.k]=el.value;}
+  else S.a[el.dataset.k]=el.value;
+  if(el.dataset.k==="cr_keuze") showTips();
+  if(el.id==="o5gedicht"||el.id==="crTekst") wordCounts();
+  save();updateProgress();
+}
+function wordCounts(){
+  const c=t=>(t||"").trim().split(/\s+/).filter(Boolean).length;
+  $("#o5wc").textContent=c(S.a.o5_gedicht)+" woorden";
+  $("#crwc").textContent=c(S.a.cr_tekst)+" woorden";
+}
+function showTips(){const k=S.a.cr_keuze,b=$("#crTips");if(!k){b.style.display="none";return;}b.style.display="block";b.className="kader "+({A:"c-nre",B:"c-nat",C:"c-neo"}[k]);b.innerHTML=CR_TIPS[k];}
+
+/* ================== CHECKING ================== */
+function feedback(id,score,max,extra){
+  const fb=$("#fb-"+id),p=score/max;
+  fb.className="fb show "+(p>=.8?"good":p>=.5?"mid":"bad");
+  const msg=p===1?"Uitstekend, alles juist!":p>=.8?"Sterk gedaan.":p>=.5?"Goed op weg. Bekijk de verbeteringen.":"Nog even oefenen. Bekijk de verbeteringen en probeer opnieuw.";
+  fb.innerHTML=`<strong>${score}/${max}</strong>: ${msg}${extra?"<br>"+extra:""}`;
+}
+const CHECK={
+  tijdlijn(){let sc=0;ORDER.forEach(([id])=>{const ok=+S.a["ord_"+id]===ORDER_KEY[id];if(ok)sc++;const l=$("#ord-"+id);l.classList.remove("ok","ko");l.classList.add(ok?"ok":"ko");});
+    return [sc,5,"Juiste volgorde: romantiek (1800) → realisme (1840) → naturalisme (1880) → nieuw realisme (1960) → neoromantiek (1970)."];},
+  blind(){let sc=0;FRAGS.forEach(f=>{const v=S.a["blind_"+f.id],ok=v===f.mov;if(ok)sc++;const r=$("#rev-"+f.id);r.className="reveal show "+(ok?"ok":"ko");r.innerHTML=`<strong>${ok?"Juist!":"Niet juist."}</strong> ${esc(f.uitleg)}`;});
+    return [sc,5,"De uitleg staat nu bij elk fragment."];},
+  popart(){return gridCheck("pop",POP_ROWS,POP_KEY,3,"Warhol: decoratief + beroemdheid (1, 3). Drexler: beelden ontleend aan film, strips en kranten (2). Haring: vooral decoratief (1); de stripstijl (2) kun je ook verdedigen.");},
+  nrgrid(){return gridCheck("nr",NR_ROWS,NR_KEY,4,"De autobezitter: 1, 2, 4. Dordrecht: 1, 3 (readymade: een mededeling van de oudercommissie), 4. Pluk de dag: 1, 2, 4.");},
+  gap(){let sc=0;GAP.words.forEach((w,i)=>{const el=$(`[data-k="gap_${i}"]`),ok=norm(S.a["gap_"+i])===norm(w);if(ok)sc++;el.classList.remove("ok","ko");el.classList.add(ok?"ok":"ko");if(!ok)el.title="Juist: "+w;});
+    return [sc,12,"Fout ingevuld? Beweeg met je muis over het rode vakje om het juiste woord te zien, of verbeter en controleer opnieuw."];},
+  match(){let sc=0;MATCH.forEach((m,i)=>{const ok=S.a["match_"+i]===String(i);if(ok)sc++;const r=$("#mr-"+i);r.classList.remove("ok","ko");r.classList.add(ok?"ok":"ko");});return [sc,10];},
+  sort(){let sc=0;SORT.forEach(([t,k],i)=>{const ok=S.a["sort_"+i]===k;if(ok)sc++;const r=$("#sr-"+i);r.classList.remove("ok","ko");r.classList.add(ok?"ok":"ko");});return [sc,12];},
+  lees(){return mcCheck("lees",LEES);},
+  exit(){if(S.exitDone)return null;const answered=EXIT.every((m,i)=>S.a["exit_"+i]!==undefined);if(!answered){const fb=$("#fb-exit");fb.className="fb show mid";fb.textContent="Beantwoord eerst alle zes de vragen.";return null;}
+    const r=mcCheck("exit",EXIT);S.exitDone=true;lockExit();return r;}
+};
+function gridCheck(prefix,rows,key,ncol,extra){
+  let sc=0,max=0;rows.forEach(([k])=>{for(let j=0;j<ncol;j++){max++;const want=key[k][j],got=!!S.a[`${prefix}_${k}_${j}`];const ok=want===2||(want===1)===got;if(ok)sc++;const td=$(`#${prefix}-${k}-${j}`);td.classList.remove("ok","ko");td.classList.add(ok?"ok":"ko");}});
+  return [sc,max,extra];
+}
+function mcCheck(prefix,list){
+  let sc=0;list.forEach((m,i)=>{const v=S.a[prefix+"_"+i],fs=$(`#${prefix}-${i}`);fs.classList.add("checked");
+    m.o.forEach((o,j)=>{const l=$(`#${prefix}-${i}-${j}`);l.classList.remove("ok","ko");if(j===m.a)l.classList.add("ok");else if(String(j)===v)l.classList.add("ko");});
+    if(String(m.a)===v)sc++;});
+  return [sc,list.length];
+}
+function lockExit(){$$("#exitQs input").forEach(i=>i.disabled=true);const t=$('[data-k="exit_open"]');if(t)t.readOnly=true;const b=$("#exitBtn");b.disabled=true;b.textContent="Exit ticket ingediend";}
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-check]");if(c){const id=c.dataset.check,r=CHECK[id]();if(!r)return;S.s[id]=r[0];feedback(id,r[0],r[1],r[2]);save();updateProgress();updateScores();return;}
+  const g=e.target.closest("[data-go]");if(g){go(+g.dataset.go);return;}
+  const t=e.target.closest("[data-tab]");if(t){$$(".tab").forEach(x=>x.classList.toggle("on",x===t));$$(".expane").forEach(p=>p.classList.toggle("on",p.dataset.pane===t.dataset.tab));}
+});
+/* re-apply visual check state after reload */
+function replayChecks(){Object.keys(S.s).forEach(id=>{if(id==="exit"){mcCheck("exit",EXIT);lockExit();const it=SCORE_ITEMS.find(x=>x[0]==="exit");feedback("exit",S.s.exit,it[2]);return;}const r=CHECK[id]&&CHECK[id]();if(r)feedback(id,r[0],r[1],r[2]);});}
+
+/* ================== NAV & PROGRESS ================== */
+function go(n){
+  S.cur=n;save();
+  $$(".station").forEach(s=>s.classList.toggle("show",+s.dataset.st===n));
+  $$(".stepper button").forEach(b=>b.classList.toggle("active",+b.dataset.go===n));
+  if(n===9)renderResults();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+const len=k=>(S.a[k]||"").toString().trim().length;
+const DONE=[
+  ()=>len("naam")>0&&len("klas")>0,
+  ()=>S.s.tijdlijn!==undefined,
+  ()=>Object.keys(S.flip).length>=5,
+  ()=>WQ.filter(w=>len(`wq_${w.id}_ken`)>10).length>=3,
+  ()=>S.s.blind!==undefined,
+  ()=>[len("o1_raakt")>5,len("o2_feiten")>5,S.s.popart!==undefined,S.s.nrgrid!==undefined,len("o5_gedicht")>20].filter(Boolean).length>=4,
+  ()=>["gap","match","sort","lees"].every(k=>S.s[k]!==undefined),
+  ()=>len("cr_tekst")>40,
+  ()=>S.exitDone
+];
+function updateProgress(){
+  const d=DONE.map(f=>f());const n=d.filter(Boolean).length,p=Math.round(n/DONE.length*100);
+  $("#progFill").style.width=p+"%";$("#progLabel").textContent=p+"% voltooid";
+  d.forEach((v,i)=>$("#step"+i).classList.toggle("done",v));
+  $("#step9").classList.toggle("done",p===100);
+}
+function updateScores(){
+  let sc=0,max=0;SCORE_ITEMS.forEach(([id,,m])=>{if(S.s[id]!==undefined){sc+=S.s[id];max+=m;}});
+  $("#scoreChip").textContent=`Score: ${sc}/${max}`;
+  $$("[data-sc]").forEach(el=>{const id=el.dataset.sc,it=SCORE_ITEMS.find(x=>x[0]===id);el.textContent=S.s[id]!==undefined?`${S.s[id]}/${it[2]}`:"";});
+}
+function renderResults(){
+  const d=DONE.map(f=>f());
+  $("#doneGrid").innerHTML=STATIONS.slice(0,9).map((t,i)=>`<div class="${d[i]?"y":""}">${d[i]?"✓":"○"} ${i}. ${esc(t)}</div>`).join("");
+  let sc=0,max=0,rows="";
+  SCORE_ITEMS.forEach(([id,lbl,m])=>{const v=S.s[id];if(v!==undefined){sc+=v;max+=m;}
+    rows+=`<tr><td>${esc(lbl)}</td><td class="n">${v!==undefined?v+" / "+m:"–"}</td><td style="width:30%">${v!==undefined?`<div class="meter"><i style="width:${v/m*100}%"></i></div>`:'<span class="small">nog niet gemaakt</span>'}</td></tr>`;});
+  const all=SCORE_ITEMS.reduce((a,x)=>a+x[2],0);
+  rows+=`<tr class="total"><td>Totaal (gemaakte oefeningen)</td><td class="n">${sc} / ${max}</td><td>${max?Math.round(sc/max*100)+"%":""} <span class="small">(maximum alle oefeningen: ${all})</span></td></tr>`;
+  $("#scoreTbl").innerHTML=`<thead><tr><th>Oefening</th><th style="text-align:right">Score</th><th></th></tr></thead><tbody>${rows}</tbody>`;
+}
+
+/* ================== REPORT / PDF ================== */
+function answerOf(el){
+  if(el.matches("fieldset[data-rk]")){const v=S.a[el.dataset.rk];if(v===undefined)return "";const r=el.querySelector(`input[value="${v}"]`);return r?r.parentElement.textContent.trim():v;}
+  const v=S.a[el.dataset.k];
+  if(el.type==="checkbox")return v?"✓ aangevinkt":"";
+  if(el.tagName==="SELECT"){if(!v)return "";const o=[...el.options].find(o=>o.value===v);return o?o.textContent:v;}
+  return v||"";
+}
+function gridReport(prefix,rows,ncol,title){
+  return `<div class="qa"><div class="q">${title}</div><table><tr><th></th>${Array.from({length:ncol},(_,j)=>`<th>Kenmerk ${j+1}</th>`).join("")}</tr>${rows.map(([k,n])=>`<tr><td>${esc(n)}</td>${Array.from({length:ncol},(_,j)=>`<td style="text-align:center">${S.a[`${prefix}_${k}_${j}`]?"✓":""}</td>`).join("")}</tr>`).join("")}</table></div>`;
+}
+function buildReport(){
+  const date=new Date().toLocaleDateString("nl-BE",{day:"numeric",month:"long",year:"numeric"});
+  let h=`<h1>Gevoel of werkelijkheid? Literaire stromingen</h1><p><strong>Naam:</strong> ${esc(S.a.naam||"")} &nbsp; <strong>Klas:</strong> ${esc(S.a.klas||"")} &nbsp; <strong>Datum:</strong> ${date}</p>`;
+  let sc=0,max=0;h+=`<h2>Scorelijst</h2><table><tr><th>Oefening</th><th>Score</th></tr>`;
+  SCORE_ITEMS.forEach(([id,l,m])=>{const v=S.s[id];if(v!==undefined){sc+=v;max+=m;}h+=`<tr><td>${esc(l)}</td><td>${v!==undefined?v+" / "+m:"niet gemaakt"}</td></tr>`;});
+  h+=`<tr><td><strong>Totaal</strong></td><td><strong>${sc} / ${max}${max?" ("+Math.round(sc/max*100)+"%)":""}</strong></td></tr></table>`;
+  $$(".station").forEach(sec=>{
+    const st=+sec.dataset.st;if(st===0||st===9)return;
+    let part="";
+    if(st===2)part+=`<div class="qa"><div class="q">Kenmerkenkaarten bekeken</div><div class="a">${Object.keys(S.flip).length} van de 5</div></div>`;
+    if(st===4){FRAGS.forEach(f=>{const hl=S.hl[f.id]||{};const segs=f.pars.flat().filter(s=>s!=="…");
+      const marks=f.pens.map((p,pi)=>{const list=Object.keys(hl).filter(i=>hl[i]===pi).map(i=>"• "+segs[i]);return list.length?`<em>${esc(p)}</em>:\n${esc(list.join("\n"))}`:"";}).filter(Boolean).join("\n\n");
+      part+=`<div class="qa"><div class="q">Fragment ${f.nr}: gemarkeerde kenmerken</div><div class="a">${marks||'<span class="empty">geen markeringen</span>'}</div></div>`;});}
+    $$("[data-q]",sec).forEach(el=>{
+      if(el.closest(".mc")&&!el.matches("fieldset"))return;
+      if(el.type==="radio")return;
+      if(/^(pop|nr)_/.test(el.dataset.k||""))return;
+      const a=answerOf(el);
+      if(el.type==="checkbox"&&!a)return;
+      part+=`<div class="qa"><div class="q">${esc(el.dataset.q)}</div><div class="a">${a?esc(a):'<span class="empty">niet ingevuld</span>'}</div></div>`;
+    });
+    if(st===5){part+=gridReport("pop",POP_ROWS,3,"Opdr. 3b: popart-raster")+gridReport("nr",NR_ROWS,4,"Opdr. 4b: nieuw-realisme-raster");}
+    h+=`<h2>${st}. ${esc(sec.dataset.title)}</h2>`+part;
+  });
+  $("#report").innerHTML=h;
+}
+$("#exportBtn").addEventListener("click",()=>{
+  if(!len("naam")){const m=$("#exportMsg");m.className="fb show bad";m.textContent="Vul eerst je naam en klas in bij station 0 (Start).";return;}
+  buildReport();setTimeout(()=>window.print(),50);
+});
+$("#resetBtn").addEventListener("click",e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Zeker? Klik nogmaals om alles te wissen";b.style.borderColor="var(--ko)";b.style.color="var(--ko)";setTimeout(()=>{delete b.dataset.armed;b.textContent="Alles wissen en opnieuw beginnen";b.style.borderColor="";b.style.color="";},5000);return;}try{localStorage.removeItem(KEY);}catch(err){}S={a:{},s:{},hl:{},flip:{},exitDone:false,cur:0};location.reload();});
+window.addEventListener("beforeprint",buildReport);
+
+/* ================== INIT ================== */
+buildStepper();buildTimeline();buildOrder();buildCards();buildWQ();buildFrags();
+buildGrid("#grid-pop",POP_ROWS,["Kenmerk 1","Kenmerk 2","Kenmerk 3"],"pop");
+buildGrid("#grid-nr",NR_ROWS,["Kenmerk 1","Kenmerk 2","Kenmerk 3","Kenmerk 4"],"nr");
+buildGap();buildMatch();buildSort();buildLeesText();buildMC("#leesQs",LEES,"lees");buildMC("#exitQs",EXIT,"exit");
+restoreInputs();showTips();wordCounts();replayChecks();updateProgress();updateScores();go(S.cur||0);
+</script>
+</body>
+</html>

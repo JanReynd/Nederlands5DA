@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zinswerf · bouwen aan heldere zinnen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#16233F;--navy2:#24365C;--navy3:#3A4F7A;
+  --geel:#F5B700;--geel2:#FFE08A;--geel3:#FFF4CF;
+  --creme:#FBF6EC;--papier:#FFFFFF;--inkt:#1B1F2A;--grijs:#5B6475;--lijn:#E7DFCC;
+  --ok:#1E8E55;--okbg:#E6F5EC;--bad:#C93636;--badbg:#FBEAEA;
+  --c-O:#2F6FDE;--c-GEZ:#D23C3C;--c-LV:#1E8E55;--c-MV:#E07B12;--c-VZV:#7B4FD1;--c-HV:#0F9393;--c-BWB:#6B7487;
+  --r:18px;--sh:0 1px 0 rgba(22,35,63,.05),0 14px 34px -18px rgba(22,35,63,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Atkinson Hyperlegible',system-ui,-apple-system,Segoe UI,sans-serif;background:var(--creme);color:var(--inkt);font-size:17px;line-height:1.55}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;line-height:1.15;color:var(--navy);margin:0 0 .5em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.3rem;font-weight:800}
+h4{font-size:1.05rem;font-weight:800}
+p{margin:0 0 .8em}
+a{color:var(--navy2)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--geel);outline-offset:2px;border-radius:6px}
+b,strong{font-weight:700}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 6px 20px -10px rgba(0,0,0,.5)}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px 20px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:'Fraunces',serif;font-weight:800;font-size:1.35rem;letter-spacing:.04em;white-space:nowrap}
+.brand b{color:var(--geel)}
+.prog{flex:1;min-width:0}
+.prog-label{display:flex;justify-content:space-between;font-size:.82rem;opacity:.9;margin-bottom:5px;gap:10px}
+.prog-bar{height:14px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;border:1px solid rgba(255,255,255,.18)}
+#progFill{height:100%;width:0;border-radius:99px;background:repeating-linear-gradient(-45deg,var(--geel) 0 10px,#FFC933 10px 20px);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.hazard{height:8px;background:repeating-linear-gradient(-45deg,var(--geel) 0 14px,var(--navy) 14px 28px)}
+nav{background:var(--navy2)}
+.nav-in{max-width:1180px;margin:0 auto;display:flex;gap:6px;padding:8px 20px;overflow-x:auto;scrollbar-width:thin}
+.nav-b{border:0;background:transparent;color:#DDE4F2;padding:7px 13px;border-radius:99px;white-space:nowrap;font-size:.92rem;display:flex;align-items:center;gap:7px}
+.nav-b:hover{background:rgba(255,255,255,.08)}
+.nav-b.on{background:var(--geel);color:var(--navy);font-weight:700}
+.nb-n{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:rgba(255,255,255,.14);font-size:.75rem;font-weight:700}
+.nav-b.on .nb-n{background:var(--navy);color:var(--geel)}
+.nb-ok{color:#7BE0A6;font-weight:700}
+.nav-b.on .nb-ok{color:var(--ok)}
+
+/* ---------- layout ---------- */
+main{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+.zone{display:none;animation:fade .35s ease}
+.zone.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.zone-head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-bottom:22px}
+.zone-kicker{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:var(--geel);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:99px;margin-bottom:10px}
+.zone-lead{font-size:1.1rem;color:var(--grijs);max-width:62ch}
+.zone-art{width:220px}
+.card{background:var(--papier);border-radius:var(--r);box-shadow:var(--sh);padding:22px 24px;margin-bottom:18px;border:1px solid var(--lijn)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.mini{background:var(--creme);border:1px solid var(--lijn);border-radius:14px;padding:14px 16px}
+.mini h4{margin-bottom:.3em}
+.mini p{font-size:.95rem;margin:0}
+.theory-title{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.theory-title .ico{width:38px;height:38px;border-radius:12px;background:var(--geel3);display:grid;place-items:center;font-size:1.2rem;border:1px solid var(--geel2)}
+.tip{display:flex;gap:12px;background:var(--geel3);border:1px dashed #E2B53A;border-radius:14px;padding:12px 16px;margin-top:14px;font-size:.96rem}
+.tip b{color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.link-chip{display:inline-flex;align-items:center;gap:7px;background:var(--navy);color:#fff;text-decoration:none;padding:7px 13px;border-radius:99px;font-size:.88rem}
+.link-chip:hover{background:var(--navy2)}
+.link-chip::after{content:"↗";color:var(--geel)}
+.example{font-size:1.08rem;line-height:2.3}
+.blk{display:inline-block;padding:2px 10px;border-radius:9px;margin:2px 1px;border:2px solid;background:#fff;line-height:1.5;position:relative}
+.blk small{display:block;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.2}
+.k-O{border-color:var(--c-O);color:var(--c-O)}.k-GEZ{border-color:var(--c-GEZ);color:var(--c-GEZ)}.k-LV{border-color:var(--c-LV);color:var(--c-LV)}.k-MV{border-color:var(--c-MV);color:var(--c-MV)}.k-VZV{border-color:var(--c-VZV);color:var(--c-VZV)}.k-HV{border-color:var(--c-HV);color:var(--c-HV)}.k-BWB{border-color:var(--c-BWB);color:var(--c-BWB)}
+.blk span{color:var(--inkt)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.lg{display:inline-flex;align-items:center;gap:7px;font-size:.9rem;padding:4px 11px;border-radius:99px;background:#fff;border:1px solid var(--lijn)}
+.lg i{width:12px;height:12px;border-radius:4px;display:inline-block}
+table.schema{border-collapse:separate;border-spacing:0;width:100%;font-size:.98rem;overflow:hidden;border-radius:14px;border:1px solid var(--lijn)}
+.schema th{background:var(--navy);color:#fff;text-align:left;padding:9px 12px;font-weight:700;font-size:.85rem;letter-spacing:.03em}
+.schema td{padding:9px 12px;border-top:1px solid var(--lijn);background:#fff}
+.schema td.pv{background:#FDEDED;font-weight:700;color:var(--c-GEZ)}
+.schema td.ond{color:var(--c-O);font-weight:700}
+.schema tr.sub td{background:#F6F3FC}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.steps li{counter-increment:s;position:relative;display:block;background:var(--creme);border-radius:12px;padding:9px 12px 9px 52px;border:1px solid var(--lijn)}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--geel);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.val-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.val{border-radius:16px;padding:14px;background:var(--creme);border:1px solid var(--lijn);text-align:center}
+.val .n{font-family:'Fraunces',serif;font-weight:800;font-size:2.2rem;color:var(--navy);line-height:1}
+.val .roles{display:flex;justify-content:center;gap:5px;margin:8px 0}
+.val .roles i{width:22px;height:22px;border-radius:50%;background:var(--geel);border:2px solid var(--navy)}
+.val .roles i.empty{background:transparent;border-style:dashed;opacity:.5}
+.val p{font-size:.92rem;margin:0}
+.danger{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start}
+.danger svg{width:150px}
+.badtxt{background:var(--badbg);border-left:4px solid var(--bad);padding:8px 12px;border-radius:8px;margin:8px 0;font-size:.97rem}
+.goodtxt{background:var(--okbg);border-left:4px solid var(--ok);padding:8px 12px;border-radius:8px;margin:8px 0;font-size:.97rem}
+.goals{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.goals li{display:flex;gap:10px;align-items:flex-start}
+.goals li::before{content:"";flex:0 0 22px;height:22px;margin-top:2px;background:var(--geel);border-radius:6px;box-shadow:inset 0 0 0 2px var(--navy);transform:rotate(-4deg)}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;background:var(--navy);color:#fff;border-radius:26px;padding:36px 38px;position:relative;overflow:hidden;margin-bottom:22px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(-45deg,var(--geel) 0 14px,var(--navy) 14px 28px)}
+.hero h1{color:#fff;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;letter-spacing:-.02em;margin-bottom:.2em}
+.hero h1 em{font-style:normal;color:var(--geel)}
+.hero p{color:#D5DDED;font-size:1.12rem;max-width:48ch}
+.form-row{display:grid;grid-template-columns:1fr 160px;gap:12px;margin:18px 0 14px;max-width:520px}
+.field label{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--geel);font-weight:700;margin-bottom:4px}
+.field input{width:100%;padding:11px 14px;border-radius:12px;border:2px solid transparent;font:inherit;background:#fff;color:var(--inkt)}
+.field input:focus{border-color:var(--geel);outline:0}
+
+/* ---------- buttons ---------- */
+.btn{border:0;border-radius:12px;padding:10px 18px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:transform .12s ease,background .2s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--geel);color:var(--navy);box-shadow:0 3px 0 #C99400}
+.btn.primary:hover{background:#FFC524}
+.btn.dark{background:var(--navy);color:#fff;box-shadow:0 3px 0 #0A1328}
+.btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.top .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.btn.small{padding:6px 12px;font-size:.85rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.zone-nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+
+/* ---------- exercises ---------- */
+.ex{background:var(--papier);border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--lijn);margin:22px 0;overflow:hidden}
+.ex-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:18px 22px 12px;background:linear-gradient(180deg,var(--geel3),#fff)}
+.ex-head h3{margin:.15em 0 .3em}
+.ex-type{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy3)}
+.ex-instr{margin:0;color:var(--grijs);font-size:.97rem;max-width:75ch}
+.ex-body{padding:8px 22px 18px}
+.ex-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px;border-top:1px dashed var(--lijn);background:#FCFAF4;flex-wrap:wrap}
+.ex-foot .fb{font-weight:700;color:var(--navy)}
+.pill{flex:0 0 auto;font-size:.82rem;font-weight:700;padding:5px 12px;border-radius:99px;background:var(--navy);color:#fff;white-space:nowrap}
+.pill.good{background:var(--ok)}
+.pill.muted{background:#ECE6D6;color:var(--grijs)}
+.ctx{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:var(--navy);color:var(--geel);padding:2px 8px;border-radius:6px;margin-right:6px;vertical-align:middle}
+
+/* splitser */
+.split-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #F1ECDF}
+.num{flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:var(--navy);color:var(--geel);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.split-line{display:flex;flex-wrap:wrap;align-items:center;row-gap:8px;font-size:1.1rem;flex:1}
+.tok{padding:3px 2px}
+.gap{width:20px;height:34px;border:0;background:transparent;position:relative;padding:0;margin:0 1px}
+.gap::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:#DDD3BC;border-radius:2px;transition:.15s}
+.gap:hover::before{background:var(--geel);top:3px;bottom:3px}
+.gap.on::before{background:var(--navy);width:4px;left:8px;top:0;bottom:0}
+.gap.ok::before{background:var(--ok)}
+.gap.bad::before{background:var(--bad)}
+.gap.miss::before{background:transparent;border-left:3px dashed var(--bad);width:0;top:0;bottom:0}
+.mark{font-weight:700;font-size:1.1rem;margin-left:6px}
+.mark.y{color:var(--ok)}.mark.n{color:var(--bad)}
+
+/* keuzes */
+.choice-row{display:grid;grid-template-columns:minmax(200px,1fr) auto;gap:10px 18px;align-items:center;padding:11px 12px;border-radius:12px;margin:4px 0}
+.choice-row:nth-child(odd){background:#FCFAF4}
+.choice-row.is-ok{background:var(--okbg)}
+.choice-row.is-bad{background:var(--badbg)}
+.cr-q{font-size:1.02rem}
+.cr-x{grid-column:1/-1;font-size:.9rem;color:var(--grijs)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.seg-b{border:2px solid var(--lijn);background:#fff;border-radius:10px;padding:6px 12px;font-size:.92rem;color:var(--navy);font-weight:700;min-width:44px}
+.seg-b:hover:not([disabled]){border-color:var(--navy)}
+.seg-b.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.seg-b.right{box-shadow:0 0 0 3px var(--ok)}
+.seg-b[disabled]{cursor:default}
+
+/* ontleden */
+.ol-sent{padding:14px 0;border-bottom:1px solid #F1ECDF}
+.ol-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.ol-chunks{display:flex;flex-wrap:wrap;gap:10px}
+.chunk{border:2px solid var(--lijn);border-radius:12px;padding:8px 10px 10px;background:#fff;min-width:120px;border-top-width:6px}
+.chunk .w{font-size:1.05rem;margin-bottom:6px;font-weight:700}
+.chunk select{width:100%;font:inherit;font-size:.86rem;padding:5px 6px;border-radius:8px;border:1px solid var(--lijn);background:#FCFAF4}
+.chunk.ok{background:var(--okbg)}
+.chunk.bad{background:var(--badbg)}
+.chunk .corr{font-size:.8rem;color:var(--bad);margin-top:4px;font-weight:700}
+.wgng{display:flex;gap:6px;align-items:center;font-size:.9rem}
+
+/* zinsbouwer */
+.bw-item{padding:14px 0;border-bottom:1px solid #F1ECDF}
+.bw-line{min-height:54px;border:2px dashed #D9CDAF;border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#FFFDF7;margin:8px 0}
+.bw-line.empty::before{content:"Klik op de blokken hieronder om je zin te bouwen…";color:#A89F8A;font-size:.92rem;padding-left:6px}
+.bw-pool{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:0;border-radius:9px;padding:7px 12px;background:var(--geel);color:var(--navy);font-weight:700;box-shadow:0 3px 0 #C99400;font-size:1rem}
+.tile.in{background:var(--navy);color:#fff;box-shadow:0 3px 0 #0A1328}
+.tile[disabled]{cursor:default}
+.bw-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.bw-sol{font-size:.92rem;margin-top:6px}
+
+/* dialoog */
+.chat{display:flex;flex-direction:column;gap:10px;padding:8px 0}
+.bubble{max-width:78%;padding:10px 14px;border-radius:16px;font-size:1.02rem}
+.bubble.jij{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.bubble.col{align-self:flex-start;background:#F2ECDD;border-bottom-left-radius:4px}
+.bubble .who{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:2px}
+.bubble.col.ok{box-shadow:0 0 0 3px var(--ok)}
+.bubble.col.bad{box-shadow:0 0 0 3px var(--bad)}
+.judge{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.bubble textarea{margin-top:8px}
+.model{font-size:.92rem;margin-top:6px;color:var(--ok);font-weight:700}
+
+textarea,.inp{width:100%;font:inherit;font-size:1rem;padding:10px 12px;border-radius:12px;border:2px solid var(--lijn);background:#fff;resize:vertical;color:var(--inkt)}
+textarea:focus,.inp:focus{border-color:var(--navy);outline:0}
+textarea[disabled]{background:#F7F4EC}
+
+/* markeren */
+.mk-item{padding:16px 0;border-bottom:1px solid #F1ECDF}
+.mk-instr{font-size:.92rem;font-weight:700;color:var(--navy3);margin-bottom:6px}
+.mk-sent{display:flex;flex-wrap:wrap;gap:4px;font-size:1.08rem;line-height:1.4;margin-bottom:10px}
+.mtok{border:0;background:transparent;border-radius:7px;padding:3px 5px;color:var(--inkt);border-bottom:2px solid transparent}
+.mtok:hover:not([disabled]){background:var(--geel3)}
+.mtok.on{background:var(--geel);color:var(--navy);font-weight:700}
+.mtok.t{border-bottom-color:var(--ok)}
+.mtok.on.bad{background:#F6C9C9}
+.mtok.on.t{background:#BDE8CF}
+.mtok[disabled]{cursor:default}
+.check-list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
+.check-list label{display:flex;gap:8px;align-items:center;font-size:.93rem;cursor:pointer}
+details.modelbox{margin-top:10px;background:var(--okbg);border-radius:12px;padding:10px 14px}
+details.modelbox summary{cursor:pointer;font-weight:700;color:var(--ok)}
+
+/* webquest */
+.wq{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:14px 0;border-bottom:1px solid #F1ECDF}
+.wq .q{font-weight:700;margin-bottom:6px}
+
+/* begrippen & gapfill */
+.bg-row{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:center;padding:8px 10px;border-radius:12px}
+.bg-row:nth-child(odd){background:#FCFAF4}
+.bg-row .term{font-weight:700;color:var(--navy)}
+.bg-row select{font:inherit;font-size:.92rem;padding:7px 8px;border-radius:9px;border:2px solid var(--lijn);width:100%;background:#fff}
+.bg-row.ok{background:var(--okbg)}.bg-row.bad{background:var(--badbg)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:12px;background:var(--navy);border-radius:14px;margin-bottom:14px}
+.bank span{background:var(--geel);color:var(--navy);font-weight:700;padding:4px 10px;border-radius:8px;font-size:.92rem}
+.bank span.used{opacity:.35;text-decoration:line-through}
+.gaptext{font-size:1.06rem;line-height:2.4}
+.gin{display:inline-block;width:150px;font:inherit;font-size:1rem;padding:2px 8px;border:0;border-bottom:3px solid var(--navy);background:var(--geel3);border-radius:6px 6px 0 0;text-align:center}
+.gin.ok{background:var(--okbg);border-color:var(--ok)}
+.gin.bad{background:var(--badbg);border-color:var(--bad)}
+.gcorr{font-size:.8rem;color:var(--ok);font-weight:700}
+
+/* exit */
+.mc{padding:14px 0;border-bottom:1px solid #F1ECDF}
+.mc-q{font-weight:700;margin-bottom:8px}
+.mc-opts{display:grid;gap:6px}
+.mc-o{text-align:left;border:2px solid var(--lijn);background:#fff;border-radius:12px;padding:9px 14px;display:flex;gap:10px;align-items:flex-start}
+.mc-o b{flex:0 0 24px;height:24px;border-radius:7px;background:var(--creme);display:grid;place-items:center;font-size:.85rem;color:var(--navy)}
+.mc-o.on{border-color:var(--navy);background:#EEF2FA}
+.mc-o.on b{background:var(--navy);color:var(--geel)}
+.mc-o.right{border-color:var(--ok);background:var(--okbg)}
+.mc-o.wrong{border-color:var(--bad);background:var(--badbg)}
+.mc-x{font-size:.92rem;color:var(--grijs);margin-top:6px}
+
+/* rapport */
+.score-table{width:100%;border-collapse:collapse;font-size:.96rem}
+.score-table th{text-align:left;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--grijs);padding:8px;border-bottom:2px solid var(--navy)}
+.score-table td{padding:9px 8px;border-bottom:1px solid var(--lijn)}
+.score-table tr.tot td{font-weight:700;border-top:2px solid var(--navy);border-bottom:0}
+.st{font-weight:700;font-size:.85rem;padding:3px 9px;border-radius:99px}
+.st.d{background:var(--okbg);color:var(--ok)}.st.o{background:#F1ECDF;color:var(--grijs)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
+.badge{text-align:center;padding:12px 8px;border-radius:16px;background:var(--creme);border:1px solid var(--lijn);font-size:.82rem;font-weight:700;color:var(--grijs)}
+.badge svg{width:56px;height:56px;display:block;margin:0 auto 4px;filter:grayscale(1) opacity(.35)}
+.badge.got{background:#fff;color:var(--navy);border-color:var(--geel)}
+.badge.got svg{filter:none}
+.bar-mini{height:8px;border-radius:99px;background:#EFE8D8;overflow:hidden;width:110px;display:inline-block;vertical-align:middle}
+.bar-mini i{display:block;height:100%;background:var(--ok)}
+
+/* modal & toast */
+.overlay{position:fixed;inset:0;background:rgba(15,22,40,.6);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:22px;max-width:900px;width:100%;padding:26px 28px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.modal table{width:100%;border-collapse:collapse;font-size:.93rem;margin:10px 0 16px}
+.modal th,.modal td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--lijn);vertical-align:top}
+.modal th{background:var(--navy);color:#fff;font-size:.8rem;letter-spacing:.05em}
+.modal td:first-child{font-weight:700;white-space:nowrap;color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:200;transition:transform .35s cubic-bezier(.2,.9,.2,1.2);font-weight:700;max-width:90vw;border-left:6px solid var(--geel)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:300;pointer-events:none;animation:fall linear forwards;border-radius:2px}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+
+#print{display:none}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding:28px 22px}
+  .hero svg{max-width:300px;margin:0 auto}
+  .zone-head{grid-template-columns:1fr}
+  .zone-art{width:160px}
+  .danger{grid-template-columns:1fr}
+  .danger svg{width:120px}
+  .choice-row{grid-template-columns:1fr}
+  .seg{justify-content:flex-start}
+  .bg-row{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .top-in{flex-wrap:wrap;gap:10px}
+  .prog{order:3;flex-basis:100%}
+  .bubble{max-width:94%}
+}
+
+/* ---------- print (pdf-export) ---------- */
+@media print{
+  @page{size:A4;margin:16mm 14mm}
+  body{background:#fff;font-size:10.5pt;color:#000}
+  .top,main,.overlay,.toast,.confetti{display:none!important}
+  #print{display:block}
+  #print h1{font-family:'Fraunces',Georgia,serif;font-size:20pt;margin:0 0 2mm;color:#16233F}
+  #print h2{font-size:13pt;margin:7mm 0 2mm;padding-bottom:1mm;border-bottom:2px solid #16233F;page-break-after:avoid}
+  #print h3{font-size:11pt;margin:4mm 0 1.5mm;page-break-after:avoid}
+  #print table{width:100%;border-collapse:collapse;margin-bottom:3mm;page-break-inside:auto}
+  #print tr{page-break-inside:avoid}
+  #print th,#print td{border:1px solid #bbb;padding:1.4mm 2mm;text-align:left;vertical-align:top;font-size:9.5pt}
+  #print th{background:#EEF1F7}
+  #print .y{color:#1E8E55;font-weight:700}
+  #print .n{color:#C93636;font-weight:700}
+  #print .meta{display:flex;gap:10mm;font-size:10.5pt;margin-bottom:3mm}
+  #print .stripe{height:3mm;background:repeating-linear-gradient(-45deg,#F5B700 0 3mm,#16233F 3mm 6mm);margin-bottom:4mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print .open{white-space:pre-wrap;border:1px solid #bbb;padding:2mm;margin-bottom:2mm;min-height:8mm}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= TOP ================= -->
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#" data-go="start" aria-label="Zinswerf, naar start">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 40a22 22 0 0 1 44 0z" fill="#F5B700"/><rect x="6" y="40" width="52" height="7" rx="3.5" fill="#F5B700"/><rect x="28" y="18" width="8" height="22" rx="3" fill="#16233F" opacity=".25"/><path d="M18 40a14 14 0 0 1 8-12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg>
+      <span>ZINS<b>WERF</b></span>
+    </a>
+    <div class="prog" aria-live="polite">
+      <div class="prog-label"><span id="progTxt">0 / 17 opdrachten af</span><span id="scoreTxt">Score: –</span></div>
+      <div class="prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progBar"><div id="progFill"></div></div>
+    </div>
+    <button class="btn ghost small" id="teacherBtn" type="button">Voor de leraar</button>
+  </div>
+  <div class="hazard"></div>
+  <nav id="nav" aria-label="Werfzones"></nav>
+</header>
+
+<main>
+
+<!-- ================= START ================= -->
+<section class="zone" id="start">
+  <div class="hero">
+    <div>
+      <span class="zone-kicker">Syntaxis · 3de graad</span>
+      <h1>Welkom op de <em>Zinswerf</em></h1>
+      <p>Zinnen zijn bouwwerken. Hier leer je met welke blokken je bouwt, wie de bouwplannen tekent en hoe je voorkomt dat een zin instort. Zet je helm op!</p>
+      <div class="form-row">
+        <div class="field"><label for="inName">Voor- en achternaam</label><input id="inName" class="inp" autocomplete="name" placeholder="bv. Noor Peeters"></div>
+        <div class="field"><label for="inKlas">Klas</label><input id="inKlas" class="inp" placeholder="bv. 5WEWI"></div>
+      </div>
+      <button class="btn primary" data-go="z1" type="button">Start de werf →</button>
+    </div>
+    <svg viewBox="0 0 420 320" role="img" aria-label="Bouwkraan die een zinsblok optilt">
+      <rect x="0" y="292" width="420" height="4" fill="#3A4F7A"/>
+      <!-- toren -->
+      <g stroke="#F5B700" stroke-width="4" fill="none">
+        <path d="M72 292V52M100 292V52"/>
+        <path d="M72 292l28-30-28-30 28-30-28-30 28-30-28-30 28-30"/>
+      </g>
+      <!-- giek -->
+      <g stroke="#F5B700" stroke-width="4" fill="none">
+        <path d="M30 52h360M30 70h360"/>
+        <path d="M30 70l18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18"/>
+        <path d="M86 52L86 18M86 18L30 52M86 18L390 52"/>
+      </g>
+      <rect x="22" y="72" width="40" height="30" rx="4" fill="#3A4F7A"/>
+      <rect x="104" y="72" width="34" height="26" rx="4" fill="#24365C" stroke="#F5B700" stroke-width="2"/>
+      <rect x="110" y="78" width="22" height="10" rx="2" fill="#9CC3FF" opacity=".7"/>
+      <!-- kabel + blok -->
+      <path d="M318 70v92" stroke="#DDE4F2" stroke-width="2"/>
+      <path d="M318 162l-30 22M318 162l30 22" stroke="#DDE4F2" stroke-width="2"/>
+      <g class="swing">
+        <rect x="272" y="184" width="92" height="42" rx="8" fill="#F5B700"/>
+        <text x="318" y="212" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="20" fill="#16233F">gezegde</text>
+      </g>
+      <!-- gestapelde blokken -->
+      <rect x="150" y="250" width="118" height="42" rx="8" fill="#2F6FDE"/>
+      <text x="209" y="277" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="Atkinson Hyperlegible,sans-serif">onderwerp</text>
+      <rect x="272" y="250" width="132" height="42" rx="8" fill="#1E8E55"/>
+      <text x="338" y="277" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="Atkinson Hyperlegible,sans-serif">lijdend vw.</text>
+      <rect x="196" y="208" width="66" height="38" rx="8" fill="#6B7487"/>
+      <text x="229" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Atkinson Hyperlegible,sans-serif">BWB</text>
+    </svg>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="theory-title"><span class="ico">🎯</span><h3>Wat kun je na deze werf?</h3></div>
+      <ul class="goals">
+        <li>Ik kan een zin opdelen in woordgroepen en die woordgroepen benoemen.</li>
+        <li>Ik kan een zin ontleden: gezegde, onderwerp, voorwerpen en bijwoordelijke bepalingen.</li>
+        <li>Ik kan uitleggen hoe het werkwoord als regisseur de zinsbouw bepaalt (valentie).</li>
+        <li>Ik kan de woordvolgorde verklaren: inversie, nevenschikking, onderschikking, SVO en SOV.</li>
+        <li>Ik herken moeilijke zinsconstructies en herschrijf ze tot heldere zinnen.</li>
+        <li>Ik zoek gericht informatie op betrouwbare taaladviessites.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="theory-title"><span class="ico">🧭</span><h3>Zo werkt de werf</h3></div>
+      <ol class="steps">
+        <li>Werk de zones van links naar rechts af. Lees eerst het bouwplan (theorie) en start dan de opdrachten.</li>
+        <li>Klik bij elke opdracht op <b>Controleer</b>. Je krijgt meteen feedback en je score komt in de scorelijst.</li>
+        <li>De gele balk bovenaan toont je voortgang. Per afgewerkte zone verdien je een helm.</li>
+        <li>Je antwoorden worden bewaard in deze browser. Sluit je af? Dan werk je later gewoon verder.</li>
+        <li>Rond af met het exit ticket en exporteer je werk in het <b>Rapport</b> als pdf.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ZONE 1 ================= -->
+<section class="zone" id="z1">
+  <div class="zone-head">
+    <div>
+      <span class="zone-kicker">Zone 1 · Bouwstenen</span>
+      <h2>Een zin bouw je met blokken</h2>
+      <p class="zone-lead">Een zin is geen rij losse woorden. Woorden klitten samen tot <b>woordgroepen</b>: de bouwstenen van de zin. Elke woordgroep heeft een <b>kern</b> (het hoofd) en daar haalt ze haar naam vandaan.</p>
+    </div>
+    <svg class="zone-art" viewBox="0 0 220 170" aria-hidden="true">
+      <rect x="10" y="118" width="96" height="40" rx="8" fill="#2F6FDE"/><rect x="112" y="118" width="98" height="40" rx="8" fill="#6B7487"/>
+      <rect x="36" y="72" width="70" height="40" rx="8" fill="#F5B700"/><rect x="112" y="72" width="72" height="40" rx="8" fill="#1E8E55"/>
+      <rect x="70" y="26" width="80" height="40" rx="8" fill="#D23C3C"/>
+      <g fill="#fff" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="13" text-anchor="middle">
+        <text x="58" y="143">ZN-groep</text><text x="161" y="143">BW-groep</text><text x="71" y="97" fill="#16233F">VZ-groep</text><text x="148" y="97">BN-groep</text><text x="110" y="51">WW-groep</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="card">
+    <div class="theory-title"><span class="ico">📐</span><h3>Bouwplan: woordgroepen herkennen</h3></div>
+    <p class="example">
+      <span class="blk k-O"><small>ZN-groep · kern: drummer</small><span>De jonge drummer</span></span>
+      <span class="blk k-GEZ"><small>WW-groep</small><span>heeft</span></span>
+      <span class="blk k-BWB"><small>BW-groep · kern: gisteravond</small><span>gisteravond</span></span>
+      <span class="blk k-VZV"><small>VZ-groep · kern: op</small><span>op het grote podium</span></span>
+      <span class="blk k-GEZ"><small>WW-groep</small><span>gespeeld.</span></span>
+    </p>
+    <div class="grid3" style="margin-top:12px">
+      <div class="mini"><h4>ZN-groep</h4><p>Kern = zelfstandig naamwoord of voornaamwoord.<br><i>die nieuwe coach van ons team</i></p></div>
+      <div class="mini"><h4>WW-groep</h4><p>Kern = werkwoord(en). Kan in stukken uit elkaar staan.<br><i>heeft … gespeeld</i></p></div>
+      <div class="mini"><h4>VZ-groep</h4><p>Begint met een voorzetsel als kern.<br><i>na de laatste repetitie</i></p></div>
+      <div class="mini"><h4>BW-groep</h4><p>Kern = bijwoord.<br><i>vrijwel altijd</i></p></div>
+      <div class="mini"><h4>BN-groep</h4><p>Kern = bijvoeglijk naamwoord.<br><i>erg trots op haar broer</i></p></div>
+    </div>
+    <div class="tip"><span>💡</span><div><b>Verplaatsproef:</b> kun je een groep woorden als één geheel vooraan in de zin zetten zonder dat de zin onzin wordt? Dan heb je één blok te pakken. <i>Gisteravond heeft de jonge drummer op het grote podium gespeeld.</i></div></div>
+    <div class="links">
+      <a class="link-chip" href="https://e-ans.ivdnt.org/" target="_blank" rel="noopener">e-ANS: de online grammatica</a>
+      <a class="link-chip" href="https://www.slo.nl/thema/vakspecifieke-thema/nederlands/leerlijn-begrippen-taalbeschouwing/" target="_blank" rel="noopener">SLO: begrippen taalbeschouwing</a>
+    </div>
+  </div>
+
+  <div class="ex" data-ex="splits"></div>
+  <div class="ex" data-ex="wgsoort"></div>
+
+  <div class="zone-nav"><button class="btn ghost" data-go="start" type="button">← Start</button><button class="btn primary" data-go="z2" type="button">Naar zone 2 →</button></div>
+</section>
+
+<!-- ================= ZONE 2 ================= -->
+<section class="zone" id="z2">
+  <div class="zone-head">
+    <div>
+      <span class="zone-kicker">Zone 2 · Rollen in de zin</span>
+      <h2>Wie doet wat op de werf?</h2>
+      <p class="zone-lead">Elke zin heeft twee hoofdrollen: het <b>onderwerp</b> en het <b>gezegde</b>, wat je over dat onderwerp zegt. Daarrond staan voorwerpen (noodzakelijke aanvullingen) en bijwoordelijke bepalingen (meestal extra informatie).</p>
+    </div>
+    <svg class="zone-art" viewBox="0 0 220 170" aria-hidden="true">
+      <circle cx="60" cy="58" r="22" fill="#2F6FDE"/><rect x="38" y="84" width="44" height="56" rx="14" fill="#2F6FDE"/>
+      <circle cx="160" cy="58" r="22" fill="#1E8E55"/><rect x="138" y="84" width="44" height="56" rx="14" fill="#1E8E55"/>
+      <path d="M40 40a20 14 0 0 1 40 0z" fill="#F5B700"/><rect x="34" y="38" width="52" height="6" rx="3" fill="#F5B700"/>
+      <path d="M140 40a20 14 0 0 1 40 0z" fill="#F5B700"/><rect x="134" y="38" width="52" height="6" rx="3" fill="#F5B700"/>
+      <path d="M86 104h44" stroke="#D23C3C" stroke-width="6" stroke-linecap="round"/><path d="M122 94l12 10-12 10" stroke="#D23C3C" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="60" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#16233F" font-family="Atkinson Hyperlegible,sans-serif">onderwerp</text>
+      <text x="160" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#16233F" font-family="Atkinson Hyperlegible,sans-serif">voorwerp</text>
+    </svg>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="theory-title"><span class="ico">🔨</span><h3>Twee soorten gezegde</h3></div>
+      <div class="mini" style="margin-bottom:10px"><h4>Werkwoordelijk gezegde (WG)</h4><p>Zegt wat het onderwerp <b>doet</b> of wat ermee gebeurt. Alle werkwoorden samen vormen het gezegde.</p>
+        <p class="example" style="margin-top:4px"><span class="blk k-O"><span>De leerlingen</span></span> <span class="blk k-GEZ"><span>hebben</span></span> <span class="blk k-LV"><span>een podcast</span></span> <span class="blk k-GEZ"><span>opgenomen.</span></span></p></div>
+      <div class="mini"><h4>Naamwoordelijk gezegde (NG)</h4><p>Zegt wat het onderwerp <b>is</b>, wordt of lijkt. Bestaat uit een <b>koppelwerkwoord</b> + een naamwoordelijk deel. Koppelwerkwoorden: <i>zijn, worden, blijven, blijken, lijken, schijnen, heten</i>.</p>
+        <p class="example" style="margin-top:4px"><span class="blk k-O"><span>De nieuwe trainer</span></span> <span class="blk k-GEZ"><span>bleek</span></span> <span class="blk k-GEZ"><span>erg streng.</span></span></p></div>
+    </div>
+    <div class="card">
+      <div class="theory-title"><span class="ico">🎨</span><h3>De zinsdelen en hun kleur</h3></div>
+      <div class="legend">
+        <span class="lg"><i style="background:var(--c-O)"></i>Onderwerp (O)</span>
+        <span class="lg"><i style="background:var(--c-GEZ)"></i>Gezegde (WG/NG)</span>
+        <span class="lg"><i style="background:var(--c-LV)"></i>Lijdend voorwerp (LV)</span>
+        <span class="lg"><i style="background:var(--c-MV)"></i>Meewerkend voorwerp (MV)</span>
+        <span class="lg"><i style="background:var(--c-VZV)"></i>Voorzetselvoorwerp (VZV)</span>
+        <span class="lg"><i style="background:var(--c-HV)"></i>Handelend voorwerp (HV)</span>
+        <span class="lg"><i style="background:var(--c-BWB)"></i>Bijwoordelijke bepaling (BWB)</span>
+      </div>
+      <p style="margin-top:10px"><b>Voorwerpen</b> zijn noodzakelijke aanvullingen: laat je ze weg, dan wankelt de zin. <b>Bijwoordelijke bepalingen</b> geven meestal extra informatie (plaats, tijd, wijze, reden, middel, graad, frequentie …) en kun je vaak weglaten.</p>
+      <p class="example"><span class="blk k-BWB"><small>BWB tijd</small><span>Na de wedstrijd</span></span> <span class="blk k-GEZ"><small>WG</small><span>gaf</span></span> <span class="blk k-O"><small>O</small><span>de trainer</span></span> <span class="blk k-MV"><small>MV</small><span>elke speler</span></span> <span class="blk k-LV"><small>LV</small><span>een compliment.</span></span></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="theory-title"><span class="ico">🪜</span><h3>Stappenplan: zo ontleed je een zin</h3></div>
+    <ol class="steps">
+      <li><b>Persoonsvorm:</b> zet de zin in een andere tijd of maak er een vraag van. Het werkwoord dat verandert of vooraan springt, is de pv.</li>
+      <li><b>Gezegde:</b> zoek de andere werkwoorden. Is de pv een koppelwerkwoord met een naamwoordelijk deel? Dan heb je een NG, anders een WG.</li>
+      <li><b>Onderwerp:</b> vraag <i>wie/wat + gezegde?</i> Controle: verander je het onderwerp naar meervoud, dan verandert de pv mee.</li>
+      <li><b>Lijdend voorwerp:</b> vraag <i>wie/wat + gezegde + onderwerp?</i></li>
+      <li><b>Meewerkend voorwerp:</b> vraag <i>aan/voor wie?</i> Je kunt er vaak <i>aan</i> of <i>voor</i> bij zetten.</li>
+      <li><b>Handelend voorwerp:</b> alleen in de lijdende vorm: <i>door wie?</i></li>
+      <li><b>Voorzetselvoorwerp:</b> het voorzetsel hoort vast bij het werkwoord (<i>wachten op, rekenen op, denken aan</i>).</li>
+      <li><b>Bijwoordelijke bepaling:</b> alles wat overblijft: waar, wanneer, hoe, waarom …</li>
+    </ol>
+    <div class="links">
+      <a class="link-chip" href="https://e-ans.ivdnt.org/" target="_blank" rel="noopener">e-ANS: hoofdstuk over zinsdelen</a>
+    </div>
+  </div>
+
+  <div class="ex" data-ex="ontleed"></div>
+
+  <div class="zone-nav"><button class="btn ghost" data-go="z1" type="button">← Zone 1</button><button class="btn primary" data-go="z3" type="button">Naar zone 3 →</button></div>
+</section>
+
+<!-- ================= ZONE 3 ================= -->
+<section class="zone" id="z3">
+  <div class="zone-head">
+    <div>
+      <span class="zone-kicker">Zone 3 · De regisseur</span>
+      <h2>Het werkwoord verdeelt de rollen</h2>
+      <p class="zone-lead">Het werkwoord is de <b>regisseur</b> van de zin. Het beslist hoeveel rollen er nodig zijn om een grammaticaal correcte zin te bouwen. Het aantal noodzakelijke aanvullingen dat een werkwoord eist, noemen we de <b>valentie</b>.</p>
+    </div>
+    <svg class="zone-art" viewBox="0 0 220 180" role="img" aria-label="Regisseur met megafoon en klapbord">
+      <rect x="20" y="120" width="70" height="8" rx="3" fill="#16233F"/><path d="M28 128l-8 44M82 128l8 44M28 150h54" stroke="#16233F" stroke-width="5" stroke-linecap="round"/>
+      <rect x="22" y="92" width="66" height="30" rx="5" fill="#F5B700"/><text x="55" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#16233F" font-family="Atkinson Hyperlegible,sans-serif">REGIE</text>
+      <circle cx="70" cy="40" r="16" fill="#E9C9A8"/><path d="M54 36a16 12 0 0 1 32 0z" fill="#16233F"/>
+      <rect x="56" y="56" width="30" height="40" rx="10" fill="#24365C"/>
+      <path d="M86 66l40-18v40l-40-14z" fill="#D23C3C"/><rect x="80" y="64" width="10" height="14" rx="3" fill="#16233F"/>
+      <g fill="#16233F" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="15">
+        <rect x="138" y="20" width="70" height="28" rx="14" fill="#fff" stroke="#16233F" stroke-width="2"/><text x="173" y="39" text-anchor="middle">rol 1!</text>
+        <rect x="146" y="58" width="70" height="28" rx="14" fill="#fff" stroke="#16233F" stroke-width="2"/><text x="181" y="77" text-anchor="middle">rol 2!</text>
+        <rect x="138" y="96" width="70" height="28" rx="14" fill="#fff" stroke="#16233F" stroke-width="2"/><text x="173" y="115" text-anchor="middle">rol 3!</text>
+      </g>
+      <g transform="translate(120 140) rotate(-8)"><rect width="66" height="30" rx="3" fill="#16233F"/><path d="M0 0h66v9H0z" fill="#fff"/><path d="M8 0l8 9M24 0l8 9M40 0l8 9M56 0l8 9" stroke="#16233F" stroke-width="4"/></g>
+    </svg>
+  </div>
+
+  <div class="card">
+    <div class="theory-title"><span class="ico">🎬</span><h3>Bouwplan: valentie</h3></div>
+    <div class="val-cards">
+      <div class="val"><div class="n">0</div><div class="roles"><i class="empty"></i></div><p><b>onweren</b><br><i>het onweert</i><br><small>‘het’ vult enkel de plaats in</small></p></div>
+      <div class="val"><div class="n">1</div><div class="roles"><i></i></div><p><b>gapen</b><br><i>iemand gaapt</i></p></div>
+      <div class="val"><div class="n">2</div><div class="roles"><i></i><i></i></div><p><b>repareren</b><br><i>iemand repareert iets</i></p></div>
+      <div class="val"><div class="n">3</div><div class="roles"><i></i><i></i><i></i></div><p><b>vertellen</b><br><i>iemand vertelt iets aan iemand</i></p></div>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="mini"><h4>Eén werkwoord, meer gezichten</h4><p>Sommige werkwoorden hebben meer dan één valentie. <i>Iemand geeft iets aan iemand</i> (3), maar ook <i>iemand geeft om iemand/iets</i> (2). En <i>ze schildert</i> (1) tegenover <i>ze schildert een portret</i> (2).</p></div>
+      <div class="mini"><h4>Valentie tegenover transitief</h4><p>Klassiek deelt men werkwoorden in als <b>transitief</b> (met lijdend voorwerp) of <b>intransitief</b> (zonder). Valentie kijkt breder: <i>wachten op</i> heeft geen LV en is dus intransitief, maar heeft wél 2 rollen nodig (iemand wacht op iets).</p></div>
+    </div>
+    <div class="tip"><span>💡</span><div><b>Schrijf het patroon uit</b> met <i>iemand</i> en <i>iets</i>: <i>iemand leent iets aan iemand</i>. Tel daarna de rollen. Bijwoordelijke bepalingen tellen niet mee: die zijn vrije extra’s.</div></div>
+  </div>
+
+  <div class="ex" data-ex="valentie"></div>
+  <div class="ex" data-ex="tweegez"></div>
+  <div class="ex" data-ex="transitief"></div>
+
+  <div class="zone-nav"><button class="btn ghost" data-go="z2" type="button">← Zone 2</button><button class="btn primary" data-go="z4" type="button">Naar zone 4 →</button></div>
+</section>
+
+<!-- ================= ZONE 4 ================= -->
+<section class="zone" id="z4">
+  <div class="zone-head">
+    <div>
+      <span class="zone-kicker">Zone 4 · Volgorde op de werf</span>
+      <h2>Waar komt welk blok?</h2>
+      <p class="zone-lead">De Nederlandse zin heeft een vaste ruggengraat: de <b>persoonsvorm</b>. In de hoofdzin staat die op de tweede plaats, in een bijzin schuift hij naar achteren. Wie dat snapt, begrijpt meteen waarom anderstaligen soms <i>“Morgen ik ga …”</i> zeggen.</p>
+    </div>
+    <svg class="zone-art" viewBox="0 0 220 160" aria-hidden="true">
+      <rect x="8" y="30" width="54" height="34" rx="7" fill="#2F6FDE"/><rect x="68" y="30" width="44" height="34" rx="7" fill="#D23C3C"/><rect x="118" y="30" width="94" height="34" rx="7" fill="#1E8E55"/>
+      <g font-family="Fraunces,Georgia,serif" font-weight="800" font-size="16" fill="#fff" text-anchor="middle"><text x="35" y="53">S</text><text x="90" y="53">V</text><text x="165" y="53">O</text></g>
+      <rect x="8" y="96" width="54" height="34" rx="7" fill="#2F6FDE"/><rect x="68" y="96" width="94" height="34" rx="7" fill="#1E8E55"/><rect x="168" y="96" width="44" height="34" rx="7" fill="#D23C3C"/>
+      <g font-family="Fraunces,Georgia,serif" font-weight="800" font-size="16" fill="#fff" text-anchor="middle"><text x="35" y="119">S</text><text x="115" y="119">O</text><text x="190" y="119">V</text></g>
+      <path d="M90 68c0 14 100 10 100 24" stroke="#F5B700" stroke-width="4" fill="none" stroke-dasharray="6 5"/><path d="M184 86l6 8 6-8" stroke="#F5B700" stroke-width="4" fill="none"/>
+      <text x="8" y="20" font-size="12" font-weight="700" fill="#16233F" font-family="Atkinson Hyperlegible,sans-serif">hoofdzin</text>
+      <text x="8" y="152" font-size="12" font-weight="700" fill="#16233F" font-family="Atkinson Hyperlegible,sans-serif">bijzin</text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <div class="theory-title"><span class="ico">🧱</span><h3>Het zinsschema</h3></div>
+    <table class="schema">
+      <thead><tr><th>Plaats 1</th><th>Persoonsvorm</th><th>Middenveld</th><th>Andere werkwoorden</th></tr></thead>
+      <tbody>
+        <tr><td class="ond">De klas</td><td class="pv">schrijft</td><td>morgen een brief aan de burgemeester.</td><td></td></tr>
+        <tr><td>Morgen</td><td class="pv">schrijft</td><td><span class="ond">de klas</span> een brief aan de burgemeester.</td><td></td></tr>
+        <tr><td class="ond">De klas</td><td class="pv">heeft</td><td>gisteren een brief</td><td class="pv" style="background:#fff">geschreven.</td></tr>
+        <tr class="sub"><td>… omdat</td><td>—</td><td><span class="ond">de klas</span> gisteren een brief</td><td class="pv" style="background:#F6F3FC">geschreven heeft.</td></tr>
+      </tbody>
+    </table>
+    <div class="grid2" style="margin-top:14px">
+      <div class="mini"><h4>Inversie</h4><p>Staat er iets anders dan het onderwerp op plaats 1 (een tijdsbepaling, een plaatsbepaling, een bijzin …), dan blijft de pv op plaats 2 en schuift het onderwerp <b>achter</b> de pv. <i>Morgen <b>schrijft</b> de klas …</i> Ook in de meeste vraagzinnen is er inversie: <i>Schrijft de klas morgen?</i></p></div>
+      <div class="mini"><h4>Nevenschikking en onderschikking</h4><p><b>Nevenschikkend</b> (<i>en, maar, want …</i>): twee gelijkwaardige hoofdzinnen, gewone volgorde. <br><b>Onderschikkend</b> (<i>omdat, terwijl, als …</i>): een bijzin, de werkwoorden schuiven naar het einde.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="theory-title"><span class="ico">🌍</span><h3>SVO-talen en SOV-talen</h3></div>
+    <div class="grid2">
+      <div class="mini"><h4>SVO: subject – verbum – object</h4><p>Onderwerp, werkwoord, voorwerp. Zo werken bijvoorbeeld het Engels en het Frans, in hoofd- én bijzin: <i>Lina reads a novel · because Lina reads a novel</i>.</p></div>
+      <div class="mini"><h4>SOV: subject – object – verbum</h4><p>Onderwerp, voorwerp, werkwoord. Zo werken bijvoorbeeld het Duits, het Turks en het Japans.</p></div>
+    </div>
+    <p style="margin-top:12px">En het Nederlands? Een hoofdzin met één werkwoord <i>lijkt</i> SVO: <span class="blk k-O"><span>Lina</span></span> <span class="blk k-GEZ"><span>leest</span></span> <span class="blk k-LV"><span>een roman.</span></span> Maar zodra er twee werkwoorden zijn of je een bijzin maakt, zie je de echte basisvolgorde: <i>Lina heeft <b>een roman gelezen</b></i> · <i>… omdat Lina <b>een roman leest</b></i>. Het voorwerp staat vóór het hoofdwerkwoord. Daarom noemen taalkundigen het Nederlands een <b>SOV-taal</b> waarin de persoonsvorm in de hoofdzin naar de tweede plaats verhuist.</p>
+    <div class="tip"><span>🗣️</span><div><b>Taalkundige verklaring voor typische fouten:</b> wie Nederlands leert vanuit een SVO-taal (zoals Engels of Frans) neemt vaak de volgorde van die taal mee. Dan krijg je <i>“Morgen ik ga naar Gent”</i> (geen inversie) of <i>“… omdat ik woon in Gent”</i> (SVO in de bijzin).</div></div>
+    <div class="links">
+      <a class="link-chip" href="https://www.vlaanderen.be/team-taaladvies/taaladviezen/grammatica/woordvolgorde" target="_blank" rel="noopener">Team Taaladvies: woordvolgorde</a>
+      <a class="link-chip" href="https://onzetaal.nl/taalloket" target="_blank" rel="noopener">Onze Taal: Taalloket</a>
+      <a class="link-chip" href="https://e-ans.ivdnt.org/" target="_blank" rel="noopener">e-ANS: woordvolgorde in de zin</a>
+    </div>
+  </div>
+
+  <div class="ex" data-ex="voegw"></div>
+  <div class="ex" data-ex="bouwer"></div>
+  <div class="ex" data-ex="detective"></div>
+  <div class="ex" data-ex="reflectie"></div>
+
+  <div class="zone-nav"><button class="btn ghost" data-go="z3" type="button">← Zone 3</button><button class="btn primary" data-go="z5" type="button">Naar zone 5 →</button></div>
+</section>
+
+<!-- ================= ZONE 5 ================= -->
+<section class="zone" id="z5">
+  <div class="zone-head">
+    <div>
+      <span class="zone-kicker">Zone 5 · Werfgevaren</span>
+      <h2>Zinnen die dreigen in te storten</h2>
+      <p class="zone-lead">Een zin kan grammaticaal correct zijn en tóch moeilijk leesbaar. Drie klassieke werfgevaren in formele teksten zoals brieven, reglementen en persberichten: de <b>overspannen tang</b>, de <b>lange aanloop</b> en de <b>voorzetselketen</b>.</p>
+    </div>
+    <svg class="zone-art" viewBox="0 0 220 170" aria-hidden="true">
+      <path d="M110 14L206 156H14z" fill="#F5B700" stroke="#16233F" stroke-width="8" stroke-linejoin="round"/>
+      <rect x="102" y="58" width="16" height="56" rx="8" fill="#16233F"/><circle cx="110" cy="132" r="9" fill="#16233F"/>
+    </svg>
+  </div>
+
+  <div class="card">
+    <div class="danger">
+      <svg viewBox="0 0 200 200" role="img" aria-label="Wijd opengesperde tang">
+        <g stroke="#16233F" stroke-width="12" stroke-linecap="round" fill="none">
+          <path d="M100 112L22 38"/><path d="M100 112L178 38"/>
+          <path d="M100 112L70 186"/><path d="M100 112L130 186"/>
+        </g>
+        <g stroke="#F5B700" stroke-width="12" stroke-linecap="round"><path d="M88 150L70 186"/><path d="M112 150L130 186"/></g>
+        <circle cx="100" cy="112" r="12" fill="#D23C3C"/><circle cx="100" cy="112" r="4" fill="#fff"/>
+        <rect x="4" y="12" width="42" height="24" rx="6" fill="#2F6FDE"/><text x="25" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Atkinson Hyperlegible,sans-serif">het</text>
+        <rect x="154" y="12" width="42" height="24" rx="6" fill="#2F6FDE"/><text x="175" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Atkinson Hyperlegible,sans-serif">plan</text>
+        <path d="M52 24h96" stroke="#D23C3C" stroke-width="3" stroke-dasharray="5 5"/>
+      </svg>
+      <div>
+        <h3>Gevaar 1: de overspannen tang</h3>
+        <p>Een <b>tangconstructie</b> ontstaat wanneer woorden die grammaticaal bij elkaar horen (lidwoord en zelfstandig naamwoord, persoonsvorm en de andere werkwoorden, voegwoord en de werkwoorden van de bijzin) door andere woorden gescheiden worden. Dat is heel gewoon in het Nederlands: <i>het lange formulier</i>. Maar staan de twee grijpers te ver uit elkaar, dan is de tang <b>overspannen</b> en verliest de lezer de draad.</p>
+        <div class="badtxt">✗ <b>Het</b> vorige week door de jury na een urenlange discussie gekozen <b>ontwerp</b> wordt volgend jaar gebouwd.</div>
+        <div class="goodtxt">✓ De jury koos vorige week na een urenlange discussie een ontwerp. <b>Dat ontwerp</b> wordt volgend jaar gebouwd.</div>
+        <p><b>Herstel:</b> breng de grijpers dichter bij elkaar. Verhuis de tussenstukken naar een bijzin of een aparte zin.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="danger">
+      <svg viewBox="0 0 200 200" role="img" aria-label="Lange aanloopbaan met de kern helemaal op het einde">
+        <rect x="6" y="120" width="188" height="40" rx="8" fill="#3A4F7A"/>
+        <path d="M18 140h18M48 140h18M78 140h18M108 140h18M138 140h18" stroke="#F5B700" stroke-width="4"/>
+        <circle cx="26" cy="92" r="9" fill="#16233F"/><path d="M26 101l-4 16M26 104l10 6M24 106l-10 2M22 117l-8 4M22 117l6 4" stroke="#16233F" stroke-width="5" stroke-linecap="round"/>
+        <path d="M176 120V48" stroke="#16233F" stroke-width="5"/><path d="M176 50h-2l-0 0h-34l10 14-10 14h36z" fill="#D23C3C"/>
+        <text x="157" y="68" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="14" fill="#fff">KERN</text>
+        <text x="96" y="188" text-anchor="middle" font-size="12" font-weight="700" fill="#5B6475" font-family="Atkinson Hyperlegible,sans-serif">… nog lang niet …</text>
+      </svg>
+      <div>
+        <h3>Gevaar 2: de lange aanloop</h3>
+        <p>Een zin met een <b>lange aanloop</b> is een lange zin waarin de kern van de boodschap pas helemaal achteraan komt. De lezer moet alle bijkomende informatie onthouden zonder te weten waar het eigenlijk over gaat.</p>
+        <div class="badtxt">✗ Door de vele regen van de afgelopen dagen en de verzadigde bodem in de hele regio <b>is de wandeling van zondag afgelast</b>.</div>
+        <div class="goodtxt">✓ <b>De wandeling van zondag is afgelast.</b> Door de vele regen is de bodem in de hele regio verzadigd.</div>
+        <p><b>Herstel:</b> zet de kern vooraan, geef de uitleg daarna. Splits zo nodig in twee zinnen.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="danger">
+      <svg viewBox="0 0 200 200" role="img" aria-label="Ketting van voorzetsels">
+        <g fill="none" stroke-width="9">
+          <ellipse cx="30" cy="100" rx="24" ry="15" stroke="#16233F"/>
+          <ellipse cx="66" cy="100" rx="24" ry="15" stroke="#F5B700"/>
+          <ellipse cx="102" cy="100" rx="24" ry="15" stroke="#16233F"/>
+          <ellipse cx="138" cy="100" rx="24" ry="15" stroke="#F5B700"/>
+          <ellipse cx="174" cy="100" rx="22" ry="15" stroke="#16233F"/>
+        </g>
+        <g font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="14" fill="#16233F" text-anchor="middle">
+          <text x="30" y="70">van</text><text x="66" y="140">voor</text><text x="102" y="70">van</text><text x="138" y="140">in</text><text x="174" y="70">van</text>
+        </g>
+      </svg>
+      <div>
+        <h3>Gevaar 3: de voorzetselketen</h3>
+        <p>Een <b>voorzetselketen</b> is een lange reeks bepalingen die telkens met een voorzetsel (<i>van, voor, in</i>) of een voorzetseluitdrukking (<i>met betrekking tot, in verband met</i>) beginnen. Zo stapelen de zelfstandige naamwoorden zich op en wordt de zin stroef.</p>
+        <div class="badtxt">✗ Je vindt hier een overzicht <b>van</b> de kosten <b>van</b> de herstelling <b>van</b> de daken <b>van</b> de klaslokalen.</div>
+        <div class="goodtxt">✓ Je vindt hier een overzicht van wat het kost om de daken van de klaslokalen te herstellen.</div>
+        <p><b>Herstel:</b> gebruik een werkwoord in plaats van een naamwoord (<i>herstellen</i> i.p.v. <i>de herstelling van</i>) en splits de informatie over meer zinnen.</p>
+      </div>
+    </div>
+    <div class="links">
+      <a class="link-chip" href="https://www.vlaanderen.be/team-taaladvies/taaladviezen/teksten-schrijven/formulering/zinsbouw-moeilijke-constructies" target="_blank" rel="noopener">Team Taaladvies: zinsbouw – moeilijke constructies</a>
+      <a class="link-chip" href="https://www.vlaanderen.be/team-taaladvies/taaladviezen/tangconstructies-gebruik" target="_blank" rel="noopener">Team Taaladvies: tangconstructies</a>
+    </div>
+  </div>
+
+  <div class="ex" data-ex="tang"></div>
+  <div class="ex" data-ex="aanloop"></div>
+  <div class="ex" data-ex="keten"></div>
+
+  <div class="zone-nav"><button class="btn ghost" data-go="z4" type="button">← Zone 4</button><button class="btn primary" data-go="onderzoek" type="button">Naar de onderzoeksopdracht →</button></div>
+</section>
+
+<!-- ================= ONDERZOEK ================= -->
+<section class="zone" id="onderzoek">
+  <div class="zone-head">
+    <div>
+      <span class="zone-kicker">Onderzoeksopdracht · Op verkenning</span>
+      <h2>Zoek het zelf op</h2>
+      <p class="zone-lead">Een goede bouwmeester weet waar de bouwvoorschriften staan. Ga op verkenning bij betrouwbare taaladviesbronnen. Open de links in een nieuw tabblad, zoek het antwoord en schrijf het <b>in je eigen woorden</b> op. Kopieer dus geen zinnen van de site.</p>
+    </div>
+    <svg class="zone-art" viewBox="0 0 220 170" aria-hidden="true">
+      <circle cx="92" cy="74" r="48" fill="#fff" stroke="#16233F" stroke-width="12"/>
+      <path d="M126 110l50 50" stroke="#16233F" stroke-width="18" stroke-linecap="round"/>
+      <path d="M134 118l42 42" stroke="#F5B700" stroke-width="8" stroke-linecap="round"/>
+      <rect x="62" y="58" width="60" height="12" rx="4" fill="#2F6FDE"/><rect x="62" y="78" width="40" height="12" rx="4" fill="#D23C3C"/>
+    </svg>
+  </div>
+  <div class="ex" data-ex="webquest"></div>
+  <div class="zone-nav"><button class="btn ghost" data-go="z5" type="button">← Zone 5</button><button class="btn primary" data-go="vaktaal" type="button">Naar de vaktaalkast →</button></div>
+</section>
+
+<!-- ================= VAKTAAL ================= -->
+<section class="zone" id="vaktaal">
+  <div class="zone-head">
+    <div>
+      <span class="zone-kicker">Vaktaalkast</span>
+      <h2>Je gereedschapskist met vaktermen</h2>
+      <p class="zone-lead">Wie over taal wil praten, heeft precieze woorden nodig. Test of je de vaktermen van de werf kent en gebruikt ze in een samenvattende tekst.</p>
+    </div>
+    <svg class="zone-art" viewBox="0 0 220 160" aria-hidden="true">
+      <rect x="20" y="58" width="180" height="86" rx="12" fill="#D23C3C"/><rect x="20" y="58" width="180" height="22" rx="10" fill="#B02E2E"/>
+      <path d="M80 58V40a8 8 0 0 1 8-8h44a8 8 0 0 1 8 8v18" stroke="#16233F" stroke-width="10" fill="none"/>
+      <rect x="96" y="70" width="28" height="18" rx="4" fill="#F5B700"/>
+      <g font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="12" fill="#fff"><text x="38" y="112">valentie</text><text x="112" y="112">inversie</text><text x="56" y="132">tangconstructie</text></g>
+    </svg>
+  </div>
+  <div class="ex" data-ex="begrippen"></div>
+  <div class="ex" data-ex="gapfill"></div>
+  <div class="zone-nav"><button class="btn ghost" data-go="onderzoek" type="button">← Onderzoek</button><button class="btn primary" data-go="exit" type="button">Naar het exit ticket →</button></div>
+</section>
+
+<!-- ================= EXIT ================= -->
+<section class="zone" id="exit">
+  <div class="zone-head">
+    <div>
+      <span class="zone-kicker">Exit ticket · Eindinspectie</span>
+      <h2>Staat je bouwwerk stevig?</h2>
+      <p class="zone-lead">Tien vragen over de kern van deze werf. Werk zonder de theorie te bekijken: zo zie je eerlijk wat je al beheerst.</p>
+    </div>
+    <svg class="zone-art" viewBox="0 0 220 160" aria-hidden="true">
+      <rect x="24" y="30" width="172" height="104" rx="14" fill="#fff" stroke="#16233F" stroke-width="6"/>
+      <path d="M24 64h172" stroke="#16233F" stroke-width="4" stroke-dasharray="8 6"/>
+      <text x="110" y="54" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="18" fill="#16233F">EXIT TICKET</text>
+      <path d="M70 98l18 18 40-40" stroke="#1E8E55" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="24" cy="98" r="10" fill="#FBF6EC"/><circle cx="196" cy="98" r="10" fill="#FBF6EC"/>
+    </svg>
+  </div>
+  <div class="ex" data-ex="exit"></div>
+  <div class="zone-nav"><button class="btn ghost" data-go="vaktaal" type="button">← Vaktaalkast</button><button class="btn primary" data-go="rapport" type="button">Naar mijn rapport →</button></div>
+</section>
+
+<!-- ================= RAPPORT ================= -->
+<section class="zone" id="rapport">
+  <div class="zone-head">
+    <div>
+      <span class="zone-kicker">Rapport · Oplevering</span>
+      <h2>Je werfrapport</h2>
+      <p class="zone-lead">Hier zie je je scorelijst en je verdiende helmen. Exporteer daarna al je ingevulde opdrachten als pdf: kies in het printvenster <b>“Opslaan als pdf”</b> als printer.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="theory-title"><span class="ico">⛑️</span><h3>Verdiende helmen</h3></div>
+    <div class="badges" id="badges"></div>
+  </div>
+  <div class="card">
+    <div class="theory-title"><span class="ico">📋</span><h3>Scorelijst</h3></div>
+    <div style="overflow-x:auto"><table class="score-table" id="scoreTable"></table></div>
+    <div class="zone-nav" style="margin-top:18px">
+      <button class="btn dark" id="pdfBtn" type="button">⬇ Exporteer als pdf</button>
+      <button class="btn ghost" id="resetBtn" type="button">Alles wissen en opnieuw beginnen</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= LERAAR ================= -->
+<div class="overlay" id="teacher" role="dialog" aria-modal="true" aria-labelledby="tTitle">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center">
+      <h2 id="tTitle" style="margin:0">Voor de leraar</h2>
+      <button class="btn ghost small" data-close type="button">Sluiten ✕</button>
+    </div>
+    <p style="color:var(--grijs);margin-top:8px">Koppeling met het leerplan Nederlands III-Ned-da (Katholiek Onderwijs Vlaanderen, D/2024/13.758/276). LPD-nummers staan enkel hier, niet in het leerlingendeel.</p>
+    <table>
+      <thead><tr><th>LPD</th><th>Waar in de Zinswerf</th><th>Wat de leerling moet kunnen</th></tr></thead>
+      <tbody>
+        <tr><td>LPD 12 · Taalsysteem</td><td>Zones 1–4 (kern): woordgroepen, ontleden, valentie, woordvolgorde; exit ticket</td><td>Inzicht in de zinsbouw toepassen: woordgroepen en zinsdelen benoemen, valentie bepalen, inversie en SOV/SVO verklaren.</td></tr>
+        <tr><td>LPD 13 · Woordenschat</td><td>Vaktaalkast (matching + gap fill), alle zones</td><td>Vaktaal (valentie, inversie, tangconstructie, voorzetselketen, nevenschikking …) correct begrijpen en gebruiken.</td></tr>
+        <tr><td>LPD 4 · Doelgericht schrijven</td><td>Zone 5: herschrijfopdrachten</td><td>Zinnen herschrijven tot heldere zinnen met herkenbare tekstverbanden in Standaardnederlands.</td></tr>
+        <tr><td>LPD 11 · Taalgebruik</td><td>Zone 5: contexten (brief, reglement, persbericht, clubmail)</td><td>Inzien hoe zinsbouw de leesbaarheid en het register van formele teksten bepaalt.</td></tr>
+        <tr><td>LPD 2 · Informatie selecteren</td><td>Onderzoeksopdracht</td><td>Gericht relevante informatie zoeken en de betrouwbaarheid van taaladviesbronnen beoordelen.</td></tr>
+        <tr><td>LPD 1 · Hoofdgedachte</td><td>Onderzoeksopdracht (taaladvies in eigen woorden)</td><td>De kern van een taaladvies bepalen en weergeven.</td></tr>
+        <tr><td>LPD 10 · Identiteit in diversiteit (deels)</td><td>Zone 4: inversiedetective, reflectie</td><td>Woordvolgordefouten van anderstaligen verklaren via taalvergelijking (SVO/SOV); respectvol omgaan met taalvariatie.</td></tr>
+        <tr><td>LPD 14 · Strategieën (transversaal)</td><td>Stappenplan ontleden, verplaatsproef, herschrijfchecklist</td><td>Doelgericht een stappenplan of checklist inzetten bij ontleden en herschrijven.</td></tr>
+      </tbody>
+    </table>
+    <h4>Dekkingscheck</h4>
+    <p>Niet gedekt: LPD 3 (samenvatten), LPD 5 (creatief), LPD 6 (interactie), LPD 7+ (argumenteren), LPD 8 en 9 (literatuur). Voor een syntaxisles is dat verantwoord. LPD 6 kun je toevoegen door de herschrijvingen uit zone 5 in duo te laten bespreken.</p>
+    <h4>Praktisch</h4>
+    <ul>
+      <li>Automatisch gescoord: zones 1–4, de markeeropdrachten van zone 5, de vaktaalkast en het exit ticket.</li>
+      <li>Niet automatisch gescoord: reflectievragen, herschrijvingen en de onderzoeksopdracht. Die komen volledig in de pdf voor je eigen beoordeling.</li>
+      <li>Voortgang wordt lokaal bewaard in de browser van de leerling (localStorage). Op een gedeeld toestel: laat de leerling na het exporteren op “Alles wissen” klikken.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="print"></div>
+
+<script>
+/* =========================================================
+   ZINSWERF — logica
+   ========================================================= */
+const KEY='zinswerf-v1';
+let state=null;
+try{state=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+if(!state||typeof state!=='object'||!state.ex) state={name:'',klas:'',ex:{},zone:'start'};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function S(id){if(!state.ex[id]||!state.ex[id].a) state.ex[id]={a:{}};return state.ex[id];}
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function norm(s){return String(s||'').toLowerCase().replace(/[.,!?;:"“”‘’'()\-–]/g,' ').replace(/\s+/g,' ').trim();}
+function strip(html){const d=document.createElement('div');d.innerHTML=html;return d.textContent;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function shuffled(arr,seed){const r=rng(seed),a=arr.map((x,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2800);}
+
+const ZONES=[
+ {id:'start',nav:'Start'},
+ {id:'z1',nav:'Bouwstenen',num:1,ex:['splits','wgsoort']},
+ {id:'z2',nav:'Rollen',num:2,ex:['ontleed']},
+ {id:'z3',nav:'Regisseur',num:3,ex:['valentie','tweegez','transitief']},
+ {id:'z4',nav:'Volgorde',num:4,ex:['voegw','bouwer','detective','reflectie']},
+ {id:'z5',nav:'Werfgevaren',num:5,ex:['tang','aanloop','keten']},
+ {id:'onderzoek',nav:'Onderzoek',ex:['webquest']},
+ {id:'vaktaal',nav:'Vaktaalkast',ex:['begrippen','gapfill']},
+ {id:'exit',nav:'Exit ticket',ex:['exit']},
+ {id:'rapport',nav:'Rapport'}
+];
+const ORDER=ZONES.flatMap(z=>z.ex||[]);
+const EX={};
+
+/* ---------- report-hulpjes ---------- */
+function rrow(q,given,ok,correct){return `<tr><td>${esc(q)}</td><td>${esc(given||'—')}</td><td class="${ok?'y':'n'}">${ok?'✓':'✗ '+esc(correct)}</td></tr>`;}
+const RHEAD='<tr><th>Item</th><th>Mijn antwoord</th><th>Correct?</th></tr>';
+
+/* =========================================================
+   GENERIEKE KEUZE-OEFENING
+   ========================================================= */
+function choiceEx(cfg){
+ return Object.assign({scored:true},cfg,{
+  render(b,st,done,id){
+   b.innerHTML='<div class="choice-list">'+cfg.items.map((it,i)=>{
+     const sel=st.a[i],ok=sel===it.a;
+     return `<div class="choice-row ${done?(ok?'is-ok':'is-bad'):''}">
+       <div class="cr-q">${it.q}</div>
+       <div class="seg" role="group">${cfg.opts.map(o=>`<button type="button" class="seg-b ${sel===o?'on':''} ${done&&o===it.a?'right':''}" aria-pressed="${sel===o}" data-i="${i}" data-o="${esc(o)}" ${done?'disabled':''}>${esc(cfg.label?cfg.label(o):o)}</button>`).join('')}</div>
+       ${done&&it.x?`<div class="cr-x">${ok?'✓':'✗'} ${it.x}</div>`:''}
+     </div>`;}).join('')+'</div>';
+   if(!done) $$('.seg-b',b).forEach(btn=>btn.addEventListener('click',()=>{st.a[btn.dataset.i]=btn.dataset.o;save();mount(id);}));
+  },
+  check(st){
+   if(cfg.items.some((it,i)=>st.a[i]==null)){toast('Beantwoord eerst alle items.');return null;}
+   return {score:cfg.items.filter((it,i)=>st.a[i]===it.a).length,max:cfg.items.length};
+  },
+  report(st){return RHEAD+cfg.items.map((it,i)=>rrow(strip(it.q),cfg.label?(st.a[i]!=null?cfg.label(st.a[i]):''):st.a[i],st.a[i]===it.a,cfg.label?cfg.label(it.a):it.a)).join('');}
+ });
+}
+
+/* =========================================================
+   ZONE 1
+   ========================================================= */
+const SPLITS=[
+ {ctx:'sport',c:['Het jeugdteam','won','zaterdag','de finale','met twee punten verschil.']},
+ {ctx:'sport',c:['Na de training','dronken','de spelers','warme chocolademelk','in de kantine.']},
+ {ctx:'stage',c:['Mijn zus','heeft','vorige zomer','in een hotel','een stage','gedaan.']},
+ {ctx:'festival',c:['De organisatoren','maken','het programma','morgen','bekend.']},
+ {ctx:'festival',c:['Volgens de weerman','wordt','het','een zonnig festivalweekend.']},
+ {ctx:'school',c:['De directie','stuurde','alle ouders','gisteren','een uitnodiging.']},
+ {ctx:'festival',c:['Op het festivalterrein','zochten','duizenden fans','urenlang','naar hun vrienden.']}
+];
+function splitBounds(c){const s=new Set();let idx=-1;c.forEach((ch,k)=>{idx+=ch.split(' ').length;if(k<c.length-1)s.add(idx);});return s;}
+EX.splits={zone:'z1',scored:true,type:'Woordgroepen afbakenen',title:'De zinssplitser',
+ instr:'Klik tussen de woorden om de grenzen van de woordgroepen te zetten. Werkwoorden die uit elkaar staan, vormen telkens een apart blok. Klik nog eens om een grens weg te halen.',
+ render(b,st,done,id){
+  b.innerHTML=SPLITS.map((it,si)=>{
+   const toks=it.c.join(' ').split(' '),cor=splitBounds(it.c),sel=new Set(st.a[si]||[]);
+   let ok=true;if(done){cor.forEach(i=>{if(!sel.has(i))ok=false;});sel.forEach(i=>{if(!cor.has(i))ok=false;});}
+   let h=`<div class="split-row"><span class="num">${si+1}</span><div class="split-line"><span class="ctx">${it.ctx}</span>`;
+   toks.forEach((t,i)=>{h+=`<span class="tok">${esc(t)}</span>`;
+     if(i<toks.length-1){let cls='gap';if(sel.has(i))cls+=' on';if(done){if(sel.has(i)&&cor.has(i))cls+=' ok';else if(sel.has(i))cls+=' bad';else if(cor.has(i))cls+=' miss';}
+     h+=`<button type="button" class="${cls}" data-s="${si}" data-i="${i}" ${done?'disabled':''} aria-label="grens na ${esc(t)}" aria-pressed="${sel.has(i)}"></button>`;}});
+   h+=`${done?`<span class="mark ${ok?'y':'n'}">${ok?'✓':'✗'}</span>`:''}</div></div>`;
+   return h;}).join('')+(done?'<p class="cr-x" style="margin-top:10px">Groen = juiste grens · rood = grens die er niet hoort · rode stippellijn = grens die je vergat.</p>':'');
+  if(!done)$$('.gap',b).forEach(g=>g.addEventListener('click',()=>{const s=g.dataset.s,i=+g.dataset.i;const arr=new Set(st.a[s]||[]);arr.has(i)?arr.delete(i):arr.add(i);st.a[s]=[...arr];save();mount(id);}));
+ },
+ check(st){
+  if(!SPLITS.some((x,i)=>(st.a[i]||[]).length)){toast('Zet eerst je grenzen.');return null;}
+  let sc=0;SPLITS.forEach((it,si)=>{const c=splitBounds(it.c),s=new Set(st.a[si]||[]);if(c.size===s.size&&[...c].every(x=>s.has(x)))sc++;});
+  return {score:sc,max:SPLITS.length};
+ },
+ report(st){return '<tr><th>Zin</th><th>Mijn indeling</th><th>Correct?</th></tr>'+SPLITS.map((it,si)=>{
+   const toks=it.c.join(' ').split(' '),s=new Set(st.a[si]||[]),c=splitBounds(it.c);
+   const mine=toks.map((t,i)=>t+(s.has(i)?' |':'')).join(' ');const ok=c.size===s.size&&[...c].every(x=>s.has(x));
+   return rrow('Zin '+(si+1),mine,ok,it.c.join(' | '));}).join('');}
+};
+
+EX.wgsoort=choiceEx({zone:'z1',type:'Matching',title:'Welke woordgroep is dit?',
+ instr:'Bepaal de kern van elke woordgroep en kies de juiste soort.',
+ opts:['ZN-groep','WW-groep','VZ-groep','BW-groep','BN-groep'],
+ items:[
+  {q:'die erg spannende wedstrijd',a:'ZN-groep',x:'Kern: wedstrijd (zelfstandig naamwoord).'},
+  {q:'op de rand van het podium',a:'VZ-groep',x:'De groep begint met het voorzetsel op.'},
+  {q:'vrijwel altijd',a:'BW-groep',x:'Kern: altijd (bijwoord).'},
+  {q:'heeft … gewonnen',a:'WW-groep',x:'Twee werkwoorden: hulpwerkwoord + voltooid deelwoord.'},
+  {q:'erg trots op haar broer',a:'BN-groep',x:'Kern: trots (bijvoeglijk naamwoord).'},
+  {q:'de nieuwe coach van ons team',a:'ZN-groep',x:'Kern: coach.'},
+  {q:'na de laatste repetitie',a:'VZ-groep',x:'Begint met het voorzetsel na.'},
+  {q:'zal … worden afgelast',a:'WW-groep',x:'Drie werkwoorden vormen samen de groep.'},
+  {q:'hier beneden',a:'BW-groep',x:'Twee bijwoorden; kern: hier.'},
+  {q:'heel bang voor onweer',a:'BN-groep',x:'Kern: bang.'}
+ ]});
+
+/* =========================================================
+   ZONE 2 — ontleden
+   ========================================================= */
+const LBL={O:'Onderwerp',GEZ:'Gezegde (deel)',LV:'Lijdend voorwerp',MV:'Meewerkend voorwerp',VZV:'Voorzetselvoorwerp',HV:'Handelend voorwerp',BWB:'Bijwoordelijke bepaling'};
+const ONTLEED=[
+ {ctx:'sport',g:'WG',c:[['In de sporthal','BWB'],['heeft','GEZ'],['de coach','O'],['zijn spelers','MV'],['een nieuwe tactiek','LV'],['uitgelegd.','GEZ']]},
+ {ctx:'school',g:'WG',c:[['De nieuwe leerlingen','O'],['werden','GEZ'],['door de directeur','HV'],['hartelijk','BWB'],['verwelkomd.','GEZ']]},
+ {ctx:'vrije tijd',g:'NG',c:[['Mijn oom','O'],['is','GEZ'],['al jaren','BWB'],['verzot','GEZ'],['op Japanse strips.','VZV']]},
+ {ctx:'stage',g:'WG',c:[['Tijdens de stage','BWB'],['rekende','GEZ'],['Amira','O'],['vooral','BWB'],['op haar mentor.','VZV']]},
+ {ctx:'sport',g:'NG',c:[['Na de finale','BWB'],['werd','GEZ'],['de doelman','O'],['de held van de hele stad.','GEZ']]},
+ {ctx:'vrienden',g:'WG',c:[['Wie','O'],['heeft','GEZ'],['jou','MV'],['die vervelende roddel','LV'],['verteld?','GEZ']]},
+ {ctx:'gemeente',g:'WG',c:[['De burgemeester','O'],['bood','GEZ'],['de winnaars','MV'],['gisteren','BWB'],['een gratis abonnement','LV'],['aan.','GEZ']]},
+ {ctx:'school',g:'WG',c:[['De resultaten','O'],['zijn','GEZ'],['gisteren','BWB'],['aan alle ouders','MV'],['bezorgd.','GEZ']]},
+ {ctx:'online shoppen',g:'WG',c:[['Het pakket','O'],['wordt','GEZ'],['morgen','BWB'],['door een koerier','HV'],['geleverd.','GEZ']]}
+];
+EX.ontleed={zone:'z2',scored:true,type:'Ontleedoefening',title:'De ontleedtafel',
+ instr:'De zinnen zijn al in blokken verdeeld. Kies voor elk blok het juiste zinsdeel. Duid daarna aan of het gezegde werkwoordelijk (WG) of naamwoordelijk (NG) is. Gebruik het stappenplan!',
+ render(b,st,done,id){
+  b.innerHTML=ONTLEED.map((s,si)=>{
+   const a=st.a[si]||{l:{},g:null};
+   const gOk=a.g===s.g;
+   return `<div class="ol-sent"><div class="ol-top"><div><span class="num" style="display:inline-grid;margin-right:8px">${si+1}</span><span class="ctx">${s.ctx}</span></div>
+     <div class="wgng">Gezegde: ${['WG','NG'].map(g=>`<button type="button" class="seg-b ${a.g===g?'on':''} ${done&&g===s.g?'right':''}" data-s="${si}" data-g="${g}" ${done?'disabled':''} aria-pressed="${a.g===g}">${g}</button>`).join('')}${done?`<span class="mark ${gOk?'y':'n'}">${gOk?'✓':'✗'}</span>`:''}</div></div>
+     <div class="ol-chunks">${s.c.map((ch,ci)=>{const v=a.l[ci]||'';const ok=v===ch[1];
+       const col=v?`var(--c-${v})`:'var(--lijn)';
+       return `<div class="chunk ${done?(ok?'ok':'bad'):''}" style="border-top-color:${col}"><div class="w">${esc(ch[0])}</div>
+       <select data-s="${si}" data-c="${ci}" ${done?'disabled':''} aria-label="Zinsdeel voor ${esc(ch[0])}"><option value="">— kies —</option>${Object.keys(LBL).map(k=>`<option value="${k}" ${v===k?'selected':''}>${LBL[k]}</option>`).join('')}</select>
+       ${done&&!ok?`<div class="corr">→ ${LBL[ch[1]]}</div>`:''}</div>`;}).join('')}</div></div>`;}).join('');
+  if(!done){
+   $$('select',b).forEach(sel=>sel.addEventListener('change',()=>{const si=sel.dataset.s;st.a[si]=st.a[si]||{l:{},g:null};st.a[si].l[sel.dataset.c]=sel.value;save();sel.closest('.chunk').style.borderTopColor=sel.value?`var(--c-${sel.value})`:'var(--lijn)';}));
+   $$('.seg-b',b).forEach(btn=>btn.addEventListener('click',()=>{const si=btn.dataset.s;st.a[si]=st.a[si]||{l:{},g:null};st.a[si].g=btn.dataset.g;save();mount(id);}));
+  }
+ },
+ check(st){
+  const missing=ONTLEED.some((s,si)=>{const a=st.a[si];return !a||!a.g||s.c.some((c,ci)=>!a.l[ci]);});
+  if(missing){toast('Kies eerst voor elk blok een zinsdeel en duid WG of NG aan.');return null;}
+  let sc=0,max=0;ONTLEED.forEach((s,si)=>{const a=st.a[si];s.c.forEach((c,ci)=>{max++;if(a.l[ci]===c[1])sc++;});max++;if(a.g===s.g)sc++;});
+  return {score:sc,max};
+ },
+ report(st){return '<tr><th>Zin</th><th>Mijn ontleding</th><th>Correct?</th></tr>'+ONTLEED.map((s,si)=>{const a=st.a[si]||{l:{}};
+   const mine=s.c.map((c,ci)=>`${c[0]} [${a.l[ci]||'?'}]`).join(' ')+` · ${a.g||'?'}`;
+   const ok=a.g===s.g&&s.c.every((c,ci)=>a.l[ci]===c[1]);
+   return rrow('Zin '+(si+1),mine,ok,s.c.map(c=>`${c[0]} [${c[1]}]`).join(' ')+' · '+s.g);}).join('');}
+};
+
+/* =========================================================
+   ZONE 3 — valentie
+   ========================================================= */
+const vlab=o=>o+'-valent';
+EX.valentie=choiceEx({zone:'z3',type:'Valentie bepalen',title:'Hoeveel rollen deelt de regisseur uit?',
+ instr:'Schrijf in gedachten het patroon uit met <i>iemand</i> en <i>iets</i> en kies de valentie van het werkwoord.',
+ opts:['0','1','2','3'],label:vlab,
+ items:[
+  {q:'<b>sneeuwen</b>',a:'0',x:'het sneeuwt'},
+  {q:'<b>niezen</b>',a:'1',x:'iemand niest'},
+  {q:'<b>ontslaan</b>',a:'2',x:'iemand ontslaat iemand'},
+  {q:'<b>lenen</b> (uitlenen)',a:'3',x:'iemand leent iets aan iemand'},
+  {q:'<b>twijfelen aan</b>',a:'2',x:'iemand twijfelt aan iemand/iets'},
+  {q:'<b>glimlachen</b>',a:'1',x:'iemand glimlacht'},
+  {q:'<b>aanbieden</b>',a:'3',x:'iemand biedt iets aan iemand aan'},
+  {q:'<b>verlangen naar</b>',a:'2',x:'iemand verlangt naar iemand/iets'},
+  {q:'<b>vriezen</b>',a:'0',x:'het vriest'},
+  {q:'<b>onthouden</b> (in je geheugen houden)',a:'2',x:'iemand onthoudt iets'},
+  {q:'<b>verwijten</b>',a:'3',x:'iemand verwijt iemand iets'},
+  {q:'<b>sturen</b>',a:'3',x:'iemand stuurt iets naar/aan iemand'}
+ ]});
+EX.tweegez=choiceEx({zone:'z3',type:'Valentie in context',title:'Eén werkwoord, twee gezichten',
+ instr:'Hetzelfde werkwoord kan in verschillende zinnen een andere valentie hebben. Bepaal de valentie van het vetgedrukte werkwoord in deze zin.',
+ opts:['0','1','2','3'],label:vlab,
+ items:[
+  {q:'Mijn broer <b>speelt</b> al de hele middag.',a:'1',x:'iemand speelt; “al de hele middag” is een BWB.'},
+  {q:'Mijn broer <b>speelt</b> gitaar in een band.',a:'2',x:'iemand speelt iets; “in een band” is een BWB.'},
+  {q:'Ze <b>schrijft</b> haar oma elke maand een brief.',a:'3',x:'iemand schrijft iets aan iemand.'},
+  {q:'Ze <b>schrijft</b> graag ’s avonds.',a:'1',x:'iemand schrijft; graag en ’s avonds zijn BWB’s.'},
+  {q:'Hij <b>geeft</b> veel om zijn vrienden.',a:'2',x:'iemand geeft om iemand.'},
+  {q:'Hij <b>geeft</b> zijn vriendin een boek.',a:'3',x:'iemand geeft iets aan iemand.'},
+  {q:'Het <b>waait</b> hard vandaag.',a:'0',x:'het waait: “het” vult enkel een plaats in.'},
+  {q:'De kinderen <b>eten</b> in de kantine.',a:'1',x:'iemand eet; “in de kantine” is een BWB.'}
+ ]});
+EX.transitief=choiceEx({zone:'z3',type:'Matching',title:'Transitief of intransitief?',
+ instr:'Kan het werkwoord een lijdend voorwerp hebben (transitief) of niet (intransitief)?',
+ opts:['transitief','intransitief'],
+ items:[
+  {q:'bewonderen',a:'transitief',x:'iemand bewondert iemand/iets'},
+  {q:'slapen',a:'intransitief',x:'iemand slaapt'},
+  {q:'bouwen',a:'transitief',x:'iemand bouwt iets'},
+  {q:'vallen',a:'intransitief',x:'iemand/iets valt'},
+  {q:'beschadigen',a:'transitief',x:'iemand beschadigt iets'},
+  {q:'wachten op',a:'intransitief',x:'Geen LV maar een VZV: toch 2-valent!'},
+  {q:'ontmoeten',a:'transitief',x:'iemand ontmoet iemand'},
+  {q:'verschijnen',a:'intransitief',x:'iets verschijnt'}
+ ]});
+
+/* =========================================================
+   ZONE 4 — volgorde
+   ========================================================= */
+EX.voegw=choiceEx({zone:'z4',type:'Sorteren',title:'De voegwoordensorteerbak',
+ instr:'Is het voegwoord nevenschikkend of onderschikkend? Tip: maak in gedachten een zin en kijk waar de werkwoorden belanden.',
+ opts:['nevenschikkend','onderschikkend'],
+ items:[
+  {q:'en',a:'nevenschikkend',x:'Ik kook en jij <b>doet</b> de afwas.'},
+  {q:'hoewel',a:'onderschikkend',x:'… hoewel het hard <b>regent</b>.'},
+  {q:'want',a:'nevenschikkend',x:'… want ik <b>ben</b> moe.'},
+  {q:'zodat',a:'onderschikkend',x:'… zodat iedereen het <b>hoort</b>.'},
+  {q:'maar',a:'nevenschikkend',x:'… maar ze <b>heeft</b> geen tijd.'},
+  {q:'doordat',a:'onderschikkend',x:'… doordat de trein vertraging <b>had</b>.'},
+  {q:'voordat',a:'onderschikkend',x:'… voordat de les <b>begint</b>.'},
+  {q:'of',a:'nevenschikkend',x:'Je komt mee of je <b>blijft</b> thuis.'},
+  {q:'zodra',a:'onderschikkend',x:'… zodra de bel <b>gaat</b>.'},
+  {q:'indien',a:'onderschikkend',x:'… indien u vragen <b>hebt</b>.'}
+ ]});
+
+const BOUWER=[
+ {ctx:'school',w:'De bus vertrekt later, want de chauffeur is ziek.',alt:[],v:'SVO'},
+ {ctx:'school',w:'De bus vertrekt later, omdat de chauffeur ziek is.',alt:[],v:'SOV'},
+ {ctx:'jeugdbeweging',w:'Sem wil graag mee op kamp, maar hij heeft geen slaapzak.',alt:['Sem wil graag op kamp mee, maar hij heeft geen slaapzak.'],v:'SVO'},
+ {ctx:'jeugdbeweging',w:'Sem wil graag mee op kamp, hoewel hij geen slaapzak heeft.',alt:['Sem wil graag op kamp mee, hoewel hij geen slaapzak heeft.'],v:'SOV'},
+ {ctx:'sport',w:'We spelen de match binnen, zodat niemand nat wordt.',alt:[],v:'SOV'},
+ {ctx:'feest',w:'Lina bakt de taart en haar broer versiert de zaal.',alt:[],v:'SVO'}
+];
+EX.bouwer={zone:'z4',scored:true,type:'Zinsbouwer',title:'Bouw de zin en benoem de volgorde',
+ instr:'Klik de blokken in de juiste volgorde. Klik een geplaatst blok aan om het terug te leggen. Kies daarna de volgorde in het deel <b>na het voegwoord</b>: SVO of SOV.',
+ render(b,st,done,id){
+  b.innerHTML=BOUWER.map((it,i)=>{
+   const tiles=it.w.split(' '),order=shuffled(tiles,i*13+7),a=st.a[i]||{b:[],v:null};
+   const used=new Set(a.b),built=a.b.map(k=>tiles[k]).join(' ');
+   const sOk=built===it.w||it.alt.includes(built),vOk=a.v===it.v;
+   return `<div class="bw-item"><span class="num" style="display:inline-grid;margin-right:8px">${i+1}</span><span class="ctx">${it.ctx}</span>
+    <div class="bw-line ${a.b.length?'':'empty'}">${a.b.map((k,p)=>`<button type="button" class="tile in" data-i="${i}" data-p="${p}" ${done?'disabled':''}>${esc(tiles[k])}</button>`).join('')}</div>
+    <div class="bw-pool">${order.filter(k=>!used.has(k)).map(k=>`<button type="button" class="tile" data-i="${i}" data-k="${k}" ${done?'disabled':''}>${esc(tiles[k])}</button>`).join('')}</div>
+    <div class="bw-meta"><div class="wgng">Volgorde na het voegwoord: ${['SVO','SOV'].map(v=>`<button type="button" class="seg-b ${a.v===v?'on':''} ${done&&v===it.v?'right':''}" data-i="${i}" data-v="${v}" ${done?'disabled':''} aria-pressed="${a.v===v}">${v}</button>`).join('')}</div>
+    ${done?`<span><span class="mark ${sOk?'y':'n'}">zin ${sOk?'✓':'✗'}</span> <span class="mark ${vOk?'y':'n'}">volgorde ${vOk?'✓':'✗'}</span></span>`:''}</div>
+    ${done&&!sOk?`<div class="bw-sol">Juiste zin: <b>${esc(it.w)}</b></div>`:''}</div>`;}).join('');
+  if(done)return;
+  $$('.tile',b).forEach(t=>t.addEventListener('click',()=>{const i=t.dataset.i;st.a[i]=st.a[i]||{b:[],v:null};
+   if(t.dataset.k!=null)st.a[i].b.push(+t.dataset.k);else st.a[i].b.splice(+t.dataset.p,1);save();mount(id);}));
+  $$('.seg-b',b).forEach(s=>s.addEventListener('click',()=>{const i=s.dataset.i;st.a[i]=st.a[i]||{b:[],v:null};st.a[i].v=s.dataset.v;save();mount(id);}));
+ },
+ check(st){
+  if(BOUWER.some((it,i)=>{const a=st.a[i];return !a||a.b.length!==it.w.split(' ').length||!a.v;})){toast('Bouw eerst alle zinnen volledig en kies telkens SVO of SOV.');return null;}
+  let sc=0;BOUWER.forEach((it,i)=>{const t=it.w.split(' '),a=st.a[i],built=a.b.map(k=>t[k]).join(' ');if(built===it.w||it.alt.includes(built))sc++;if(a.v===it.v)sc++;});
+  return {score:sc,max:BOUWER.length*2};
+ },
+ report(st){return RHEAD+BOUWER.map((it,i)=>{const t=it.w.split(' '),a=st.a[i]||{b:[]},built=a.b.map(k=>t[k]).join(' ');
+   const ok=(built===it.w||it.alt.includes(built))&&a.v===it.v;return rrow('Zin '+(i+1),built+' · '+(a.v||'?'),ok,it.w+' · '+it.v);}).join('');}
+};
+
+const DIALOOG=[
+ {who:'jij',t:'Hé, welkom terug! Hoe was je eerste week in de winkel?'},
+ {who:'col',t:'Goed hoor! Maar in het begin ik was een beetje zenuwachtig.',f:true,ok:['Goed hoor! Maar in het begin was ik een beetje zenuwachtig.']},
+ {who:'jij',t:'Dat is heel normaal. Wat vond je het lastigst?'},
+ {who:'col',t:'Op de eerste dag ik heb drie keer een fout gemaakt aan de kassa.',f:true,ok:['Op de eerste dag heb ik drie keer een fout gemaakt aan de kassa.']},
+ {who:'col',t:'Gelukkig zegt de verantwoordelijke dat ik het nu goed doe.',f:false},
+ {who:'jij',t:'Zie je wel! Je leert echt snel.'},
+ {who:'col',t:'Ik denk dat ik leer snel, omdat ik werk hier elke dag.',f:true,ok:['Ik denk dat ik snel leer, omdat ik hier elke dag werk.','Ik denk dat ik snel leer, omdat ik elke dag hier werk.']},
+ {who:'jij',t:'Werk je morgen ook?'},
+ {who:'col',t:'Ja, morgen ik begin al om acht uur.',f:true,ok:['Ja, morgen begin ik al om acht uur.']},
+ {who:'jij',t:'Zin in een korte pauze?'},
+ {who:'col',t:'Graag, maar eerst ik moet nog de lege dozen wegbrengen.',f:true,ok:['Graag, maar eerst moet ik nog de lege dozen wegbrengen.','Graag, maar eerst moet ik de lege dozen nog wegbrengen.']},
+ {who:'col',t:'Als ik klaar ben, kom ik naar de kantine.',f:false}
+];
+EX.detective={zone:'z4',scored:true,type:'Foutenanalyse · dialoog',title:'De inversiedetective',
+ instr:'Je nieuwe collega op je vakantiejob is opgegroeid met Engels en Frans en leert nu Nederlands. Beoordeel elke zin van je collega: juist of fout? Verbeter de foute zinnen.',
+ render(b,st,done,id){
+  b.innerHTML='<div class="chat">'+DIALOOG.map((d,i)=>{
+   if(d.who==='jij')return `<div class="bubble jij"><span class="who">Jij</span>${esc(d.t)}</div>`;
+   const a=st.a[i]||{j:null,c:''};const jOk=(a.j==='fout')===d.f;const cOk=d.f&&d.ok.some(o=>norm(o)===norm(a.c));
+   return `<div class="bubble col ${done?(jOk&&(!d.f||cOk)?'ok':'bad'):''}"><span class="who">Collega</span>${esc(d.t)}
+    <div class="judge">${['juist','fout'].map(v=>`<button type="button" class="seg-b ${a.j===v?'on':''} ${done&&(v==='fout')===d.f?'right':''}" data-i="${i}" data-j="${v}" ${done?'disabled':''} aria-pressed="${a.j===v}">${v==='juist'?'✓ juist':'✗ fout'}</button>`).join('')}</div>
+    ${a.j==='fout'?`<textarea rows="2" data-i="${i}" placeholder="Schrijf de verbeterde zin…" ${done?'disabled':''}>${esc(a.c)}</textarea>`:''}
+    ${done&&d.f?`<div class="model">Verbetering: ${esc(d.ok[0])}</div>`:''}
+    ${done&&!d.f&&!jOk?`<div class="model" style="color:var(--bad)">Deze zin was correct.</div>`:''}</div>`;}).join('')+'</div>';
+  if(done)return;
+  $$('.seg-b',b).forEach(s=>s.addEventListener('click',()=>{const i=s.dataset.i;st.a[i]=st.a[i]||{j:null,c:''};st.a[i].j=s.dataset.j;save();mount(id);}));
+  $$('textarea',b).forEach(t=>t.addEventListener('input',()=>{st.a[t.dataset.i].c=t.value;save();}));
+ },
+ check(st){
+  const lines=DIALOOG.map((d,i)=>[d,i]).filter(([d])=>d.who==='col');
+  if(lines.some(([d,i])=>!st.a[i]||!st.a[i].j||(st.a[i].j==='fout'&&!st.a[i].c.trim()))){toast('Beoordeel elke zin van je collega en verbeter de zinnen die je fout vindt.');return null;}
+  let sc=0,max=0;lines.forEach(([d,i])=>{const a=st.a[i];max++;if((a.j==='fout')===d.f)sc++;if(d.f){max++;if(d.ok.some(o=>norm(o)===norm(a.c)))sc++;}});
+  return {score:sc,max};
+ },
+ report(st){return RHEAD+DIALOOG.map((d,i)=>[d,i]).filter(([d])=>d.who==='col').map(([d,i])=>{const a=st.a[i]||{};
+   const ok=((a.j==='fout')===d.f)&&(!d.f||d.ok.some(o=>norm(o)===norm(a.c)));
+   return rrow(d.t,(a.j||'?')+(a.j==='fout'?' → '+a.c:''),ok,d.f?'fout → '+d.ok[0]:'juist');}).join('');}
+};
+
+const REFLECTIE=[
+ {q:'Leg in je eigen woorden uit wat SVO en SOV betekenen. Geef bij elk een voorbeeldzin.',m:'SVO staat voor subject – verbum – object: onderwerp, werkwoord, voorwerp (Engels: “Tom eats an apple”). SOV staat voor subject – object – verbum: het voorwerp komt vóór het werkwoord (Nederlandse bijzin: “… omdat Tom een appel eet”).'},
+ {q:'Waarom noemen taalkundigen het Nederlands een SOV-taal, ook al lijkt een gewone hoofdzin SVO?',m:'In een bijzin en in een zin met meer werkwoorden staat het voorwerp vóór het hoofdwerkwoord (“Tom heeft een appel gegeten”). Dat wordt als basisvolgorde gezien. In de hoofdzin verhuist alleen de persoonsvorm naar de tweede plaats, waardoor de zin op SVO lijkt.'},
+ {q:'Verklaar de fouten van je collega uit de dialoog taalkundig. Waar komen ze vandaan?',m:'De collega spreekt SVO-talen (Engels, Frans). Daar staat het onderwerp altijd vóór het werkwoord en is de bijzin ook SVO. Hij past geen inversie toe na een zinsdeel vooraan (“morgen ik begin”) en zet in de bijzin het werkwoord niet achteraan (“omdat ik werk hier”). Dat is transfer vanuit zijn andere talen.'}
+];
+EX.reflectie={zone:'z4',scored:false,type:'Reflectie · open vragen',title:'Leg het uit als een taalkundige',
+ instr:'Beantwoord de vragen in volledige zinnen. Na het bewaren kun je je antwoord vergelijken met een modelantwoord.',
+ render(b,st,done,id){
+  b.innerHTML=REFLECTIE.map((r,i)=>`<div class="mk-item"><div class="q" style="font-weight:700;margin-bottom:6px">${i+1}. ${esc(r.q)}</div>
+   <textarea rows="4" data-i="${i}" ${done?'disabled':''} placeholder="Typ hier je antwoord…">${esc(st.a[i]||'')}</textarea>
+   ${done?`<details class="modelbox" open><summary>Vergelijk met het modelantwoord</summary><p style="margin:.5em 0 0">${esc(r.m)}</p></details>`:''}</div>`).join('');
+  if(!done)$$('textarea',b).forEach(t=>t.addEventListener('input',()=>{st.a[t.dataset.i]=t.value;save();}));
+ },
+ check(st){if(REFLECTIE.some((r,i)=>(st.a[i]||'').trim().length<15)){toast('Beantwoord elke vraag in minstens één volledige zin.');return null;}return {score:0,max:0};},
+ report(st){return REFLECTIE.map((r,i)=>`<tr><td colspan="3"><b>${esc(r.q)}</b><div class="open">${esc(st.a[i]||'')}</div></td></tr>`).join('');}
+};
+
+/* =========================================================
+   ZONE 5 — markeren + herschrijven
+   ========================================================= */
+const CHECKS=['De kern van de boodschap staat vooraan of komt snel.','Mijn zinnen zijn korter en duidelijker.','Alle belangrijke informatie blijft behouden.','Woordvolgorde, spelling en leestekens zijn correct.'];
+function parseMark(s){return s.split(' ').map(t=>({w:t.replace(/[\[\]]/g,''),t:t.includes('[')}));}
+function markEx(cfg){
+ return Object.assign({scored:true},cfg,{
+  render(b,st,done,id){
+   st.a.chk=st.a.chk||{};
+   b.innerHTML=cfg.items.map((it,i)=>{
+    const toks=parseMark(it.s),a=st.a[i]||{sel:[],r:''},sel=new Set(a.sel);
+    const ok=toks.every((tk,k)=>tk.t===sel.has(k));
+    return `<div class="mk-item"><span class="num" style="display:inline-grid;margin-right:8px">${i+1}</span><span class="ctx">${it.ctx}</span>
+     <div class="mk-instr" style="margin-top:8px">${it.instr}</div>
+     <div class="mk-sent">${toks.map((tk,k)=>`<button type="button" class="mtok ${sel.has(k)?'on':''} ${done&&tk.t?'t':''} ${done&&sel.has(k)&&!tk.t?'bad':''}" data-i="${i}" data-k="${k}" ${done?'disabled':''} aria-pressed="${sel.has(k)}">${esc(tk.w)}</button>`).join('')}
+      ${done?`<span class="mark ${ok?'y':'n'}">${ok?'✓':'✗'}</span>`:''}</div>
+     ${done&&!ok?`<div class="cr-x">Groen onderlijnd = wat je moest aanduiden.</div>`:''}
+     <label class="mk-instr" for="rw-${cfg.zoneKey}-${i}">✏️ Herschrijf de zin zodat hij helder wordt:</label>
+     <textarea id="rw-${cfg.zoneKey}-${i}" rows="3" data-i="${i}" placeholder="Jouw heldere versie…" ${done?'disabled':''}>${esc(a.r)}</textarea>
+     ${done?`<details class="modelbox"><summary>Toon een mogelijke herschrijving</summary><p style="margin:.5em 0 0">${esc(it.m)}</p></details>
+      <ul class="check-list">${CHECKS.map((c,ci)=>`<li><label><input type="checkbox" data-ck="${i}-${ci}" ${st.a.chk[i+'-'+ci]?'checked':''}> ${esc(c)}</label></li>`).join('')}</ul>`:''}</div>`;}).join('');
+   $$('input[type=checkbox]',b).forEach(c=>c.addEventListener('change',()=>{st.a.chk[c.dataset.ck]=c.checked;save();}));
+   if(done)return;
+   $$('.mtok',b).forEach(t=>t.addEventListener('click',()=>{const i=t.dataset.i,k=+t.dataset.k;st.a[i]=st.a[i]||{sel:[],r:''};
+     const s=new Set(st.a[i].sel);if(cfg.mode==='start'){st.a[i].sel=s.has(k)?[]:[k];}else{s.has(k)?s.delete(k):s.add(k);st.a[i].sel=[...s];}save();mount(id);}));
+   $$('textarea',b).forEach(t=>t.addEventListener('input',()=>{const i=t.dataset.i;st.a[i]=st.a[i]||{sel:[],r:''};st.a[i].r=t.value;save();}));
+  },
+  check(st){
+   if(cfg.items.some((it,i)=>!st.a[i]||!st.a[i].sel.length)){toast('Duid eerst in elke zin iets aan.');return null;}
+   if(cfg.items.some((it,i)=>(st.a[i].r||'').trim().length<10)){toast('Herschrijf eerst elke zin.');return null;}
+   let sc=0;cfg.items.forEach((it,i)=>{const toks=parseMark(it.s),sel=new Set(st.a[i].sel);if(toks.every((tk,k)=>tk.t===sel.has(k)))sc++;});
+   return {score:sc,max:cfg.items.length};
+  },
+  report(st){return cfg.items.map((it,i)=>{const toks=parseMark(it.s),a=st.a[i]||{sel:[],r:''},sel=new Set(a.sel);
+    const ok=toks.every((tk,k)=>tk.t===sel.has(k));
+    return `<tr><td colspan="3"><b>Zin ${i+1}:</b> ${esc(toks.map(t=>t.w).join(' '))}<br>Aangeduid: <b>${esc(a.sel.map(k=>toks[k].w).join(', ')||'—')}</b> <span class="${ok?'y':'n'}">${ok?'✓':'✗ verwacht: '+esc(toks.filter(t=>t.t).map(t=>t.w).join(', '))}</span><div class="open">${esc(a.r)}</div></td></tr>`;}).join('');}
+ });
+}
+EX.tang=markEx({zone:'z5',zoneKey:'tang',mode:'set',type:'Markeren + herschrijven',title:'Werfgevaar 1: spot de overspannen tang',
+ instr:'Klik de twee <b>grijpers</b> van de tang aan: de twee woorden die bij elkaar horen maar ver uit elkaar staan. Herschrijf daarna de zin.',
+ items:[
+  {ctx:'schoolnieuws',instr:'Zoek het lidwoord en het zelfstandig naamwoord dat erbij hoort.',s:'Je kunt [de] in de week voor de examens door de leerlingenraad in de aula verzamelde en gesorteerde [boeken] vanaf maandag ophalen.',m:'In de week voor de examens heeft de leerlingenraad in de aula boeken verzameld en gesorteerd. Je kunt die boeken vanaf maandag ophalen.'},
+  {ctx:'sportclub',instr:'Zoek de persoonsvorm en het werkwoord dat erbij hoort.',s:'De sportclub [zal] na de verbouwing van de kleedkamers, die door de stormschade van vorige winter dringend nodig was geworden, opnieuw trainingen voor alle leeftijden [organiseren].',m:'Door de stormschade van vorige winter moesten de kleedkamers van de sportclub dringend verbouwd worden. Na die verbouwing organiseert de club opnieuw trainingen voor alle leeftijden.'},
+  {ctx:'persbericht',instr:'Zoek het lidwoord en het zelfstandig naamwoord dat erbij hoort.',s:'[Het] gisteren door de minister na lang overleg met de vakbonden en de werkgevers voorgestelde [plan] krijgt veel kritiek.',m:'De minister heeft gisteren een plan voorgesteld, na lang overleg met de vakbonden en de werkgevers. Dat plan krijgt veel kritiek.'}
+ ]});
+EX.aanloop=markEx({zone:'z5',zoneKey:'aanloop',mode:'start',type:'Markeren + herschrijven',title:'Werfgevaar 2: hoe lang is de aanloop?',
+ instr:'Klik op het <b>eerste woord van de kern</b>: het punt waar de eigenlijke boodschap begint. Alles daarvoor is aanloop. Herschrijf daarna de zin zodat de kern vooraan staat.',
+ items:[
+  {ctx:'clubmail',instr:'Waar begint de kern van de boodschap?',s:'Omdat de sporthal door een lek in het dak en de daaropvolgende waterschade aan de vloer de komende drie weken niet gebruikt kan worden, [gaan] alle trainingen van de basketbalclub tijdelijk door in de turnzaal van de basisschool.',m:'De komende drie weken gaan alle trainingen van de basketbalclub door in de turnzaal van de basisschool. De sporthal kan niet gebruikt worden door een lek in het dak en waterschade aan de vloer.'},
+  {ctx:'schoolbrief',instr:'Waar begint de kern van de boodschap?',s:'Na een uitgebreide bevraging van leerlingen, ouders en leerkrachten over de schoolreis van vorig jaar en een grondige vergelijking van verschillende bestemmingen en prijzen [heeft] de werkgroep beslist dat de klassen dit jaar naar Gent gaan.',m:'De klassen gaan dit jaar op schoolreis naar Gent. Dat heeft de werkgroep beslist na een bevraging van leerlingen, ouders en leerkrachten en een vergelijking van bestemmingen en prijzen.'},
+  {ctx:'infoavond',instr:'Waar begint de kern van de boodschap?',s:'Aangezien we door de grote belangstelling voor de infoavond over buitenlandse stages van vorig jaar en de beperkte plaats in de refter dit jaar met twee sessies werken, [vragen] we je om je vooraf in te schrijven.',m:'Schrijf je vooraf in voor de infoavond over buitenlandse stages. Dit jaar zijn er twee sessies, want vorig jaar was de belangstelling groot en de refter heeft maar beperkt plaats.'}
+ ]});
+EX.keten=markEx({zone:'z5',zoneKey:'keten',mode:'set',type:'Markeren + herschrijven',title:'Werfgevaar 3: knip de voorzetselketen door',
+ instr:'Klik <b>alle voorzetsels</b> aan die de keten vormen. Herschrijf daarna de zin zonder keten: gebruik werkwoorden en splits gerust in meer zinnen.',
+ items:[
+  {ctx:'leerlingenraad',instr:'Klik alle voorzetsels aan.',s:'De leerlingenraad heeft een voorstel [voor] de aanpassing [van] het reglement [voor] het gebruik [van] gsm’s [tijdens] de middagpauze [op] de speelplaats ingediend.',m:'De leerlingenraad heeft een voorstel ingediend om het gsm-reglement aan te passen. Het gaat over gsm-gebruik op de speelplaats tijdens de middagpauze.'},
+  {ctx:'gemeente',instr:'Klik alle voorzetsels aan (ook die in een vaste voorzetseluitdrukking).',s:'Het stadsbestuur zoekt [met] het oog [op] de verbetering [van] de verkeersveiligheid [in] de omgeving [van] scholen [in] het centrum [van] de stad nog vrijwilligers.',m:'Het stadsbestuur wil het verkeer rond de scholen in het stadscentrum veiliger maken. Daarvoor zoekt het nog vrijwilligers.'},
+  {ctx:'cursus',instr:'Klik alle voorzetsels aan.',s:'U vindt de informatie [over] de inschrijving [voor] de cursus [in] het document [onder] de rubriek ‘Opleidingen’ [op] de website [van] de gemeente.',m:'Wilt u zich inschrijven voor de cursus? Alle informatie staat op de website van de gemeente. Kijk bij de rubriek ‘Opleidingen’.'}
+ ]});
+
+/* =========================================================
+   ONDERZOEK
+   ========================================================= */
+const WQ=[
+ {u:'https://www.vlaanderen.be/team-taaladvies/taaladviezen/teksten-schrijven/formulering/zinsbouw-moeilijke-constructies',l:'Team Taaladvies · Zinsbouw – moeilijke constructies',q:'Welke soorten moeilijke zinsconstructies bespreekt Team Taaladvies op deze pagina? Welke kende je nog niet uit de Zinswerf?'},
+ {u:'https://www.vlaanderen.be/team-taaladvies/taaladviezen/tangconstructies-gebruik',l:'Team Taaladvies · Tangconstructies',q:'Tussen welke soorten woorden kan volgens deze pagina een tang ontstaan? Noem er twee en bedenk bij één ervan een eigen voorbeeld (niet overnemen van de site).'},
+ {u:'https://www.vlaanderen.be/team-taaladvies/taaladviezen/grammatica/woordvolgorde',l:'Team Taaladvies · Woordvolgorde',q:'Kies één taaladvies uit de rubriek Woordvolgorde. Noteer de titel en vat de regel samen in één zin in je eigen woorden.'},
+ {u:'https://onzetaal.nl/taalloket',l:'Onze Taal · Taalloket',q:'Zoek in het Taalloket op “inversie”. Kies één advies: wat is de vraag en wat is het antwoord, in je eigen woorden?'},
+ {u:'https://e-ans.ivdnt.org/',l:'e-ANS · Algemene Nederlandse Spraakkunst',q:'Zoek in de inhoudstafel het hoofdstuk over de woordvolgorde in de zin. Noteer één begrip uit dat hoofdstuk dat je nog niet kende en leg uit wat het betekent.'},
+ {u:'https://www.slo.nl/thema/vakspecifieke-thema/nederlands/leerlijn-begrippen-taalbeschouwing/',l:'SLO · Leerlijn begrippen taalbeschouwing',q:'Bij welk thema van deze leerlijn hoort de Zinswerf het best? Noteer drie begrippen die je in de Zinswerf leerde.'},
+ {u:null,l:'Bronnenkritiek',q:'Waarom zijn Team Taaladvies, Onze Taal en de e-ANS betrouwbaardere bronnen dan een willekeurig forum of een AI-chatbot? Geef twee argumenten.'}
+];
+EX.webquest={zone:'onderzoek',scored:false,type:'Webquest',title:'Op verkenning bij de taaladviseurs',
+ instr:'Open de link, zoek het antwoord en noteer het in je eigen woorden.',
+ render(b,st,done,id){
+  b.innerHTML=WQ.map((w,i)=>`<div class="wq"><span class="num">${i+1}</span><div>
+   ${w.u?`<a class="link-chip" href="${w.u}" target="_blank" rel="noopener" style="margin-bottom:8px">${esc(w.l)}</a>`:`<span class="ctx" style="margin-bottom:8px;display:inline-block">${esc(w.l)}</span>`}
+   <div class="q">${esc(w.q)}</div>
+   <textarea rows="3" data-i="${i}" ${done?'disabled':''} placeholder="Jouw antwoord…">${esc(st.a[i]||'')}</textarea></div></div>`).join('');
+  if(!done)$$('textarea',b).forEach(t=>t.addEventListener('input',()=>{st.a[t.dataset.i]=t.value;save();}));
+ },
+ check(st){if(WQ.some((w,i)=>(st.a[i]||'').trim().length<3)){toast('Beantwoord eerst alle vragen.');return null;}return {score:0,max:0};},
+ report(st){return WQ.map((w,i)=>`<tr><td colspan="3"><b>${esc(w.l)}</b> — ${esc(w.q)}<div class="open">${esc(st.a[i]||'')}</div></td></tr>`).join('');}
+};
+
+/* =========================================================
+   VAKTAAL
+   ========================================================= */
+const BEGRIP=[
+ ['valentie','het aantal noodzakelijke aanvullingen dat een werkwoord nodig heeft'],
+ ['inversie','de persoonsvorm staat vóór het onderwerp'],
+ ['tangconstructie','woorden die bij elkaar horen, worden door andere woorden van elkaar gescheiden'],
+ ['lange aanloop','de kern van de boodschap komt pas helemaal achteraan in een lange zin'],
+ ['voorzetselketen','een opeenstapeling van bepalingen die telkens met een voorzetsel beginnen'],
+ ['nevenschikking','twee gelijkwaardige zinnen, verbonden door bv. en, maar of want'],
+ ['onderschikking','een bijzin hangt af van een hoofdzin en wordt ingeleid door bv. omdat of terwijl'],
+ ['koppelwerkwoord','een werkwoord als zijn, worden of blijken dat het onderwerp verbindt met een eigenschap'],
+ ['handelend voorwerp','wie of wat de handeling uitvoert in een zin in de lijdende vorm'],
+ ['transitief werkwoord','een werkwoord dat een lijdend voorwerp kan hebben']
+];
+EX.begrippen={zone:'vaktaal',scored:true,type:'Matching',title:'Begrip zoekt omschrijving',
+ instr:'Kies bij elk begrip de juiste omschrijving. Elke omschrijving hoort bij precies één begrip.',
+ render(b,st,done,id){
+  const ord=shuffled(BEGRIP,99);
+  b.innerHTML=BEGRIP.map((bg,i)=>{const v=st.a[i];const ok=v==i;
+   return `<div class="bg-row ${done?(ok?'ok':'bad'):''}"><div class="term">${esc(bg[0])}</div><div>
+    <select data-i="${i}" ${done?'disabled':''} aria-label="Omschrijving voor ${esc(bg[0])}"><option value="">— kies de omschrijving —</option>${ord.map(k=>`<option value="${k}" ${v==k&&v!==''&&v!=null?'selected':''}>${esc(BEGRIP[k][1])}</option>`).join('')}</select>
+    ${done&&!ok?`<div class="corr" style="color:var(--ok);font-size:.85rem;font-weight:700;margin-top:4px">→ ${esc(bg[1])}</div>`:''}</div></div>`;}).join('');
+  if(!done)$$('select',b).forEach(s=>s.addEventListener('change',()=>{st.a[s.dataset.i]=s.value;save();}));
+ },
+ check(st){if(BEGRIP.some((x,i)=>st.a[i]==null||st.a[i]==='')){toast('Kies eerst bij elk begrip een omschrijving.');return null;}
+  return {score:BEGRIP.filter((x,i)=>st.a[i]==i).length,max:BEGRIP.length};},
+ report(st){return RHEAD+BEGRIP.map((bg,i)=>rrow(bg[0],st.a[i]!=null&&st.a[i]!==''?BEGRIP[+st.a[i]][1]:'—',st.a[i]==i,bg[1])).join('');}
+};
+
+const GAPTXT='Een zin is opgebouwd uit [woordgroepen]. Elke woordgroep krijgt haar naam van de [kern]. Het werkwoord gedraagt zich als een regisseur: het bepaalt hoeveel rollen er nodig zijn. Dat aantal noodzakelijke aanvullingen heet de [valentie] van het werkwoord. Een werkwoord dat een lijdend voorwerp kan hebben, noemen we [transitief]. In een hoofdzin staat de persoonsvorm altijd op de [tweede|2de|2e] plaats. Begint de zin met iets anders dan het onderwerp, dan volgt het onderwerp na de persoonsvorm: dat heet [inversie]. Na een [onderschikkend] voegwoord schuiven de werkwoorden naar het einde van de zin. Omdat het voorwerp vóór het hoofdwerkwoord komt, noemen taalkundigen het Nederlands een [SOV]-taal. Staan twee woorden die bij elkaar horen te ver uit elkaar, dan is de [tangconstructie] overspannen. Een rij bepalingen die telkens met een voorzetsel begint, heet een [voorzetselketen].';
+const GAPS=[...GAPTXT.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1].split('|'));
+EX.gapfill={zone:'vaktaal',scored:true,type:'Gap fill',title:'Vul de bouwnota aan',
+ instr:'Vul de ontbrekende vaktermen in. Gebruik de woorden uit de gereedschapsbalk.',
+ render(b,st,done,id){
+  const bank=shuffled(GAPS,5).map(k=>GAPS[k][0]);
+  let n=0;
+  const html=esc(GAPTXT).replace(/\[([^\]]+)\]/g,()=>{const i=n++;const v=st.a[i]||'';const ok=GAPS[i].some(x=>norm(x)===norm(v));
+   return `<input class="gin ${done?(ok?'ok':'bad'):''}" data-i="${i}" value="${esc(v)}" ${done?'disabled':''} aria-label="Gat ${i+1}" autocomplete="off" spellcheck="false">${done&&!ok?`<span class="gcorr"> (${esc(GAPS[i][0])})</span>`:''}`;});
+  b.innerHTML=`<div class="bank" aria-label="Woordenbank">${bank.map(w=>`<span data-w="${esc(w)}">${esc(w)}</span>`).join('')}</div><p class="gaptext">${html}</p>`;
+  const markUsed=()=>{const vals=$$('.gin',b).map(x=>norm(x.value));$$('.bank span',b).forEach(s=>s.classList.toggle('used',vals.includes(norm(s.dataset.w))));};
+  markUsed();
+  if(!done)$$('.gin',b).forEach(g=>g.addEventListener('input',()=>{st.a[g.dataset.i]=g.value;save();markUsed();}));
+ },
+ check(st){if(GAPS.some((g,i)=>!(st.a[i]||'').trim())){toast('Vul eerst alle gaten in.');return null;}
+  return {score:GAPS.filter((g,i)=>g.some(x=>norm(x)===norm(st.a[i]))).length,max:GAPS.length};},
+ report(st){return RHEAD+GAPS.map((g,i)=>rrow('Gat '+(i+1),st.a[i],g.some(x=>norm(x)===norm(st.a[i])),g[0])).join('');}
+};
+
+/* =========================================================
+   EXIT TICKET
+   ========================================================= */
+const EXITQ=[
+ {q:'Welk zinsdeel is <b>ons</b> in: “Gisteren heeft de buurvrouw ons een zelfgebakken taart gebracht.”?',o:['Lijdend voorwerp','Meewerkend voorwerp','Onderwerp','Voorzetselvoorwerp'],a:1,x:'De buurvrouw brengt iets (een taart) aan iemand (ons).'},
+ {q:'Welke valentie heeft <b>uitlenen</b> in: “Ik leen mijn rekenmachine uit aan mijn buur.”?',o:['0-valent','1-valent','2-valent','3-valent'],a:3,x:'iemand leent iets uit aan iemand: drie rollen.'},
+ {q:'In welke zin is er inversie?',o:['De les begint om negen uur.','Na de les gaan we samen naar huis.','Ik weet dat je komt.','Wie heeft dat gedaan?'],a:1,x:'“Na de les” staat op plaats 1, dus het onderwerp “we” komt na de pv “gaan”. In de vierde zin is “wie” zelf het onderwerp.'},
+ {q:'Welk voegwoord is onderschikkend?',o:['maar','want','terwijl','en'],a:2,x:'… terwijl ik naar muziek <b>luister</b>: het werkwoord schuift naar achteren.'},
+ {q:'Waarom noemen taalkundigen het Nederlands een SOV-taal?',o:['Omdat het onderwerp altijd vooraan staat.','Omdat in bijzinnen en bij meer werkwoorden het voorwerp vóór het hoofdwerkwoord staat.','Omdat de persoonsvorm altijd achteraan staat.','Omdat het Nederlands geen lijdend voorwerp kent.'],a:1,x:'Zie “… omdat Lina een roman leest” en “Lina heeft een roman gelezen”.'},
+ {q:'Wat is een overspannen tangconstructie?',o:['Een zin met te veel voorzetsels na elkaar.','Een zin waarin woorden die bij elkaar horen te ver uit elkaar staan.','Een zin waarin de kern pas achteraan komt.','Een zin zonder persoonsvorm.'],a:1,x:'De twee grijpers van de tang staan te ver uit elkaar.'},
+ {q:'Welke herschrijving lost deze lange aanloop het best op? <i>“Wegens de aanhoudende hitte en het hoge risico op uitdroging bij jonge deelnemers die de hele dag buiten actief zijn, wordt de sportdag uitgesteld.”</i>',o:['De sportdag wordt uitgesteld. Door de aanhoudende hitte lopen jonge deelnemers die de hele dag buiten zijn een groot risico op uitdroging.','Wegens de hitte en het risico op uitdroging bij jonge deelnemers wordt de sportdag, die de hele dag buiten plaatsvindt, uitgesteld.','Wegens de aanhoudende hitte wordt, door het hoge risico op uitdroging, de sportdag uitgesteld.','Uitgesteld wordt de sportdag wegens de hitte.'],a:0,x:'De kern (de sportdag wordt uitgesteld) staat vooraan, de uitleg volgt erna.'},
+ {q:'Welke zin heeft een naamwoordelijk gezegde?',o:['Mijn broer wordt volgend jaar leerkracht.','Mijn broer wordt door de coach geselecteerd.','Mijn broer heeft een nieuwe fiets.','Mijn broer werkt in een garage.'],a:0,x:'“Worden” is hier koppelwerkwoord + “leerkracht”. In de tweede zin is “worden” een hulpwerkwoord van de lijdende vorm.'},
+ {q:'Welk zinsdeel is <b>door de spits</b> in: “Het winnende doelpunt werd in de laatste minuut door de spits gescoord.”?',o:['Bijwoordelijke bepaling','Handelend voorwerp','Voorzetselvoorwerp','Meewerkend voorwerp'],a:1,x:'Lijdende vorm: door wie werd het doelpunt gescoord?'},
+ {q:'Welke zin bevat een voorzetselketen?',o:['Ze fietst elke dag naar school.','De aanvraag van de subsidie voor de renovatie van het dak van de sporthal is goedgekeurd.','Na de les praat ik met mijn mentor.','Hij wacht op de bus.'],a:1,x:'van … voor … van … van …: de naamwoorden stapelen zich op.'}
+];
+EX.exit={zone:'exit',scored:true,type:'Meerkeuzequiz',title:'Exit ticket: de eindinspectie',
+ instr:'Kies telkens het beste antwoord. Pas na het controleren zie je de uitleg.',
+ render(b,st,done,id){
+  b.innerHTML=EXITQ.map((q,i)=>{const v=st.a[i];
+   return `<div class="mc"><div class="mc-q">${i+1}. ${q.q}</div><div class="mc-opts">${q.o.map((o,k)=>{
+     let cls='mc-o';if(v==k)cls+=' on';if(done&&k===q.a)cls+=' right';else if(done&&v==k)cls+=' wrong';
+     return `<button type="button" class="${cls}" data-i="${i}" data-k="${k}" ${done?'disabled':''} aria-pressed="${v==k}"><b>${'ABCD'[k]}</b><span>${esc(o)}</span></button>`;}).join('')}</div>
+     ${done?`<div class="mc-x">${v==q.a?'✓':'✗'} ${q.x}</div>`:''}</div>`;}).join('');
+  if(!done)$$('.mc-o',b).forEach(o=>o.addEventListener('click',()=>{st.a[o.dataset.i]=+o.dataset.k;save();mount(id);}));
+ },
+ check(st){if(EXITQ.some((q,i)=>st.a[i]==null)){toast('Beantwoord eerst alle tien vragen.');return null;}
+  return {score:EXITQ.filter((q,i)=>st.a[i]===q.a).length,max:EXITQ.length};},
+ report(st){return RHEAD+EXITQ.map((q,i)=>rrow(strip(q.q),st.a[i]!=null?q.o[st.a[i]]:'—',st.a[i]===q.a,q.o[q.a])).join('');}
+};
+
+/* =========================================================
+   MOUNT, NAVIGATIE, VOORTGANG
+   ========================================================= */
+function praise(sc,max){if(!max)return 'Bewaard! Vergelijk je antwoorden met de modelantwoorden.';const p=sc/max;
+ if(p===1)return 'Topwerk, bouwmeester! Alles staat stevig.';if(p>=.7)return 'Stevig gebouwd! Bekijk de rode blokken nog even.';if(p>=.5)return 'De fundering staat. Herlees het bouwplan voor de rode blokken.';return 'Dat wankelt nog. Herlees het bouwplan en probeer opnieuw.';}
+function mount(id){
+ const el=document.querySelector(`.ex[data-ex="${id}"]`);if(!el)return;
+ const d=EX[id],st=S(id);
+ const tag=st.done?(d.scored?`<span class="pill ${st.score===st.max?'good':''}">${st.score}/${st.max}</span>`:'<span class="pill good">Ingevuld ✓</span>'):`<span class="pill muted">${d.scored?'Nog te doen':'Open opdracht'}</span>`;
+ el.innerHTML=`<div class="ex-head"><div><span class="ex-type">${d.type}</span><h3>${d.title}</h3><p class="ex-instr">${d.instr}</p></div>${tag}</div><div class="ex-body"></div>
+  <div class="ex-foot">${st.done?`<span class="fb">${praise(st.score,st.max)}</span><button type="button" class="btn ghost" data-act="retry">↺ Opnieuw proberen</button>`:`<span class="cr-x">${d.scored?'Klaar? Laat je bouwwerk inspecteren.':'Je antwoorden worden automatisch bewaard.'}</span><button type="button" class="btn primary" data-act="check">${d.scored?'Controleer':'Bewaar en vergelijk'}</button>`}</div>`;
+ d.render($('.ex-body',el),st,!!st.done,id);
+ const c=$('[data-act=check]',el);
+ if(c)c.addEventListener('click',()=>{const r=d.check(st);if(!r)return;st.done=true;st.score=r.score;st.max=r.max;save();mount(id);refresh();
+   toast(d.scored?`${r.score}/${r.max} · ${praise(r.score,r.max)}`:'Bewaard! ✓');
+   const z=ZONES.find(z=>z.ex&&z.ex.includes(id));if(z&&z.ex.every(e=>S(e).done)){setTimeout(()=>{toast(`⛑️ Helm verdiend: ${z.nav}!`);confetti(60);},1200);}
+   if(ORDER.every(e=>S(e).done))setTimeout(()=>confetti(160),1800);});
+ const rt=$('[data-act=retry]',el);
+ if(rt)rt.addEventListener('click',()=>{state.ex[id]={a:{}};save();mount(id);refresh();});
+}
+function totals(){let sc=0,max=0,done=0;ORDER.forEach(id=>{const s=S(id);if(s.done){done++;if(EX[id].scored){sc+=s.score;max+=s.max;}}});return {sc,max,done};}
+function renderNav(){
+ $('#nav').innerHTML='<div class="nav-in">'+ZONES.map(z=>{const dn=z.ex&&z.ex.every(e=>S(e).done);
+  return `<button type="button" class="nav-b ${state.zone===z.id?'on':''}" data-go="${z.id}" ${state.zone===z.id?'aria-current="page"':''}>${z.num?`<span class="nb-n">${z.num}</span>`:''}${z.nav}${dn?'<span class="nb-ok">✓</span>':''}</button>`;}).join('')+'</div>';
+ const on=$('.nav-b.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+}
+function refresh(){
+ const t=totals(),pct=Math.round(t.done/ORDER.length*100);
+ $('#progFill').style.width=pct+'%';$('#progBar').setAttribute('aria-valuenow',pct);
+ $('#progTxt').textContent=`${t.done} / ${ORDER.length} opdrachten af · ${pct}%`;
+ $('#scoreTxt').textContent=t.max?`Score: ${t.sc}/${t.max}`:'Score: –';
+ renderNav();
+ if(state.zone==='rapport')renderRapport();
+}
+function go(id){
+ if(!document.getElementById(id))id='start';
+ state.zone=id;save();
+ $$('.zone').forEach(z=>z.classList.toggle('active',z.id===id));
+ renderNav();if(id==='rapport')renderRapport();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);}});
+
+/* ---------- rapport ---------- */
+const HELM=c=>`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 42a22 22 0 0 1 44 0z" fill="${c}"/><rect x="6" y="42" width="52" height="7" rx="3.5" fill="${c}"/><rect x="29" y="20" width="6" height="22" rx="3" fill="#16233F" opacity=".25"/><path d="M18 40a14 14 0 0 1 8-12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg>`;
+const HCOL={z1:'#2F6FDE',z2:'#D23C3C',z3:'#1E8E55',z4:'#E07B12',z5:'#7B4FD1',onderzoek:'#0F9393',vaktaal:'#F5B700',exit:'#16233F'};
+function renderRapport(){
+ $('#badges').innerHTML=ZONES.filter(z=>z.ex).map(z=>{const got=z.ex.every(e=>S(e).done);return `<div class="badge ${got?'got':''}">${HELM(HCOL[z.id])}${z.nav}</div>`;}).join('');
+ const t=totals();
+ let h='<thead><tr><th>Zone</th><th>Opdracht</th><th>Status</th><th>Score</th></tr></thead><tbody>';
+ ZONES.filter(z=>z.ex).forEach(z=>z.ex.forEach(id=>{const s=S(id),d=EX[id];
+  const sc=s.done?(d.scored?`<span class="bar-mini"><i style="width:${s.max?Math.round(s.score/s.max*100):0}%"></i></span> ${s.score}/${s.max}`:'open opdracht'):'–';
+  h+=`<tr><td>${z.nav}</td><td>${d.title}</td><td><span class="st ${s.done?'d':'o'}">${s.done?'afgewerkt':'nog te doen'}</span></td><td>${sc}</td></tr>`;}));
+ h+=`<tr class="tot"><td colspan="2">Totaal (automatisch gescoorde opdrachten)</td><td>${t.done}/${ORDER.length} af</td><td>${t.max?`${t.sc}/${t.max} · ${Math.round(t.sc/t.max*100)}%`:'–'}</td></tr></tbody>`;
+ $('#scoreTable').innerHTML=h;
+}
+
+/* ---------- pdf-export ---------- */
+function buildPrint(){
+ const t=totals(),d=new Date();
+ let h=`<div class="stripe"></div><h1>Zinswerf · werfrapport syntaxis</h1>
+  <div class="meta"><span><b>Naam:</b> ${esc(state.name)}</span><span><b>Klas:</b> ${esc(state.klas)}</span><span><b>Datum:</b> ${d.toLocaleDateString('nl-BE')}</span></div>
+  <h2>Scorelijst</h2><table><tr><th>Zone</th><th>Opdracht</th><th>Status</th><th>Score</th></tr>`;
+ ZONES.filter(z=>z.ex).forEach(z=>z.ex.forEach(id=>{const s=S(id),dd=EX[id];h+=`<tr><td>${z.nav}</td><td>${dd.title}</td><td>${s.done?'afgewerkt':'niet afgewerkt'}</td><td>${s.done?(dd.scored?s.score+'/'+s.max:'open opdracht'):'–'}</td></tr>`;}));
+ h+=`<tr><th colspan="2">Totaal</th><th>${t.done}/${ORDER.length}</th><th>${t.max?t.sc+'/'+t.max+' ('+Math.round(t.sc/t.max*100)+'%)':'–'}</th></tr></table>`;
+ ZONES.filter(z=>z.ex).forEach(z=>{h+=`<h2>${z.num?'Zone '+z.num+' · ':''}${z.nav}</h2>`;
+  z.ex.forEach(id=>{const s=S(id),dd=EX[id];h+=`<h3>${dd.title}${s.done&&dd.scored?` — ${s.score}/${s.max}`:''}</h3>`;
+   h+=s.done?`<table>${dd.report(s)}</table>`:'<p><i>Niet afgewerkt.</i></p>';});});
+ $('#print').innerHTML=h;
+}
+$('#pdfBtn').addEventListener('click',()=>{
+ if(!state.name.trim()||!state.klas.trim()){toast('Vul eerst je naam en klas in op de startpagina.');go('start');setTimeout(()=>$('#inName').focus(),400);return;}
+ buildPrint();setTimeout(()=>window.print(),80);
+});
+let resetArm=false;
+$('#resetBtn').addEventListener('click',e=>{
+ if(!resetArm){resetArm=true;e.currentTarget.textContent='Zeker? Klik nogmaals om alles te wissen';e.currentTarget.style.borderColor='var(--bad)';e.currentTarget.style.color='var(--bad)';setTimeout(()=>{resetArm=false;const b=$('#resetBtn');b.textContent='Alles wissen en opnieuw beginnen';b.style.borderColor='';b.style.color='';},4000);return;}
+ state={name:'',klas:'',ex:{},zone:'start'};save();$('#inName').value='';$('#inKlas').value='';ORDER.forEach(mount);refresh();go('start');toast('Alles gewist. Veel bouwplezier!');resetArm=false;
+});
+
+/* ---------- leraar ---------- */
+$('#teacherBtn').addEventListener('click',()=>$('#teacher').classList.add('open'));
+$('#teacher').addEventListener('click',e=>{if(e.target.id==='teacher'||e.target.closest('[data-close]'))$('#teacher').classList.remove('open');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#teacher').classList.remove('open');});
+
+/* ---------- confetti ---------- */
+function confetti(n){const cols=['#F5B700','#2F6FDE','#D23C3C','#1E8E55','#7B4FD1','#E07B12'];
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(let i=0;i<n;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=cols[i%cols.length];
+  c.style.animationDuration=(2+Math.random()*2.2)+'s';c.style.animationDelay=(Math.random()*.6)+'s';c.style.transform=`rotate(${Math.random()*360}deg)`;document.body.appendChild(c);setTimeout(()=>c.remove(),5200);}}
+
+/* ---------- start ---------- */
+$('#inName').value=state.name||'';$('#inKlas').value=state.klas||'';
+$('#inName').addEventListener('input',e=>{state.name=e.target.value;save();});
+$('#inKlas').addEventListener('input',e=>{state.klas=e.target.value;save();});
+ORDER.forEach(mount);
+go(state.zone||'start');
+refresh();
+</script>
+</body>
+</html>

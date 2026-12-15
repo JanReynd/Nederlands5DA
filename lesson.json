@@ -97,5 +97,60 @@
     "art": "camera",
     "kleur": "#ffcba8",
     "url": "tv-reportage/index.html"
+  },
+  {
+    "jaar": 5,
+    "semester": 1,
+    "id": "neologismen",
+    "titel": "Neologismen",
+    "vak": "Woordenschat",
+    "tekst": "Je leert nieuwe woorden...",
+    "art": "boek",
+    "kleur": "#ffdf8a",
+    "url": "neologismen/index.html"
+  },
+  {
+    "jaar": 5,
+    "semester": 2,
+    "id": "literatuur-romantiek-realisme-naturalisme",
+    "titel": "Literatuur: Romantiek, realisme, naturalisme",
+    "vak": "Literatuur",
+    "tekst": "Je leert over drie literaire stromingen",
+    "art": "stapel",
+    "kleur": "#ffdf8a",
+    "url": "literatuur_rom-real-nat/index.html"
+  },
+  {
+    "jaar": 5,
+    "semester": 2,
+    "id": "syntaxis",
+    "titel": "Syntaxis",
+    "vak": "Grammatica",
+    "tekst": "Je herhaalt kort de regels over zinsontleding",
+    "art": "taal",
+    "kleur": "#c7dcff",
+    "url": "syntaxis/index.html"
+  },
+  {
+    "jaar": 5,
+    "semester": 2,
+    "id": "taalvariatie",
+    "titel": "Taalvariatie",
+    "vak": "Taalbeschouwing",
+    "tekst": "Je leert over hoe taal verandert in verschillende omstandigheden.",
+    "art": "loep",
+    "kleur": "#dbceff",
+    "url": "taalvariatie/index.html"
+  },
+  {
+    "jaar": 5,
+    "semester": 2,
+    "id": "taaladvies",
+    "titel": "Taaladvies",
+    "vak": "Taalbeschouwing",
+    "tekst": "Je krijgt extra taaladvies",
+    "art": "pen",
+    "kleur": "#bde6cf",
+    "url": "taaladvies/index.html"
   }
 ]

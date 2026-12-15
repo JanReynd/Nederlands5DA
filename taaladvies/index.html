@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnose: taaltwijfel! · Betrouwbaar taaladvies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --ink:#12324a; --ink-2:#3d5a70; --mint:#2fae9b; --mint-d:#1f8a7a; --mint-soft:#e2f5f1;
+  --coral:#ff6f5e; --coral-soft:#ffe8e4; --sun:#ffc857; --sun-soft:#fff4d9;
+  --sky:#4c8ed9; --sky-soft:#e6f0fb; --paper:#f6faf9; --card:#ffffff; --line:#d7e6e3;
+  --ok:#1f9d6b; --ok-soft:#e1f6ec; --bad:#d64545; --bad-soft:#fde6e6;
+  --radius:18px; --shadow:0 6px 22px rgba(18,50,74,.08);
+  --f-title:'Fraunces',Georgia,serif; --f-body:'Atkinson Hyperlegible',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--f-body);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.55;
+  background-image:radial-gradient(circle at 1px 1px, rgba(47,174,155,.12) 1px, transparent 0);background-size:22px 22px}
+a{color:var(--mint-d)}
+h1,h2,h3{font-family:var(--f-title);line-height:1.2;margin:0 0 .4em}
+h1{font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:800}
+h2{font-size:clamp(1.35rem,2.6vw,1.9rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:600}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit;font-size:1rem;color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{font-family:var(--f-title);font-size:1.15rem;display:block;white-space:nowrap}
+.brand small{color:var(--ink-2);font-size:.8rem;display:block}
+.pulse{flex:1;min-width:120px}
+.pulse svg{width:100%;height:34px;display:block}
+.pulse .bg{stroke:#dbe7e5;stroke-width:3;fill:none}
+.pulse .fg{stroke:var(--coral);stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;transition:stroke-dashoffset .8s ease}
+.pulse-lbl{font-size:.78rem;color:var(--ink-2);display:flex;justify-content:space-between}
+.pulse-lbl b{color:var(--coral)}
+@media (max-width:640px){.top-in{flex-wrap:wrap;gap:4px 10px}.pulse{flex-basis:100%}.brand small{display:none}.brand svg{width:36px;height:36px}.pulse svg{height:24px}}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:thin}
+nav.tabs button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:.88rem;color:var(--ink);display:flex;align-items:center;gap:6px}
+nav.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav.tabs button .dot{width:9px;height:9px;border-radius:50%;background:#cfdedb}
+nav.tabs button.done .dot{background:var(--ok)}
+nav.tabs button.part .dot{background:var(--sun)}
+
+/* sections */
+main{padding:26px 0 60px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:center;background:var(--card);border-radius:26px;padding:26px;box-shadow:var(--shadow);border:1px solid var(--line);position:relative;overflow:hidden}
+.hero .kicker{display:inline-block;background:var(--mint-soft);color:var(--mint-d);font-weight:700;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.hero p{margin:.3em 0;color:var(--ink-2)}
+.hero .art svg{width:100%;max-height:230px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero .art{order:-1}.hero .art svg{max-height:150px}}
+.block{background:var(--card);border-radius:var(--radius);padding:22px;margin-top:20px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.block > h2{display:flex;align-items:center;gap:10px}
+.goal{background:var(--sun-soft);border:1.5px dashed #f1b73c;border-radius:14px;padding:12px 16px;margin-top:14px}
+.goal b{display:block;margin-bottom:4px}
+.goal ul{margin:0;padding-left:20px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
+.card h3{margin-bottom:.25em}
+.card p{margin:.2em 0;font-size:.95rem;color:var(--ink-2)}
+.c-mint{background:var(--mint-soft);border-color:#bfe7df}
+.c-coral{background:var(--coral-soft);border-color:#ffcbc3}
+.c-sun{background:var(--sun-soft);border-color:#f8dc9c}
+.c-sky{background:var(--sky-soft);border-color:#c6dbf3}
+.tip{display:flex;gap:12px;align-items:flex-start;background:var(--sky-soft);border-radius:14px;padding:12px 14px;margin-top:14px;border-left:5px solid var(--sky)}
+.tip svg{flex:none;width:30px;height:30px}
+.warn{background:var(--coral-soft);border-left-color:var(--coral)}
+.linkbtn{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:6px 13px;font-size:.88rem;font-weight:700;margin:4px 6px 0 0}
+.linkbtn:hover{background:var(--mint-d)}
+.linkbtn.light{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.linkbtn.light:hover{background:var(--mint-soft)}
+.src{display:flex;flex-direction:column;gap:6px}
+.src .logo{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-family:var(--f-title);font-weight:800;color:#fff;font-size:1.05rem}
+.src .who{font-size:.85rem;color:var(--ink-2)}
+.schema{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:center;margin:10px 0}
+.schema .node{background:var(--mint-soft);border:1.5px solid #bfe7df;border-radius:12px;padding:8px 12px;text-align:center;min-width:110px}
+.schema .node b{display:block;font-family:var(--f-title)}
+.schema .node small{color:var(--ink-2)}
+.schema .arrow{font-size:1.4rem;color:var(--mint-d)}
+.labels{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.labels span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 11px;font-size:.88rem}
+
+/* flyer */
+.flyer{max-width:560px;margin:14px auto;background:#fffdf6;border-radius:6px;padding:22px 24px;box-shadow:0 10px 26px rgba(18,50,74,.14);border-top:10px solid var(--sky);position:relative;transform:rotate(-.6deg)}
+.flyer .ftitle{font-family:var(--f-title);font-weight:800;font-size:1.5rem;color:var(--sky);margin:0}
+.flyer .fsub{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.flyer p{margin:.6em 0;font-size:.98rem}
+.flyer .stamp{position:absolute;right:16px;top:14px;width:70px;opacity:.9}
+.flyer mark{background:var(--sun-soft);padding:0 2px;border-radius:3px}
+
+/* exercises */
+.ex{background:#fff;border:2px solid var(--line);border-radius:20px;padding:20px;margin-top:20px;position:relative}
+.ex-head{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}
+.ex-tag{align-self:flex-start;background:var(--coral);color:#fff;font-weight:700;font-size:.75rem;padding:3px 10px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
+.ex-instr{margin:.2em 0 0;color:var(--ink-2)}
+.item{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;background:#fbfdfd}
+.item .q{font-weight:700;margin-bottom:8px}
+.item .q em{font-weight:400}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid #c9dcd8;background:#fff;border-radius:12px;padding:7px 12px;text-align:left;color:var(--ink);transition:.15s}
+.opt:hover{border-color:var(--mint)}
+.opt.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.show .opt.right{background:var(--ok-soft);color:var(--ink);border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.show .opt.sel.wrong{background:var(--bad-soft);color:var(--ink);border-color:var(--bad)}
+.show .opt.sel.right{background:var(--ok);color:#fff}
+.fb{display:none;margin-top:10px;padding:9px 12px;border-radius:10px;font-size:.94rem}
+.show .fb{display:block}
+.ex.stale .fb{display:none}
+.ex.stale .stale-note{display:block}
+.stale-note{display:none;margin-top:10px;font-size:.9rem;color:var(--ink-2);font-style:italic}
+.fb.ok{background:var(--ok-soft);border-left:4px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:4px solid var(--bad)}
+.fb.info{background:var(--sky-soft);border-left:4px solid var(--sky)}
+.ex-foot{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px}
+.btn{border:none;border-radius:999px;padding:10px 20px;font-weight:700}
+.btn.primary{background:var(--coral);color:#fff;box-shadow:0 4px 0 #d9513f}
+.btn.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #d9513f}
+.btn.ghost{background:#fff;border:2px solid var(--ink);color:var(--ink)}
+.btn.mint{background:var(--mint);color:#fff;box-shadow:0 4px 0 var(--mint-d)}
+.scorechip{display:inline-flex;align-items:center;gap:6px;background:var(--mint-soft);color:var(--mint-d);font-weight:700;border-radius:999px;padding:6px 14px}
+.scorechip.full{background:var(--ok);color:#fff}
+.txt{width:100%;border:1.5px solid #c9dcd8;border-radius:10px;padding:8px 10px;background:#fff}
+.txt:focus{outline:3px solid rgba(47,174,155,.3);border-color:var(--mint)}
+textarea.txt{resize:vertical;min-height:70px}
+.show .txt.right{border-color:var(--ok);background:var(--ok-soft)}
+.show .txt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+@media (max-width:640px){.row2{grid-template-columns:1fr}}
+.lbl{font-size:.85rem;font-weight:700;color:var(--ink-2);display:block;margin-bottom:3px}
+.gaprow{display:grid;grid-template-columns:minmax(150px,1.1fr) 1.4fr auto;gap:10px;align-items:center}
+@media (max-width:640px){.gaprow{grid-template-columns:1fr}}
+.gaprow .word{font-family:var(--f-title);font-weight:600;font-size:1.1rem}
+.gaprow .task{font-size:.85rem;color:var(--ink-2);display:block;font-family:var(--f-body);font-weight:400}
+.mini{font-size:.82rem;text-decoration:none;white-space:nowrap}
+/* pair */
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.pairs{grid-template-columns:1fr}}
+.pcol h4{margin:0 0 6px;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+.pbtn{display:flex;width:100%;align-items:center;gap:10px;text-align:left;border:1.5px solid #c9dcd8;background:#fff;border-radius:12px;padding:8px 12px;margin-bottom:8px;color:var(--ink)}
+.pbtn .nr{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:700;font-size:.85rem}
+.pbtn.active{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-soft)}
+.pbtn.linked .nr{background:var(--mint);color:#fff}
+.pbtn .got{margin-left:auto;font-size:.85rem;color:var(--mint-d);font-weight:700}
+.show .pbtn.right{border-color:var(--ok);background:var(--ok-soft)}
+.show .pbtn.wrong{border-color:var(--bad);background:var(--bad-soft)}
+/* parse */
+.tokens{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.tok{border:1.5px dashed #9cc8c0;background:#fff;border-radius:8px;padding:5px 10px;font-size:1.02rem;color:var(--ink)}
+.tok.sel{background:var(--sun);border-style:solid;border-color:#e7a91e}
+.show .tok.right{background:var(--ok-soft);border:1.5px solid var(--ok)}
+.show .tok.sel.wrong{background:var(--bad-soft);border-color:var(--bad)}
+/* conta */
+.conta-s{font-family:var(--f-title);font-size:1.08rem;margin-bottom:8px}
+.conta-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;align-items:end}
+@media (max-width:760px){.conta-grid{grid-template-columns:1fr}}
+select.txt{appearance:auto}
+.show select.txt.right{border-color:var(--ok);background:var(--ok-soft)}
+.show select.txt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.checklist{list-style:none;padding:0;margin:8px 0}
+.checklist li{padding:4px 0}
+.model{background:var(--mint-soft);border-radius:12px;padding:12px 14px;margin-top:10px;border-left:5px solid var(--mint)}
+/* forum */
+.forum{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.forum .fhead{background:var(--ink);color:#fff;padding:10px 16px;font-weight:700;display:flex;justify-content:space-between;font-size:.92rem}
+.post{display:flex;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+.post .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-family:var(--f-title)}
+.post .meta{font-size:.8rem;color:var(--ink-2)}
+.post p{margin:.3em 0}
+/* table */
+table.score{width:100%;border-collapse:collapse;margin-top:10px;font-size:.95rem}
+table.score th,table.score td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.score th{background:var(--mint-soft);font-family:var(--f-title)}
+table.score td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.score tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
+.bar{height:10px;background:#e6efed;border-radius:99px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--mint);border-radius:99px}
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.route button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-align:left;color:var(--ink)}
+.route button:hover{border-color:var(--mint)}
+.route button b{display:block;font-family:var(--f-title)}
+.route button small{color:var(--ink-2)}
+.next{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+details.teacher{margin-top:20px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 16px}
+details.teacher summary{cursor:pointer;font-weight:700}
+details.teacher table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}
+details.teacher td,details.teacher th{border-bottom:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}
+.badge-ok{display:inline-block;background:var(--ok);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.85rem}
+.msg{margin-top:10px;font-weight:700}
+.msg.bad{color:var(--bad)} .msg.ok{color:var(--ok)}
+footer{text-align:center;color:var(--ink-2);font-size:.85rem;padding:20px 0 40px}
+.sr{position:absolute;left:-9999px}
+@media print{header.top,nav,.ex-foot,.next,footer,.linkbtn{display:none!important}body{background:#fff}.block,.ex,.hero{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-in">
+      <div class="brand" id="logo"></div>
+      <div class="pulse" aria-label="voortgang">
+        <svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+          <path class="bg" pathLength="100" d="M0 22 H150 L165 22 L175 10 L185 34 L198 3 L210 36 L222 22 H400 L412 22 L422 12 L432 32 L444 5 L456 35 L468 22 H650 L662 22 L672 11 L682 33 L694 4 L706 36 L718 22 H1000"/>
+          <path class="fg" id="ecg" pathLength="100" style="stroke-dashoffset:100" d="M0 22 H150 L165 22 L175 10 L185 34 L198 3 L210 36 L222 22 H400 L412 22 L422 12 L432 32 L444 5 L456 35 L468 22 H650 L662 22 L672 11 L682 33 L694 4 L706 36 L718 22 H1000"/>
+        </svg>
+        <div class="pulse-lbl"><span>Herstelcurve</span><span><b id="pct">0%</b> · <span id="pts">0</span> punten</span></div>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Afdelingen"></nav>
+  </div>
+</header>
+
+<main class="wrap" id="main"></main>
+<footer>Diagnose: taaltwijfel! · interactief leertraject Nederlands 3de graad · je antwoorden worden enkel in deze browser bewaard.</footer>
+
+<script>
+/* =========================================================
+   LINKS naar betrouwbare bronnen
+   ========================================================= */
+const L = {
+  gb: 'https://woordenlijst.org',
+  tt: 'https://www.vlaanderen.be/team-taaladvies',
+  ttAdv: 'https://www.vlaanderen.be/team-taaladvies/taaladviezen',
+  ot: 'https://onzetaal.nl/taalloket',
+  tn: 'https://taaladvies.net',
+  uur: 'https://www.vlaanderen.be/team-taaladvies/taaladviezen/uur-tijd-notatie',
+  slotte: 'https://www.vlaanderen.be/team-taaladvies/taaladviezen/eindelijk-uiteindelijk-ten-slotte',
+  telkens: 'https://www.vlaanderen.be/team-taaladvies/taaladviezen/telkens-als-telkens',
+  danik: 'https://www.vlaanderen.be/team-taaladvies/taaladviezen/dan-ik-dan-mij',
+  conta: 'https://www.vlaanderen.be/team-taaladvies/taaladviezen/contaminatie-taalkundige-term',
+  tussentaal: 'https://www.vlaanderen.be/team-taaladvies/taaladviezen/woordgebruik/standaardtaal/standaardtaal-tussentaal-en-dialect-taalkundige-termen',
+  benl: 'https://www.vlaanderen.be/team-taaladvies/taaladviezen/woordgebruik/standaardtaal/standaardtaal-verschillen-tussen-belgie-en-nederland',
+  appen: 'https://onzetaal.nl/taalloket/appen-whatsappen-vervoeging'
+};
+const wl = w => 'https://woordenlijst.org/zoeken/?q=' + encodeURIComponent(w);
+const TRUSTED = ['woordenlijst.org','vlaanderen.be/team-taaladvies','vlaanderen.be/taaladvies','onzetaal.nl','taaladvies.net'];
+const isTrusted = u => { u = (u||'').toLowerCase(); return TRUSTED.some(d => u.includes(d)); };
+
+/* =========================================================
+   SVG-illustraties (eigen ontwerp)
+   ========================================================= */
+const ART = {
+  logo: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2fae9b"/><path d="M14 20h28a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H28l-8 7v-7h-6a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z" fill="#fff"/><rect x="25" y="25" width="6" height="16" rx="1.5" fill="#ff6f5e"/><rect x="20" y="30" width="16" height="6" rx="1.5" fill="#ff6f5e"/><circle cx="48" cy="16" r="7" fill="#ffc857"/><text x="48" y="20" font-size="10" font-weight="800" text-anchor="middle" fill="#12324a" font-family="Georgia">?</text></svg>`,
+  hospital: `<svg viewBox="0 0 320 220"><ellipse cx="160" cy="205" rx="140" ry="10" fill="#d7e6e3"/><rect x="60" y="60" width="200" height="140" rx="10" fill="#fff" stroke="#12324a" stroke-width="4"/><rect x="120" y="20" width="80" height="50" rx="8" fill="#2fae9b" stroke="#12324a" stroke-width="4"/><rect x="153" y="28" width="14" height="34" rx="3" fill="#fff"/><rect x="143" y="38" width="34" height="14" rx="3" fill="#fff"/><g fill="#e6f0fb" stroke="#12324a" stroke-width="3"><rect x="80" y="82" width="34" height="30" rx="4"/><rect x="143" y="82" width="34" height="30" rx="4"/><rect x="206" y="82" width="34" height="30" rx="4"/><rect x="80" y="128" width="34" height="30" rx="4"/><rect x="206" y="128" width="34" height="30" rx="4"/></g><rect x="140" y="140" width="40" height="60" rx="6" fill="#ff6f5e" stroke="#12324a" stroke-width="4"/><g transform="translate(250 40)"><path d="M0 0h52a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8H24l-12 10V42H0a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="#ffc857" stroke="#12324a" stroke-width="3"/><text x="26" y="29" font-size="22" text-anchor="middle" font-family="Georgia" font-weight="800" fill="#12324a">d/t?</text></g><g transform="translate(10 90)"><path d="M0 0h46a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H18l-10 9v-9H0a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="#e2f5f1" stroke="#12324a" stroke-width="3"/><text x="23" y="24" font-size="14" text-anchor="middle" font-family="Georgia" font-weight="800" fill="#12324a">de/het</text></g></svg>`,
+  stetho: `<svg viewBox="0 0 300 220"><ellipse cx="150" cy="206" rx="120" ry="9" fill="#d7e6e3"/><rect x="40" y="40" width="150" height="160" rx="10" fill="#fffdf6" stroke="#12324a" stroke-width="4" transform="rotate(-6 115 120)"/><g stroke="#4c8ed9" stroke-width="5" stroke-linecap="round" transform="rotate(-6 115 120)"><line x1="62" y1="70" x2="160" y2="70"/><line x1="62" y1="95" x2="140" y2="95"/><line x1="62" y1="120" x2="165" y2="120"/><line x1="62" y1="145" x2="120" y2="145"/></g><path d="M215 30 v50 a40 40 0 0 1-80 0" fill="none" stroke="#12324a" stroke-width="7" stroke-linecap="round" transform="translate(40 10)"/><circle cx="255" cy="36" r="7" fill="#12324a"/><circle cx="175" cy="36" r="7" fill="#12324a"/><path d="M215 130 q0 40 -30 50" fill="none" stroke="#12324a" stroke-width="7" stroke-linecap="round"/><circle cx="180" cy="183" r="18" fill="#ff6f5e" stroke="#12324a" stroke-width="5"/><circle cx="180" cy="183" r="7" fill="#fff"/></svg>`,
+  pills: `<svg viewBox="0 0 300 220"><ellipse cx="150" cy="206" rx="120" ry="9" fill="#d7e6e3"/><rect x="55" y="60" width="90" height="140" rx="14" fill="#fff" stroke="#12324a" stroke-width="4"/><rect x="48" y="40" width="104" height="28" rx="8" fill="#2fae9b" stroke="#12324a" stroke-width="4"/><rect x="65" y="100" width="70" height="60" rx="6" fill="#e2f5f1"/><text x="100" y="128" font-size="15" text-anchor="middle" font-family="Georgia" font-weight="800" fill="#12324a">TAAL</text><text x="100" y="148" font-size="11" text-anchor="middle" fill="#12324a">advies · 1x per twijfel</text><rect x="168" y="70" width="110" height="130" rx="14" fill="#fff" stroke="#12324a" stroke-width="4"/><rect x="161" y="50" width="124" height="28" rx="8" fill="#ff6f5e" stroke="#12324a" stroke-width="4"/><circle cx="223" cy="135" r="30" fill="#e6f0fb" stroke="#4c8ed9" stroke-width="4"/><path d="M208 135l10 10 20-20" fill="none" stroke="#1f9d6b" stroke-width="6" stroke-linecap="round"/><g transform="rotate(30 60 30)"><rect x="20" y="16" width="56" height="22" rx="11" fill="#ffc857" stroke="#12324a" stroke-width="3"/><line x1="48" y1="16" x2="48" y2="38" stroke="#12324a" stroke-width="3"/></g></svg>`,
+  loep: `<svg viewBox="0 0 300 220"><ellipse cx="150" cy="206" rx="120" ry="9" fill="#d7e6e3"/><rect x="30" y="80" width="210" height="54" rx="12" fill="#fff" stroke="#12324a" stroke-width="4"/><text x="135" y="116" font-size="26" text-anchor="middle" font-family="Georgia" font-weight="800" fill="#12324a">Hij <tspan fill="#d64545" text-decoration="underline">wilt</tspan> dat.</text><circle cx="185" cy="105" r="52" fill="rgba(255,200,87,.25)" stroke="#12324a" stroke-width="8"/><line x1="222" y1="142" x2="270" y2="190" stroke="#12324a" stroke-width="14" stroke-linecap="round"/><line x1="226" y1="146" x2="266" y2="186" stroke="#ff6f5e" stroke-width="7" stroke-linecap="round"/></svg>`,
+  labo: `<svg viewBox="0 0 300 220"><ellipse cx="150" cy="206" rx="120" ry="9" fill="#d7e6e3"/><path d="M90 30h40v50l40 90a14 14 0 0 1-13 20H63a14 14 0 0 1-13-20l40-90z" fill="#fff" stroke="#12324a" stroke-width="4"/><path d="M62 150h96l12 20a14 14 0 0 1-13 20H63a14 14 0 0 1-13-20z" fill="#2fae9b"/><circle cx="90" cy="165" r="6" fill="#fff"/><circle cx="115" cy="175" r="4" fill="#fff"/><rect x="180" y="60" width="90" height="120" rx="8" fill="#2fae9b" stroke="#12324a" stroke-width="4"/><rect x="190" y="72" width="70" height="96" rx="4" fill="#e2f5f1"/><text x="225" y="108" font-size="14" text-anchor="middle" font-family="Georgia" font-weight="800" fill="#12324a">Groene</text><text x="225" y="126" font-size="14" text-anchor="middle" font-family="Georgia" font-weight="800" fill="#12324a">Boekje</text><text x="225" y="150" font-size="11" text-anchor="middle" fill="#12324a">mu·se·um</text></svg>`,
+  plaster: `<svg viewBox="0 0 300 220"><ellipse cx="150" cy="206" rx="120" ry="9" fill="#d7e6e3"/><rect x="30" y="70" width="240" height="70" rx="14" fill="#fff" stroke="#12324a" stroke-width="4"/><text x="150" y="115" font-size="30" text-anchor="middle" font-family="Georgia" font-weight="800" fill="#12324a">verexcuseren</text><g transform="rotate(-14 150 105)"><rect x="95" y="88" width="110" height="34" rx="12" fill="#ffc857" stroke="#12324a" stroke-width="3"/><rect x="132" y="92" width="36" height="26" rx="4" fill="#ffe8a3"/><g fill="#e7a91e"><circle cx="110" cy="100" r="2"/><circle cx="110" cy="110" r="2"/><circle cx="190" cy="100" r="2"/><circle cx="190" cy="110" r="2"/></g></g><text x="70" y="45" font-size="18" fill="#2fae9b" font-family="Georgia" font-weight="800">excuseren</text><text x="150" y="180" font-size="18" fill="#4c8ed9" font-family="Georgia" font-weight="800">verontschuldigen</text></svg>`,
+  koffer: `<svg viewBox="0 0 300 220"><ellipse cx="150" cy="206" rx="120" ry="9" fill="#d7e6e3"/><rect x="120" y="40" width="60" height="30" rx="10" fill="none" stroke="#12324a" stroke-width="7"/><rect x="50" y="66" width="200" height="130" rx="18" fill="#ff6f5e" stroke="#12324a" stroke-width="5"/><line x1="50" y1="110" x2="250" y2="110" stroke="#12324a" stroke-width="4"/><rect x="138" y="100" width="24" height="20" rx="4" fill="#ffc857" stroke="#12324a" stroke-width="3"/><rect x="72" y="128" width="64" height="28" rx="6" fill="#fff"/><rect x="164" y="128" width="64" height="28" rx="6" fill="#fff"/><text x="104" y="148" text-anchor="middle" font-size="15" font-family="Georgia" font-weight="800" fill="#12324a">motor</text><text x="196" y="148" text-anchor="middle" font-size="15" font-family="Georgia" font-weight="800" fill="#12324a">hotel</text><text x="150" y="182" text-anchor="middle" font-size="16" font-family="Georgia" font-weight="800" fill="#fff">= motel</text></svg>`,
+  chat: `<svg viewBox="0 0 300 220"><ellipse cx="150" cy="206" rx="120" ry="9" fill="#d7e6e3"/><rect x="85" y="20" width="130" height="185" rx="20" fill="#12324a"/><rect x="95" y="38" width="110" height="150" rx="8" fill="#f6faf9"/><rect x="103" y="50" width="78" height="26" rx="10" fill="#e6f0fb"/><text x="142" y="68" text-anchor="middle" font-size="12" fill="#12324a">geapt of geappt?</text><rect x="120" y="86" width="78" height="26" rx="10" fill="#2fae9b"/><text x="159" y="104" text-anchor="middle" font-size="12" fill="#fff">Zoek het op! 🔍</text><rect x="103" y="122" width="88" height="40" rx="10" fill="#ffc857"/><text x="147" y="139" text-anchor="middle" font-size="11" fill="#12324a">bron 1: Onze Taal</text><text x="147" y="154" text-anchor="middle" font-size="11" fill="#12324a">bron 2: Woordenlijst</text><circle cx="240" cy="60" r="26" fill="#ff6f5e" stroke="#12324a" stroke-width="4"/><rect x="236" y="44" width="8" height="32" rx="2" fill="#fff"/><rect x="224" y="56" width="32" height="8" rx="2" fill="#fff"/></svg>`,
+  ontslag: `<svg viewBox="0 0 300 220"><ellipse cx="150" cy="206" rx="120" ry="9" fill="#d7e6e3"/><rect x="70" y="20" width="160" height="185" rx="10" fill="#fff" stroke="#12324a" stroke-width="4"/><rect x="115" y="10" width="70" height="24" rx="8" fill="#2fae9b" stroke="#12324a" stroke-width="4"/><text x="150" y="66" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="800" fill="#12324a">Ontslagbrief</text><g stroke="#c9dcd8" stroke-width="5" stroke-linecap="round"><line x1="92" y1="90" x2="208" y2="90"/><line x1="92" y1="110" x2="190" y2="110"/><line x1="92" y1="130" x2="200" y2="130"/></g><circle cx="190" cy="170" r="26" fill="#1f9d6b"/><path d="M178 170l9 9 16-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`,
+  dossier: `<svg viewBox="0 0 300 220"><ellipse cx="150" cy="206" rx="120" ry="9" fill="#d7e6e3"/><path d="M40 50h80l20 20h120v120a10 10 0 0 1-10 10H50a10 10 0 0 1-10-10z" fill="#ffc857" stroke="#12324a" stroke-width="4"/><rect x="70" y="80" width="160" height="100" rx="6" fill="#fff" stroke="#12324a" stroke-width="3"/><g fill="#2fae9b"><rect x="90" y="140" width="22" height="30"/><rect x="122" y="120" width="22" height="50"/><rect x="154" y="105" width="22" height="65"/><rect x="186" y="95" width="22" height="75" fill="#ff6f5e"/></g><text x="150" y="70" text-anchor="middle" font-size="13" font-family="Georgia" font-weight="800" fill="#12324a">PDF</text></svg>`,
+  bulb: `<svg viewBox="0 0 40 40"><circle cx="20" cy="16" r="11" fill="#ffc857" stroke="#12324a" stroke-width="2.5"/><rect x="14" y="27" width="12" height="7" rx="2" fill="#12324a"/><path d="M16 16l4 5 4-5" fill="none" stroke="#12324a" stroke-width="2"/></svg>`,
+  alert: `<svg viewBox="0 0 40 40"><path d="M20 4l17 30H3z" fill="#ff6f5e" stroke="#12324a" stroke-width="2.5" stroke-linejoin="round"/><rect x="18" y="14" width="4" height="11" rx="2" fill="#fff"/><circle cx="20" cy="29" r="2.3" fill="#fff"/></svg>`,
+  stamp: `<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#4c8ed9" stroke-width="4" stroke-dasharray="4 3"/><text x="40" y="37" text-anchor="middle" font-size="11" font-weight="800" fill="#4c8ed9" font-family="Georgia">WINTER</text><text x="40" y="51" text-anchor="middle" font-size="11" font-weight="800" fill="#4c8ed9" font-family="Georgia">FEEST</text></svg>`
+};
+
+/* =========================================================
+   GEDEELDE TEKSTEN
+   ========================================================= */
+const FLYER = `<div class="flyer">
+  <div class="stamp">${ART.stamp}</div>
+  <div class="fsub">Buurtcomité De Linde</div>
+  <p class="ftitle">Winterfeest op het Lindeplein</p>
+  <p>Beste buren</p>
+  <p>Ook dit jaar organiseert Buurtcomité De Linde een gezellig winterfeest. Op zaterdag 13 december staat het Lindeplein vanaf 16 uur in het teken van kinderanimatie en winterse spelletjes.</p>
+  <p>Om <mark>19h00</mark> steken we het kampvuur aan en is er <mark>chocolade fondue</mark> voor jong en oud. <mark>Tenslotte</mark> sluiten we de avond af met een fakkeltocht door de wijk. Deelnemen is gratis.</p>
+  <p>Wie <mark>wilt</mark> meehelpen achter de bar, stuurt ten laatste op 5 december een mailtje naar winterfeest@voorbeeld.be. <mark>Vermeldt</mark> hierin je naam en je telefoonnummer.</p>
+  <p>Warme groeten<br><b>Sara Peeters</b>, voorzitter</p>
+</div>`;
+
+/* =========================================================
+   OEFENINGEN
+   ========================================================= */
+const EX = {
+ schema: {type:'sort', tag:'Oefening 1', title:'Het communicatieschema van de flyer',
+   instr:'Lees de flyer hierboven. Welke rol speelt elk element in het communicatieschema? Klik telkens het juiste begrip aan.',
+   cats:['zender','ontvanger','boodschap','doel','kanaal','code'],
+   items:[
+    {t:'Buurtcomité De Linde, ondertekend door Sara Peeters', c:0},
+    {t:'de bewoners van de Lindewijk', c:1},
+    {t:'het programma en de praktische afspraken van het winterfeest', c:2},
+    {t:'informeren en uitnodigen', c:3},
+    {t:'een papieren flyer in de brievenbus', c:4},
+    {t:'geschreven Standaardnederlands', c:5}
+   ]},
+ eisen: {type:'sort', tag:'Oefening 2', title:'Welke eis schiet tekort?',
+   instr:'Bij elke situatie loopt de communicatie mis. Welke van de vier eisen wordt niet gehaald?',
+   cats:['duidelijk','aantrekkelijk','gepast','correct'],
+   items:[
+    {t:'Na het lezen weet je niet waar het feest plaatsvindt.', c:0},
+    {t:'De uitnodiging bestaat uit lange zinnen vol moeilijke vakwoorden.', c:0},
+    {t:'In de mail staan twee d/t-fouten.', c:3},
+    {t:'Er staat ‘tenslotte’ waar ‘ten slotte’ hoort.', c:3},
+    {t:'Je begint een mail aan de directeur met ‘Yo chef!’.', c:2},
+    {t:'Een rouwbericht vol knipperende emoji’s.', c:2},
+    {t:'Eén grijs tekstblok zonder titel, witruimte of beeld.', c:1},
+    {t:'Er is geen pakkende titel: niemand leest verder dan de eerste regel.', c:1}
+   ]},
+ flyerEval: {type:'mc', tag:'Oefening 3', title:'Is de flyer effectief en efficiënt?',
+   instr:'Beoordeel de flyer van Buurtcomité De Linde.',
+   items:[
+    {q:'Beantwoordt de flyer de vragen wie, wat, waar, wanneer en hoe?', opts:['Ja, alle praktische informatie staat erin.','Nee, je weet niet waar het feest is.','Nee, je weet niet hoe je je opgeeft als vrijwilliger.'], a:0,
+     u:'Wie (Buurtcomité De Linde), wat (winterfeest), waar (Lindeplein), wanneer (13 december, vanaf 16 uur) en hoe (mailen vóór 5 december) staan er allemaal in. De flyer is dus duidelijk.'},
+    {q:'Is de aanspreking ‘Beste buren’ gepast?', opts:['Ja, vriendelijk en passend voor buren.','Nee, te formeel: ‘Hey allemaal’ is beter.','Nee, te informeel: ‘Geachte heer, mevrouw’ is verplicht.'], a:0,
+     u:'Een buurtcomité dat de eigen buurt uitnodigt, mag vriendelijk en persoonlijk schrijven. ‘Beste buren’ past perfect.'},
+    {q:'Welke eis haalt de flyer niet?', opts:['duidelijk','gepast','correct','aantrekkelijk'], a:2,
+     u:'De gemarkeerde woorden bevatten taalfouten. In afdeling 2 zoek je zelf uit wat er precies mis is.'}
+   ]},
+ bronnen: {type:'sort', tag:'Oefening 4', title:'Betrouwbaar of opletten?',
+   instr:'Je twijfelt over de spelling van een woord. Welke bron kun je vertrouwen en bij welke moet je altijd dubbelchecken?',
+   cats:['betrouwbare taaladviesbron','opletten: dubbelchecken'],
+   items:[
+    {t:'woordenlijst.org (het Groene Boekje online)', c:0},
+    {t:'de website van Team Taaladvies (Vlaamse overheid)', c:0},
+    {t:'het Taalloket van Onze Taal', c:0},
+    {t:'taaladvies.net van de Taalunie', c:0},
+    {t:'een antwoord van een AI-chatbot zonder bronvermelding', c:1},
+    {t:'een reactie op een vragenforum van een onbekende gebruiker', c:1},
+    {t:'de rode kronkellijn van de spellingcontrole in je tekstverwerker', c:1},
+    {t:'een filmpje van een influencer met ‘de 5 grootste taalfouten’', c:1}
+   ]},
+ speur: {type:'quest', tag:'Oefening 5', title:'Speurtocht: genees de flyer',
+   instr:'Zoek bij elke twijfel het antwoord op een betrouwbare site. Kies het juiste antwoord, leg kort in je eigen woorden uit waarom, en plak de link van je bron. Een bron van een betrouwbare taaladviessite levert een extra punt op.',
+   items:[
+    {q:'Is ‘om 19h00’ een goede notatie in deze uitnodiging?', opts:['Ja, h is het internationale symbool voor uur.','Nee, schrijf ‘19.00 uur’ of ‘19 uur’.','Nee, schrijf ‘19:00h’.'], a:1,
+     u:'In gewone teksten schrijf je het uur voluit (of afgekort tot u.) achter de cijfers: 19.00 uur, 19 uur of 19.00 u. Het symbool h hoort thuis in technische en wetenschappelijke teksten.', link:['Team Taaladvies: uurnotatie',L.uur], tip:'uurnotatie taaladvies'},
+    {q:'Schrijf je ‘chocolade fondue’ los?', opts:['Ja, zoals in het Engels.','Nee, het is een samenstelling: chocoladefondue.','Nee, met een koppelteken: chocolade-fondue.'], a:1,
+     u:'Een samenstelling schrijf je in het Nederlands aan elkaar: chocoladefondue. Losse schrijfwijze is een Engelse gewoonte.', link:['Woordenlijst: chocoladefondue',wl('chocoladefondue')], tip:'chocoladefondue'},
+    {q:'Klopt ‘Tenslotte sluiten we de avond af…’?', opts:['Ja, tenslotte en ten slotte betekenen hetzelfde.','Nee, hier hoort ‘ten slotte’ (= tot slot).','Nee, het moet ‘eindelijk’ zijn.'], a:1,
+     u:'‘Ten slotte’ (twee woorden) betekent ‘tot slot, als laatste’. ‘Tenslotte’ (één woord) betekent ‘per slot van rekening, immers’. In een opsomming van activiteiten hoort dus ‘ten slotte’.', link:['Team Taaladvies: ten slotte',L.slotte], tip:'ten slotte tenslotte taaladvies'},
+    {q:'Wie ‘wilt’ meehelpen: klopt de werkwoordsvorm?', opts:['Ja, ‘wilt’ is altijd juist.','Nee, het onderwerp is ‘wie’ (derde persoon): wie wil.','Nee, het moet ‘wiltte’ zijn.'], a:1,
+     u:'Bij de derde persoon (hij, zij, wie, de directeur…) schrijf je altijd ‘wil’, zonder t. ‘Wilt’ kan alleen bij jij en u (jij wilt/wil, u wilt/wil).', link:['Team Taaladvies: taaladviezen',L.ttAdv], tip:'wil wilt taaladvies'},
+    {q:'‘Vermeldt hierin je naam’: juist of fout?', opts:['Juist: stam + t.','Fout: in de gebiedende wijs gebruik je de stam: vermeld.','Fout: het moet ‘vermelde’ zijn.'], a:1,
+     u:'Dit is een gebiedende wijs (je geeft een opdracht). Daarvoor gebruik je gewoon de stam van het werkwoord: vermeld.', link:['Team Taaladvies: taaladviezen',L.ttAdv], tip:'gebiedende wijs spelling taaladvies'}
+   ]},
+ diagnose: {type:'mc', tag:'Oefening 6', title:'Diagnose: juist of fout?',
+   instr:'Stel bij elke zin de diagnose. Zoek op wanneer je twijfelt: de knoppen bovenaan deze afdeling brengen je naar de juiste sites.',
+   items:[
+    {q:'Telkens ik de bus neem, heb ik vertraging.', opts:['Juist: in België is ‘telkens’ alleen standaardtaal.','Fout: na ‘telkens’ moet altijd ‘als’ staan.','Fout: het moet ‘telkenmale’ zijn.'], a:0,
+     u:'Volgens Team Taaladvies is ‘telkens als’ standaardtaal in het hele taalgebied. In België mag ‘telkens’ ook alleen als voegwoord: ‘Telkens ik de bus neem…’. Taaladvies evolueert: kijk dus altijd het huidige advies na!', link:['Team Taaladvies: telkens (als)',L.telkens]},
+    {q:'Mijn zus fietst veel sneller dan mij.', opts:['Juist','Fout: sneller dan ik','Fout: sneller als mij'], a:1,
+     u:'Vul de zin aan: ‘…sneller dan ik fiets’. Het voornaamwoord is onderwerp, dus gebruik je de onderwerpsvorm ‘ik’.', link:['Team Taaladvies: dan ik / dan mij',L.danik]},
+    {q:'Het meisje die naast me zit, heet Lotte.', opts:['Juist','Fout: het meisje dat','Fout: het meisje wat'], a:1,
+     u:'‘Meisje’ is een het-woord (het meisje). Het betrekkelijk voornaamwoord is dan ‘dat’. ‘Die’ gebruik je bij de-woorden.', link:['Team Taaladvies: taaladviezen',L.ttAdv]},
+    {q:'De directeur wilt de schoolregels aanpassen.', opts:['Juist','Fout: de directeur wil'], a:1,
+     u:'Het onderwerp is ‘de directeur’ (hij): derde persoon enkelvoud, dus ‘wil’ zonder t.', link:['Team Taaladvies: taaladviezen',L.ttAdv]},
+    {q:'Heeft u uw rapport al ontvangen?', opts:['Juist: ‘u heeft’ en ‘u hebt’ zijn allebei correct.','Fout: het moet ‘hebt u’ zijn.','Fout: het moet ‘heb u’ zijn.'], a:0,
+     u:'Bij ‘u’ mag je kiezen: u hebt of u heeft, hebt u of heeft u. Beide vormen zijn correct.', link:['Taaladvies.net',L.tn]},
+    {q:'Ten slotte bedank ik alle vrijwilligers.', opts:['Juist','Fout: tenslotte'], a:0,
+     u:'Hier betekent het ‘tot slot, als laatste punt’: dan schrijf je ‘ten slotte’ in twee woorden.', link:['Team Taaladvies: ten slotte',L.slotte]},
+    {q:'Wees niet te streng voor haar: tenslotte is ze ook maar een mens.', opts:['Juist','Fout: ten slotte'], a:0,
+     u:'Hier betekent het ‘per slot van rekening, immers’. In die betekenis schrijf je ‘tenslotte’ in één woord.', link:['Team Taaladvies: ten slotte',L.slotte]},
+    {q:'De voorstelling begint om 20.30 uur.', opts:['Juist','Fout: 20h30','Fout: 20u30'], a:0,
+     u:'Correct: cijfers met een punt, en ‘uur’ (of u.) erachter.', link:['Team Taaladvies: uurnotatie',L.uur]}
+   ]},
+ ontleed: {type:'parse', tag:'Oefening 7', title:'Ontleed en verklaar',
+   instr:'Taaladvies volgen is één ding, begrijpen waarom een vorm juist is iets anders. Klik eerst op het gevraagde zinsdeel en kies daarna de juiste vorm.',
+   items:[
+    {tokens:['De directeur','[wil/wilt]','de regels','aanpassen.'], prompt:'Klik op het onderwerp.', target:[0], fq:'Welke vorm is juist?', fopts:['wil','wilt'], fa:0,
+     u:'Onderwerp = ‘de directeur’ = hij → derde persoon enkelvoud → wil.'},
+    {tokens:['Het meisje','[die/dat]','naast me','zit,','heet Lotte.'], prompt:'Klik op het antecedent (het woord waarnaar het betrekkelijk voornaamwoord verwijst).', target:[0], fq:'Welke vorm is juist?', fopts:['die','dat'], fa:1,
+     u:'Antecedent = ‘het meisje’: een het-woord → dat.'},
+    {tokens:['Mijn zus','fietst','sneller','dan','[ik/mij]','(fiets).'], prompt:'De zin is aangevuld met ‘(fiets)’. Klik op de persoonsvorm van dat aangevulde zinsdeel.', target:[5], fq:'Het voornaamwoord is dus het onderwerp van ‘fiets’. Welke vorm kies je?', fopts:['ik','mij'], fa:0,
+     u:'‘…dan ik fiets’: het voornaamwoord is onderwerp → onderwerpsvorm ik.'},
+    {tokens:['Wie','[wil/wilt]','er','nog','dessert?'], prompt:'Klik op het onderwerp.', target:[0], fq:'Welke vorm is juist?', fopts:['wil','wilt'], fa:0,
+     u:'‘Wie’ is hier het onderwerp en vraagt naar een derde persoon → wil.'},
+    {tokens:['Dat','is','het boek','[die/dat]','ik','je','aanraadde.'], prompt:'Klik op het antecedent.', target:[2], fq:'Welke vorm is juist?', fopts:['die','dat'], fa:1,
+     u:'Antecedent = ‘het boek’: een het-woord → dat.'}
+   ]},
+ labo: {type:'gap', tag:'Oefening 8', title:'Labo-onderzoek in de Woordenlijst',
+   instr:'Vul eerst in wat je denkt. Kijk het daarna na in de Woordenlijst (het Groene Boekje online): klik op het vergrootglas naast een woord. Lettergrepen scheid je met een koppelteken (bv. ta-fel). Zijn er twee juiste vormen, dan volstaat er één.',
+   items:[
+    {w:'museum', task:'Verdeel in lettergrepen.', acc:['mu-se-um']},
+    {w:'chocolade', task:'Verdeel in lettergrepen.', acc:['cho-co-la-de']},
+    {w:'museum', task:'Schrijf het meervoud.', acc:['musea','museums','musea en museums','museums en musea','musea/museums','museums/musea']},
+    {w:'politicus', task:'Schrijf het meervoud.', acc:['politici']},
+    {w:'index', task:'Schrijf het meervoud.', acc:['indexen','indices','indexen en indices','indices en indexen','indexen/indices','indices/indexen']},
+    {w:'taxi', task:'Schrijf het verkleinwoord.', acc:['taxietje']},
+    {w:'foto', task:'Schrijf het verkleinwoord.', acc:['fotootje']},
+    {w:'sms', task:'Schrijf het verkleinwoord.', acc:["sms'je"]},
+    {w:'boos', task:'Schrijf de overtreffende trap.', acc:['boost','het boost']},
+    {w:'vies', task:'Schrijf de overtreffende trap.', acc:['viest','het viest']},
+    {w:'nerveus', task:'Schrijf de verbogen vorm (een … leerling).', acc:['nerveuze']},
+    {w:'doof', task:'Schrijf de verbogen vorm (een … man).', acc:['dove']}
+   ]},
+ conta: {type:'conta', tag:'Oefening 9', title:'Taalnorm versus taalgevoel',
+   instr:'Bij elke zin: (a) kies uit welke twee uitdrukkingen de verhaspeling ontstaan is, (b) zoek op wat de taalnorm zegt: juist (J) of fout (F), en (c) zeg of het voor jou fout klinkt. Vraag (c) telt niet mee: je taalgevoel is persoonlijk.',
+   items:[
+    {s:'Ik kom morgen, tenzij het niet sneeuwt.', o:'‘tenzij het sneeuwt’ + ‘als het niet sneeuwt’', n:'F', u:'Fout: ‘tenzij’ bevat al een ontkenning. Zeg ‘tenzij het sneeuwt’ of ‘als het niet sneeuwt’.'},
+    {s:'Aan dat plan is niets mis aan.', o:'‘er is niets mis mee’ + ‘er is niets verkeerd aan’', n:'F', u:'Fout: zeg ‘Er is niets mis met dat plan’ of ‘Er is niets verkeerd aan dat plan’.'},
+    {s:'De vertraging is te wijten door de staking.', o:'‘te wijten aan’ + ‘veroorzaakt door’', n:'F', u:'Fout: iets is ‘te wijten aan’ iets, of wordt ‘veroorzaakt door’ iets.'},
+    {s:'Met betrekking op je vraag stuur ik je de info door.', o:'‘met betrekking tot’ + ‘betrekking hebben op’', n:'F', u:'Fout: het is ‘met betrekking tot’, maar ‘dat heeft betrekking op…’.'},
+    {s:'Die nieuwe sneakers kosten echt duur.', o:'‘duur zijn’ + ‘veel kosten’', n:'F', u:'Fout: iets ‘is duur’ of ‘kost veel’.'},
+    {s:'Ze is erin gelukt haar rijbewijs te halen.', o:'‘erin slagen’ + ‘het is haar gelukt’', n:'F', u:'Fout: ‘Ze is erin geslaagd…’ of ‘Het is haar gelukt…’.'},
+    {s:'Jouw redenering klopt als een bus.', o:'‘sluiten als een bus’ + ‘kloppen’', n:'J', u:'Juist: ontstaan als verhaspeling, maar intussen zo ingeburgerd dat het als correct geldt.'},
+    {s:'Ik moet mijn taak nog even uitprinten.', o:'‘printen’ + ‘uitdraaien’', n:'J', u:'Juist: ‘uitprinten’ is een aanvaarde vorm naast ‘printen’.'}
+   ]},
+ koffer: {type:'pair', tag:'Oefening 10', title:'Pak de kofferwoorden uit',
+   instr:'Klik links op een kofferwoord en daarna rechts op de twee woorden waaruit het bestaat.',
+   pairs:[
+    {l:'motel', r:'motor + hotel'},
+    {l:'smog', r:'smoke + fog'},
+    {l:'vlog', r:'video + blog'},
+    {l:'brexit', r:'Britain + exit'},
+    {l:'flexitariër', r:'flexibel + vegetariër'},
+    {l:'mocktail', r:'mock + cocktail'},
+    {l:'emoticon', r:'emotion + icon'},
+    {l:'staycation', r:'stay + vacation'}
+   ]},
+ kofferSort: {type:'sort', tag:'Oefening 11', title:'Bewust of per ongeluk?',
+   instr:'Is dit een kofferwoord (bewust nieuw gemaakt) of een contaminatie (per ongeluk door elkaar gehaald)?',
+   cats:['kofferwoord','contaminatie'],
+   items:[
+    {t:'infotainment', c:0},
+    {t:'Ik verexcuseer me voor de vertraging.', c:1},
+    {t:'camcorder', c:0},
+    {t:'Het concert kostte echt duur.', c:1},
+    {t:'podcast', c:0},
+    {t:'Aan die oefening is niets mis aan.', c:1},
+    {t:'flexitariër', c:0},
+    {t:'Hij is erin gelukt om te winnen.', c:1}
+   ]},
+ creatief: {type:'open', tag:'Oefening 12', title:'Ontwerp je eigen kofferwoord',
+   instr:'Bedenk zelf een kofferwoord dat (nog) niet bestaat, bijvoorbeeld voor iets uit je schoolleven. Leg uit uit welke woorden het bestaat, wat het betekent, en gebruik het in een zin.',
+   fields:[
+    {k:'woord', label:'Mijn kofferwoord', rows:1, ph:'bv. toetsrust'},
+    {k:'delen', label:'Bestaat uit…', rows:1, ph:'woord 1 + woord 2'},
+    {k:'betekenis', label:'Betekenis', rows:2, ph:'Wat betekent het?'},
+    {k:'zin', label:'Voorbeeldzin', rows:2, ph:'Gebruik je woord in een zin.'}
+   ],
+   checks:[
+    {label:'Je bedacht een woord.', f:a=>(a.woord||'').trim().length>=3},
+    {label:'Je gaf de twee (of meer) samengevoegde woorden.', f:a=>/\+|en/.test(a.delen||'')},
+    {label:'Je omschreef de betekenis.', f:a=>(a.betekenis||'').trim().split(/\s+/).length>=4},
+    {label:'Je voorbeeldzin bevat je kofferwoord.', f:a=>(a.woord||'').trim().length>=3 && (a.zin||'').toLowerCase().includes((a.woord||'').trim().toLowerCase())}
+   ],
+   model:'Voorbeeld: <b>blokkoorts</b>? Nee, dat is een gewone samenstelling (blok + koorts, beide woorden blijven volledig). Een echt kofferwoord versmelt de woorden: <b>examenesie</b> (examen + amnesie) = ‘het gevoel dat je alles vergeten bent net voor de examens’.'},
+ forum: {type:'open', tag:'Oefening 13', title:'Jouw taaladvies op het forum',
+   instr:'Schrijf een antwoord op de vraag van Ilias. Gebruik minstens twee betrouwbare bronnen en zet de links in je tekst. Leg de regel uit, geef de juiste vorm en denk ook na over de lezers van het bericht (ouders).',
+   fields:[{k:'advies', label:'Jouw antwoord op het forum', rows:9, ph:'Hoi Ilias …'}],
+   checks:[
+    {label:'Je geeft de juiste vorm: geappt.', f:a=>/\bgeappt\b/i.test(a.advies||'')},
+    {label:'Je verwijst naar een eerste betrouwbare bron.', f:a=>countTrusted(a.advies)>=1},
+    {label:'Je verwijst naar een tweede, andere betrouwbare bron.', f:a=>countTrusted(a.advies)>=2},
+    {label:'Je legt de regel uit (stam / dubbele p / ’t kofschip).', f:a=>/stam|kofschip|dubbele p|twee p|pp/i.test(a.advies||'')},
+    {label:'Je denkt na over de lezers (ouders, register, formeel).', f:a=>/ouder|formeel|register|neutra|toon/i.test(a.advies||'')},
+    {label:'Je antwoord is uitgebreid genoeg (minstens 50 woorden).', f:a=>(a.advies||'').trim().split(/\s+/).filter(Boolean).length>=50}
+   ],
+   model:`<p><b>Modelantwoord</b></p><p>Hoi Ilias! De juiste vorm is <b>geappt</b>, met twee p’s. De stam van ‘appen’ is <i>app</i>: de dubbele p blijft dus in alle vormen staan (ik app – ik appte – ik heb geappt). Omdat de stam eindigt op een p (’t kofschip), krijgt het voltooid deelwoord een t. Onze Taal legt dat uit in het Taalloket (<a href="${L.appen}" target="_blank" rel="noopener">onzetaal.nl/taalloket</a>) en je kunt de vervoeging nakijken op <a href="https://woordenlijst.org" target="_blank" rel="noopener">woordenlijst.org</a>.</p><p>Let ook op je lezers: in een bericht aan alle ouders kun je neutraler schrijven, bv. ‘We hebben de klasverantwoordelijken gisteren al een bericht gestuurd.’ Zo is je tekst niet alleen correct, maar ook gepast.</p>`}
+,
+ exit: {type:'mc', tag:'Exit ticket', title:'Ontslagbrief: ben je klaar om naar huis te gaan?',
+   instr:'Tien vragen over de kern van dit traject. Haal je minstens 7 op 10? Dan ben je officieel genezen van je taaltwijfel!',
+   items:[
+    {q:'Je twijfelt over de officiële spelling van een woord. Welke bron is de norm?', opts:['Google Vertalen','woordenlijst.org (het Groene Boekje)','een vragenforum','de spellingcontrole van je gsm'], a:1, u:'De Woordenlijst Nederlandse Taal (het Groene Boekje) legt de officiële spelling vast; woordenlijst.org is de onlineversie.'},
+    {q:'Wat is Team Taaladvies?', opts:['een groep influencers die taalfilmpjes maakt','de taaladviesdienst van de Vlaamse overheid','een Nederlandse uitgeverij','een spellingapp'], a:1, u:'Team Taaladvies is het taaladviesloket van de Vlaamse overheid, met adviezen die afgestemd zijn op de taalsituatie in Vlaanderen.'},
+    {q:'Welke zoekopdracht brengt je het snelst bij betrouwbaar advies?', opts:['ten slotte','ten slotte tenslotte taaladvies','wat is juist???','tenslotte meme'], a:1, u:'Voeg ‘taaladvies’ toe aan je zoekterm en zoek op beide vormen: zo kom je snel bij de taaladviessites terecht.'},
+    {q:'Welke eis hoort NIET bij effectieve en efficiënte communicatie?', opts:['duidelijk','gepast','zo kort mogelijk','correct'], a:2, u:'De vier eisen zijn: duidelijk, aantrekkelijk, gepast en correct.'},
+    {q:'Welke uitnodiging noteert het uur correct?', opts:['De deuren gaan open om 13h30.','De deuren gaan open om 13.30 uur.','De deuren gaan open om 13u30h.'], a:1, u:'In gewone teksten: 13.30 uur (of 13.30 u.).'},
+    {q:'‘Telkens ik je zie, moet ik lachen.’ Wat zegt Team Taaladvies?', opts:['Fout: ‘als’ is verplicht.','Standaardtaal in België.','Alleen correct in Nederland.'], a:1, u:'In België mag ‘telkens’ ook alleen als voegwoord gebruikt worden.'},
+    {q:'Wat is een contaminatie?', opts:['een bewust bedacht nieuw woord','een onbedoelde vermenging van twee verwante woorden of uitdrukkingen','een leenwoord uit het Engels','een spelfout in een samenstelling'], a:1, u:'Bij een contaminatie haal je per ongeluk twee woorden of uitdrukkingen met een verwante betekenis door elkaar.'},
+    {q:'Wat onderscheidt een kofferwoord van een contaminatie?', opts:['Een kofferwoord is altijd Engels.','Een kofferwoord wordt bewust gemaakt en bevat betekenis van beide woorden.','Er is geen verschil.'], a:1, u:'Een kofferwoord (porte-manteauwoord, blend) is een opzettelijk nieuw woord; een contaminatie ontstaat per ongeluk.'},
+    {q:'‘Mijn broer is twee jaar jonger dan ___.’', opts:['mij','ik','me'], a:1, u:'…jonger dan ik (ben): het voornaamwoord is onderwerp.'},
+    {q:'Het taaladvies keurt een vorm goed, maar jouw taalgevoel zegt dat het raar klinkt. Wat doe je in een formele tekst?', opts:['Ik volg altijd mijn taalgevoel.','Ik volg het (recente) taaladvies van een betrouwbare bron.','Ik vraag het aan een chatbot en neem dat over.'], a:1, u:'Je taalgevoel is waardevol, maar niet altijd betrouwbaar. In formele teksten volg je de norm uit een betrouwbare, actuele bron.'}
+   ]}
+};
+function countTrusted(t){
+  t = (t||'').toLowerCase(); let n = 0;
+  const groups = [['woordenlijst','groene boekje'],['team taaladvies','vlaanderen.be'],['onze taal','onzetaal'],['taaladvies.net','taalunie']];
+  groups.forEach(g => { if (g.some(k => t.includes(k))) n++; });
+  return n;
+}
+
+/* =========================================================
+   AFDELINGEN
+   ========================================================= */
+const SECTIONS = [
+ {id:'balie', nav:'Balie', title:'Inschrijvingsbalie', ex:[], html:()=>`
+  <section class="hero">
+   <div>
+    <span class="kicker">Welkom in het taalziekenhuis</span>
+    <h1>Diagnose: taaltwijfel!</h1>
+    <p>Twijfel je tussen <i>ten slotte</i> en <i>tenslotte</i>? Klinkt <i>dat kost duur</i> raar, maar weet je niet waarom? Dan ben je hier op de juiste plek.</p>
+    <p>In dit traject word je zelf <b>taaldokter</b>: je stelt diagnoses, zoekt betrouwbaar taaladvies op en geeft anderen een onderbouwd advies.</p>
+   </div>
+   <div class="art">${ART.hospital}</div>
+  </section>
+  <div class="block">
+   <h2>Schrijf je in</h2>
+   <p>Je naam en klas komen bovenaan je patiëntendossier (pdf) te staan.</p>
+   <div class="row2">
+     <label><span class="lbl">Naam</span><input class="txt" id="inName" placeholder="Voornaam en naam" value="${esc(state.name)}"></label>
+     <label><span class="lbl">Klas</span><input class="txt" id="inKlas" placeholder="bv. 5DA" value="${esc(state.klas)}"></label>
+   </div>
+   <div class="goal"><b>🎯 Na dit traject kun je…</b>
+    <ul>
+     <li>betrouwbare taaladviessites en onlinenaslagwerken gebruiken en met elkaar vergelijken;</li>
+     <li>een tekst beoordelen op de vier eisen van effectieve communicatie;</li>
+     <li>teksten verbeteren op basis van je eigen opzoekwerk;</li>
+     <li>uitleggen wat een contaminatie en een kofferwoord is, en ze herkennen;</li>
+     <li>zelf schriftelijk een onderbouwd taaladvies geven.</li>
+    </ul></div>
+  </div>
+  <div class="block">
+   <h2>Je route door het ziekenhuis</h2>
+   <p>Werk de afdelingen in volgorde af. Na elke oefening klik je op <b>Controleer</b>: je score verschijnt in je dossier en de hartslaglijn bovenaan loopt verder vol.</p>
+   <div class="route">${SECTIONS.slice(1).map((s,i)=>`<button data-go="${s.id}"><b>${s.nav}</b><small>${s.title}</small></button>`).join('')}</div>
+  </div>
+  <div class="block">
+   <h2>Je medicijnkastje</h2>
+   <p>Deze vier betrouwbare sites gebruik je doorheen het hele traject. Klik ze alvast eens open.</p>
+   ${SOURCES()}
+  </div>
+  <details class="teacher"><summary>👩‍🏫 Voor de leerkracht: koppeling met het leerplan Nederlands III-Ned-da</summary>
+   <table>
+    <tr><th>LPD</th><th>Wat de leerling hier doet</th><th>Afdeling</th></tr>
+    <tr><td>LPD 2</td><td>Relevante info selecteren op taaladviessites en kritisch oordelen over betrouwbaarheid en bruikbaarheid van bronnen.</td><td>2, 7</td></tr>
+    <tr><td>LPD 4</td><td>Doelgericht schrijven met aandacht voor correct Standaardnederlands (flyer verbeteren, advies formuleren).</td><td>2, 7</td></tr>
+    <tr><td>LPD 5</td><td>Zich creatief uitdrukken: een eigen kofferwoord ontwerpen.</td><td>6</td></tr>
+    <tr><td>LPD 6</td><td>Schriftelijke online interactie: reageren op een forumvraag.</td><td>7</td></tr>
+    <tr><td>LPD 7+ (gedeeltelijk)</td><td>Een advies onderbouwen met argumenten en bronnen.</td><td>7</td></tr>
+    <tr><td>LPD 10</td><td>Taalvariëteiten: standaardtaal in België/Nederland/het hele taalgebied, tussentaal, taalnorm versus taalgevoel.</td><td>3, 5</td></tr>
+    <tr><td>LPD 11</td><td>Inzicht in taalgebruik: communicatieschema, vier eisen van effectieve communicatie, register en beleefdheid.</td><td>1, 7</td></tr>
+    <tr><td>LPD 12</td><td>Inzicht in het taalsysteem: spelling (samenstellingen, werkwoordspelling, meervoud, verkleinwoord, trappen, verbuiging, afbreking), grammatica (die/dat, ik/mij, wil/wilt), betekenis (contaminaties, kofferwoorden).</td><td>2–6</td></tr>
+    <tr><td>LPD 13</td><td>Vaktaal inzetten: contaminatie, porte-manteauwoord, standaardtaal, taalnorm, antecedent, gebiedende wijs…</td><td>3–6</td></tr>
+    <tr><td>LPD 14</td><td>Strategieën: zoekstrategie (‘taaladvies’ toevoegen), bronnen vergelijken, eigen antwoord controleren (transversaal).</td><td>alle</td></tr>
+   </table>
+   <p style="margin:.6em 0 0;font-size:.9rem"><b>Niet gedekt:</b> LPD 1 (hoofdgedachte bepalen), LPD 3 (samenvatten), LPD 8 en 9 (literatuur). Koppeling op basis van het leerplan III-Ned-da (Katholiek Onderwijs Vlaanderen, 2024).</p>
+  </details>`},
+
+ {id:'anamnese', nav:'1 · Anamnese', title:'Wat wil de tekst bereiken?', ex:['schema','eisen','flyerEval'], html:()=>`
+  <section class="hero"><div><span class="kicker">Afdeling 1 · Anamnese</span><h1>Wat wil de tekst bereiken?</h1>
+   <p>Een dokter begint met vragen: wie ben je, wat is er aan de hand? Bij een tekst doe je hetzelfde. Wie schrijft er, voor wie, waarom en hoe?</p></div><div class="art">${ART.stetho}</div></section>
+  <div class="block"><h2>Het communicatieschema</h2>
+   <div class="schema">
+    <div class="node"><b>zender</b><small>wie schrijft?</small></div><span class="arrow">→</span>
+    <div class="node"><b>boodschap</b><small>wat?</small></div><span class="arrow">→</span>
+    <div class="node"><b>ontvanger</b><small>voor wie?</small></div>
+   </div>
+   <div class="schema">
+    <div class="node" style="background:var(--sun-soft);border-color:#f8dc9c"><b>doel</b><small>waarom? informeren, overtuigen…</small></div>
+    <div class="node" style="background:var(--sky-soft);border-color:#c6dbf3"><b>kanaal</b><small>langs welke weg? flyer, mail…</small></div>
+    <div class="node" style="background:var(--coral-soft);border-color:#ffcbc3"><b>code</b><small>in welke taal of taalvariëteit?</small></div>
+   </div>
+  </div>
+  <div class="block"><h2>Gezonde communicatie: 4 eisen</h2>
+   <p>Communicatie is effectief en efficiënt als ze aan vier eisen voldoet:</p>
+   <div class="grid g4">
+    <div class="card c-mint"><h3>✅ duidelijk</h3><p>Begrijpt de lezer alles? Worden wie, wat, waar, wanneer, waarom en hoe beantwoord?</p></div>
+    <div class="card c-sun"><h3>✨ aantrekkelijk</h3><p>Nodigt de tekst uit om te lezen? Titel, lay-out, witruimte, beeld.</p></div>
+    <div class="card c-sky"><h3>🤝 gepast</h3><p>Past de toon bij de lezer en de situatie? Aanspreking, register, beleefdheid.</p></div>
+    <div class="card c-coral"><h3>🩺 correct</h3><p>Klopt de taal? Spelling, grammatica, woordkeuze, Standaardnederlands.</p></div>
+   </div>
+  </div>
+  <div class="block"><h2>De patiënt: een flyer</h2><p>Deze flyer viel in alle brievenbussen van de Lindewijk. De <mark style="background:var(--sun-soft)">gemarkeerde</mark> stukken onderzoek je straks in afdeling 2.</p>${FLYER}</div>
+  <div class="ex" id="ex-schema"></div><div class="ex" id="ex-eisen"></div><div class="ex" id="ex-flyerEval"></div>`},
+
+ {id:'apotheek', nav:'2 · Apotheek', title:'Betrouwbare bronnen', ex:['bronnen','speur'], html:()=>`
+  <section class="hero"><div><span class="kicker">Afdeling 2 · Apotheek</span><h1>Het juiste medicijn: betrouwbare bronnen</h1>
+   <p>Op het internet vind je honderden antwoorden op elke taalvraag, maar ze kloppen niet allemaal. Een goede taaldokter weet welke ‘medicijnen’ werken.</p></div><div class="art">${ART.pills}</div></section>
+  <div class="block"><h2>Vier bronnen die je kunt vertrouwen</h2>${SOURCES()}
+   <div class="tip">${ART.bulb}<div><b>Wie werkt met wie samen?</b> Team Taaladvies (Vlaanderen) en de Taaladviesdienst van Onze Taal (Nederland) schrijven samen de adviezen op Taaladvies.net van de Nederlandse Taalunie. Voor de officiële spelling verwijzen ze allemaal naar de Woordenlijst Nederlandse Taal: het Groene Boekje.</div></div>
+  </div>
+  <div class="block"><h2>Labels die je tegenkomt</h2>
+   <p>Taaladviessites zeggen niet alleen of iets ‘goed’ of ‘fout’ is, maar ook <b>waar</b> het standaardtaal is:</p>
+   <div class="labels"><span>✅ standaardtaal in het hele taalgebied</span><span>🇧🇪 standaardtaal in België</span><span>🇳🇱 standaardtaal in Nederland</span><span>⛔ geen standaardtaal</span></div>
+  </div>
+  <div class="block"><h2>Zoektip van de taaldokter</h2>
+   <p>Typ je twijfel in een zoekmachine en voeg het woord <b>taaladvies</b> toe. Zoek op <b>beide</b> vormen waartussen je twijfelt. Probeer het hier:</p>
+   <div class="row2"><input class="txt" id="zoekIn" placeholder="bv. ten slotte tenslotte"><div><a class="linkbtn" id="zoekBtn" href="#" target="_blank" rel="noopener">🔍 Zoek met ‘taaladvies’</a></div></div>
+   <div class="tip warn">${ART.alert}<div><b>Kijk altijd naar het adres van de site.</b> Komt het antwoord van woordenlijst.org, vlaanderen.be/team-taaladvies, onzetaal.nl of taaladvies.net? Dan zit je goed. Een forum, blog of chatbot kan je op weg helpen, maar controleer het antwoord altijd bij een betrouwbare bron.</div></div>
+  </div>
+  <div class="ex" id="ex-bronnen"></div>
+  <div class="block"><h2>De flyer nog eens</h2>${FLYER}</div>
+  <div class="ex" id="ex-speur"></div>`},
+
+ {id:'diagnose', nav:'3 · Diagnose', title:'Standaardtaal of niet?', ex:['diagnose','ontleed'], html:()=>`
+  <section class="hero"><div><span class="kicker">Afdeling 3 · Diagnose</span><h1>Standaardtaal of niet?</h1>
+   <p>Niet alles wat je dagelijks hoort, is standaardtaal. En niet alles wat ‘raar’ klinkt, is fout. Tijd voor een grondig onderzoek.</p></div><div class="art">${ART.loep}</div></section>
+  <div class="block"><h2>Drie soorten taal</h2>
+   <div class="grid g3">
+    <div class="card c-mint"><h3>Standaardtaal</h3><p>De taal die je overal in het taalgebied begrijpt en die je gebruikt in formele situaties: op school, in een sollicitatiebrief, in het nieuws.</p></div>
+    <div class="card c-sun"><h3>Tussentaal</h3><p>Informele Vlaamse omgangstaal, met kenmerken van standaardtaal én dialect (bv. <i>ge</i>, <i>gij</i>, <i>ne</i> + verkleinwoorden op <i>-ke</i>).</p></div>
+    <div class="card c-coral"><h3>Dialect</h3><p>Streektaal met een eigen uitspraak, woordenschat en grammatica, typisch voor een stad of streek.</p></div>
+   </div>
+   <p>Hoe formeler de situatie, hoe dichter je bij de standaardtaal komt. Je kunt het vergelijken met schuifknoppen die je, afhankelijk van de situatie, hoger of lager zet.</p>
+   <a class="linkbtn" href="${L.tussentaal}" target="_blank" rel="noopener">Team Taaladvies: standaardtaal, tussentaal en dialect</a>
+   <a class="linkbtn light" href="${L.benl}" target="_blank" rel="noopener">Verschillen België – Nederland</a>
+   <div class="tip">${ART.bulb}<div><b>Taaladvies verandert.</b> Wat vroeger als fout gold, kan vandaag aanvaard zijn. Kijk dus altijd het <b>actuele</b> advies na op een betrouwbare site, en vertrouw niet blind op een oud boek of op wat ‘iedereen’ zegt.</div></div>
+  </div>
+  <div class="block"><h2>Opzoekknoppen voor deze afdeling</h2>
+   <a class="linkbtn" href="${L.ttAdv}" target="_blank" rel="noopener">Team Taaladvies: alle adviezen</a>
+   <a class="linkbtn" href="${L.ot}" target="_blank" rel="noopener">Onze Taal: Taalloket</a>
+   <a class="linkbtn" href="${L.tn}" target="_blank" rel="noopener">Taaladvies.net</a>
+   <a class="linkbtn" href="${L.gb}" target="_blank" rel="noopener">Groene Boekje (woordenlijst.org)</a>
+  </div>
+  <div class="ex" id="ex-diagnose"></div><div class="ex" id="ex-ontleed"></div>`},
+
+ {id:'labo', nav:'4 · Labo', title:'Onderzoek in de Woordenlijst', ex:['labo'], html:()=>`
+  <section class="hero"><div><span class="kicker">Afdeling 4 · Labo</span><h1>Onderzoek in het Groene Boekje</h1>
+   <p>De Woordenlijst Nederlandse Taal, beter bekend als het <b>Groene Boekje</b>, legt de officiële spelling vast. Op <a href="${L.gb}" target="_blank" rel="noopener">woordenlijst.org</a> vind je de volledige onlineversie, gratis.</p></div><div class="art">${ART.labo}</div></section>
+  <div class="block"><h2>Wat vind je in de Woordenlijst?</h2>
+   <div class="grid g3">
+    <div class="card c-mint"><h3>✂️ Afbreking</h3><p>Waar mag je een woord afbreken? mu·se·um</p></div>
+    <div class="card c-sun"><h3>👥 Meervoud</h3><p>Soms zijn er twee juiste vormen.</p></div>
+    <div class="card c-sky"><h3>🔎 Verkleinwoord</h3><p>-je, -tje, -pje, -etje of met apostrof?</p></div>
+    <div class="card c-coral"><h3>📈 Trappen van vergelijking</h3><p>stellende, vergrotende en overtreffende trap</p></div>
+    <div class="card c-mint"><h3>🔤 Verbuiging</h3><p>de -e-vorm van bijvoeglijke naamwoorden</p></div>
+    <div class="card c-sun"><h3>⏱️ Vervoeging</h3><p>verleden tijd en voltooid deelwoord van werkwoorden</p></div>
+   </div>
+   <div class="tip">${ART.bulb}<div><b>Zo werk je:</b> typ het woord in het zoekvak op woordenlijst.org en klik op het woord in de resultatenlijst. Dan zie je alle details: afbreking, meervoud, verkleinwoord …</div></div>
+  </div>
+  <div class="ex" id="ex-labo"></div>`},
+
+ {id:'verhaspeling', nav:'5 · Verhaspelingen', title:'Contaminaties', ex:['conta'], html:()=>`
+  <section class="hero"><div><span class="kicker">Afdeling 5 · Spoed</span><h1>Verhaspelingen: woorden in de knoop</h1>
+   <p>Soms raken twee uitdrukkingen met dezelfde betekenis in je hoofd verstrikt. Het resultaat: een <b>contaminatie</b>.</p></div><div class="art">${ART.plaster}</div></section>
+  <div class="block"><h2>Wat is een contaminatie?</h2>
+   <p>Een contaminatie (of verhaspeling) ontstaat wanneer je <b>per ongeluk</b> twee woorden of uitdrukkingen met een verwante betekenis door elkaar haalt. Zo ontstaat een nieuw, foutief woord of een foutieve uitdrukking.</p>
+   <div class="grid g3">
+    <div class="card c-mint"><h3>zich excuseren</h3><p>Ik excuseer me.</p></div>
+    <div class="card c-sky"><h3>zich verontschuldigen</h3><p>Ik verontschuldig me.</p></div>
+    <div class="card c-coral"><h3>⚠️ zich verexcuseren</h3><p>Ik verexcuseer me. → contaminatie</p></div>
+   </div>
+   <a class="linkbtn" href="${L.conta}" target="_blank" rel="noopener">Team Taaladvies: contaminatie</a>
+   <a class="linkbtn light" href="${L.ot}" target="_blank" rel="noopener">Onze Taal: Taalloket</a>
+  </div>
+  <div class="block"><h2>Taalnorm of taalgevoel?</h2>
+   <div class="grid g2">
+    <div class="card c-sun"><h3>📏 Taalnorm</h3><p>Wat taaladviesdiensten en het Groene Boekje als correct beschouwen. Die norm gebruik je in formele teksten.</p></div>
+    <div class="card c-sky"><h3>💭 Taalgevoel</h3><p>Wat voor jou ‘juist klinkt’. Dat is gekleurd door je omgeving, je regio en wat je vaak hoort. Soms klopt het met de norm, soms niet.</p></div>
+   </div>
+   <p>Sommige contaminaties zijn zo ingeburgerd geraakt dat ze intussen als correct gelden. Opzoeken blijft dus de boodschap!</p>
+  </div>
+  <div class="ex" id="ex-conta"></div>`},
+
+ {id:'koffer', nav:'6 · Kofferwoorden', title:'Porte-manteauwoorden', ex:['koffer','kofferSort','creatief'], html:()=>`
+  <section class="hero"><div><span class="kicker">Afdeling 6 · Bagagedepot</span><h1>Kofferwoorden: alles in één valies</h1>
+   <p>Een <b>kofferwoord</b> (ook: porte-manteauwoord of blend) is een woord dat iemand <b>bewust</b> maakt door twee of meer bestaande woorden samen te persen. Het nieuwe woord draagt de betekenis van allebei.</p></div><div class="art">${ART.koffer}</div></section>
+  <div class="block"><h2>Kofferwoord of contaminatie?</h2>
+   <table class="score">
+    <tr><th></th><th>Kofferwoord</th><th>Contaminatie</th></tr>
+    <tr><td><b>Hoe ontstaan?</b></td><td>bewust, opzettelijk</td><td>per ongeluk</td></tr>
+    <tr><td><b>Resultaat</b></td><td>een nieuw, bruikbaar woord (neologisme)</td><td>een foutieve vorm</td></tr>
+    <tr><td><b>Voorbeeld</b></td><td>motel = motor + hotel</td><td>verexcuseren = excuseren + verontschuldigen</td></tr>
+   </table>
+   <div class="tip">${ART.bulb}<div><b>Opgelet:</b> een gewone samenstelling (zoals <i>chocoladefondue</i>) is geen kofferwoord. Bij een samenstelling blijven beide woorden volledig staan; bij een kofferwoord valt er een stukje weg.</div></div>
+  </div>
+  <div class="ex" id="ex-koffer"></div><div class="ex" id="ex-kofferSort"></div><div class="ex" id="ex-creatief"></div>`},
+
+ {id:'spreekuur', nav:'7 · Spreekuur', title:'Zelf advies geven', ex:['forum'], html:()=>`
+  <section class="hero"><div><span class="kicker">Afdeling 7 · Spreekuur</span><h1>Nu ben jij de taaldokter</h1>
+   <p>Een medeleerling zit met een taalvraag. Schrijf een correct, beleefd en onderbouwd antwoord, met minstens twee betrouwbare bronnen.</p></div><div class="art">${ART.chat}</div></section>
+  <div class="block"><h2>Het forum van de leerlingenraad</h2>
+   <div class="forum">
+    <div class="fhead"><span>💬 Forum · Taalhulp</span><span>3 berichten</span></div>
+    <div class="post"><div class="av" style="background:var(--sky)">I</div><div><div class="meta"><b>Ilias</b> · vandaag 15.42 uur</div>
+      <p>Hoi taaldokters! Ik stuur namens de leerlingenraad een bericht naar álle ouders over onze eetdag. Een medeleerling schreef in het concept: <i>‘We hebben de klasverantwoordelijken gisteren al <b>geapt</b>.’</i></p>
+      <p>Is <b>geapt</b> juist geschreven? En kan ik ‘appen’ wel gebruiken in een bericht aan ouders?</p></div></div>
+    <div class="post"><div class="av" style="background:var(--sun);color:var(--ink)">N</div><div><div class="meta"><b>Noor</b> · vandaag 15.50 uur</div>
+      <p>Volgens mij is ‘geapt’ juist, want het voltooid deelwoord krijgt nooit een dubbele medeklinker. Zeker weten! 😉</p></div></div>
+    <div class="post"><div class="av" style="background:var(--coral)">?</div><div><div class="meta"><b>Jij</b> · nu</div><p><i>Schrijf hieronder jouw antwoord …</i></p></div></div>
+   </div>
+   <div class="tip warn">${ART.alert}<div><b>Let op:</b> Noor klinkt heel zeker, maar geeft geen bron. Klopt haar uitleg wel?</div></div>
+  </div>
+  <div class="block"><h2>Stappenplan voor een goed advies</h2>
+   <div class="grid g4">
+    <div class="card c-mint"><h3>1 · Lees</h3><p>Wat wil Ilias precies weten? (Er zijn twee vragen!)</p></div>
+    <div class="card c-sun"><h3>2 · Zoek</h3><p>Raadpleeg minstens twee betrouwbare bronnen.</p></div>
+    <div class="card c-sky"><h3>3 · Vergelijk</h3><p>Zeggen de bronnen hetzelfde? Wat voegt elke bron toe?</p></div>
+    <div class="card c-coral"><h3>4 · Schrijf</h3><p>Antwoord, regel, voorbeeld, bron, en pas je toon aan.</p></div>
+   </div>
+   <p style="margin-top:12px">
+    <a class="linkbtn" href="${L.ot}" target="_blank" rel="noopener">Onze Taal: Taalloket</a>
+    <a class="linkbtn" href="${L.gb}" target="_blank" rel="noopener">Groene Boekje (woordenlijst.org)</a>
+    <a class="linkbtn" href="${L.tt}" target="_blank" rel="noopener">Team Taaladvies</a>
+    <a class="linkbtn light" href="${L.tn}" target="_blank" rel="noopener">Taaladvies.net</a></p>
+  </div>
+  <div class="ex" id="ex-forum"></div>`},
+
+ {id:'ontslag', nav:'✓ Ontslag', title:'Exit ticket', ex:['exit'], html:()=>`
+  <section class="hero"><div><span class="kicker">Ontslagbrief</span><h1>Klaar om naar huis te gaan?</h1>
+   <p>Nog één laatste controle: begrijp je de kern van dit traject? Beantwoord de tien vragen van je exit ticket.</p></div><div class="art">${ART.ontslag}</div></section>
+  <div class="ex" id="ex-exit"></div>`},
+
+ {id:'dossier', nav:'📋 Dossier', title:'Patiëntendossier', ex:[], html:()=>dossierHTML()}
+];
+
+function SOURCES(){
+  return `<div class="grid g2">
+   <div class="card src"><div class="logo" style="background:#2fae9b">GB</div><h3>Het Groene Boekje</h3><span class="who">Woordenlijst Nederlandse Taal · Nederlandse Taalunie</span><p>De officiële spelling van het Nederlands. Online te raadplegen met afbreking, meervoud, verkleinwoord, vervoeging …</p><div><a class="linkbtn" href="${L.gb}" target="_blank" rel="noopener">woordenlijst.org ↗</a></div></div>
+   <div class="card src"><div class="logo" style="background:#ff6f5e">TT</div><h3>Team Taaladvies</h3><span class="who">Taaladviesdienst van de Vlaamse overheid</span><p>Korte, heldere adviezen over spelling, grammatica, woordgebruik en stijl, met aandacht voor de taal in Vlaanderen.</p><div><a class="linkbtn" href="${L.tt}" target="_blank" rel="noopener">Team Taaladvies ↗</a></div></div>
+   <div class="card src"><div class="logo" style="background:#4c8ed9">OT</div><h3>Onze Taal</h3><span class="who">Genootschap Onze Taal · Taalloket</span><p>Het taaladviesloket in Nederland, met toegankelijke antwoorden op veelgestelde taalvragen.</p><div><a class="linkbtn" href="${L.ot}" target="_blank" rel="noopener">onzetaal.nl/taalloket ↗</a></div></div>
+   <div class="card src"><div class="logo" style="background:#12324a">TA</div><h3>Taaladvies.net</h3><span class="who">Taaladviessite van de Nederlandse Taalunie</span><p>Uitgebreide adviezen die dieper ingaan op een kwestie, samen opgesteld door Vlaamse en Nederlandse taaladviseurs.</p><div><a class="linkbtn" href="${L.tn}" target="_blank" rel="noopener">taaladvies.net ↗</a></div></div>
+  </div>`;
+}
+
+/* =========================================================
+   STATE
+   ========================================================= */
+const KEY = 'taaltwijfel-v1';
+let state = {name:'', klas:'', cur:'balie', ans:{}, sc:{}, dirty:{}};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) state = Object.assign(state, s); } catch(e){}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+const pairActive = {};
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function norm(s){ return String(s||'').toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s*[-·‧•]\s*/g,'-').replace(/\s+/g,' ').trim(); }
+function seeded(n, seed){ const idx=[...Array(n).keys()]; let x=seed; for(let i=n-1;i>0;i--){ x=(x*9301+49297)%233280; const j=Math.floor(x/233280*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; } return idx; }
+function A(id){ if(!state.ans[id]) state.ans[id] = (EX[id].type==='open'?{}:{}); return state.ans[id]; }
+function maxOf(id){ const e=EX[id]; switch(e.type){ case 'quest': case 'parse': case 'conta': return e.items.length*2; case 'pair': return e.pairs.length; case 'open': return e.checks.length; default: return e.items.length; } }
+const ALLEX = SECTIONS.flatMap(s => s.ex);
+const linkHTML = l => l ? ` <a class="mini" href="${l[1]}" target="_blank" rel="noopener">→ ${esc(l[0])} ↗</a>` : '';
+
+/* =========================================================
+   RENDERERS
+   ========================================================= */
+const R = {
+ mc(e,id,a){ return e.items.map((it,i)=>{
+   const ch=a[i]; const ok=ch===it.a;
+   return `<div class="item"><div class="q">${i+1}. ${esc(it.q)}</div><div class="opts">${it.opts.map((o,j)=>`<button class="opt ${ch===j?'sel':''} ${j===it.a?'right':(ch===j?'wrong':'')}" data-act="mc" data-ex="${id}" data-i="${i}" data-v="${j}">${esc(o)}</button>`).join('')}</div>
+   <div class="fb ${ch===undefined?'info':ok?'ok':'bad'}">${ch===undefined?'Nog niet beantwoord. ':ok?'<b>✔ Juist!</b> ':'<b>✘ Niet helemaal.</b> '}${esc(it.u)}${linkHTML(it.link)}</div></div>`;}).join(''); },
+ sort(e,id,a){ return e.items.map((it,i)=>{
+   const ch=a[i]; const ok=ch===it.c;
+   return `<div class="item"><div class="q">${esc(it.t)}</div><div class="opts">${e.cats.map((c,j)=>`<button class="opt ${ch===j?'sel':''} ${j===it.c?'right':(ch===j?'wrong':'')}" data-act="mc" data-ex="${id}" data-i="${i}" data-v="${j}">${esc(c)}</button>`).join('')}</div>
+   <div class="fb ${ok?'ok':'bad'}">${ok?'✔ Juist!':'✘ Het juiste antwoord is: <b>'+esc(e.cats[it.c])+'</b>.'}</div></div>`;}).join(''); },
+ pair(e,id,a){
+   const order = seeded(e.pairs.length, 7); const act = pairActive[id];
+   const letter = j => String.fromCharCode(65+order.indexOf(j));
+   return `<div class="pairs"><div class="pcol"><h4>Kofferwoord</h4>${e.pairs.map((p,i)=>{ const r=a[i]; const ok=r===i;
+      return `<button class="pbtn ${act===i?'active':''} ${r!==undefined?'linked':''} ${ok?'right':'wrong'}" data-act="pl" data-ex="${id}" data-i="${i}"><span class="nr">${i+1}</span><span>${esc(p.l)}</span><span class="got">${r!==undefined?'→ '+letter(r):''}</span></button>`;}).join('')}</div>
+    <div class="pcol"><h4>Bestaat uit</h4>${order.map(j=>{ const owners=Object.keys(a).filter(k=>a[k]===j).map(k=>+k+1);
+      return `<button class="pbtn ${owners.length?'linked':''}" data-act="pr" data-ex="${id}" data-j="${j}"><span class="nr">${letter(j)}</span><span>${esc(e.pairs[j].r)}</span><span class="got">${owners.length?'← '+owners.join(', '):''}</span></button>`;}).join('')}</div></div>
+    <div class="fb info">${e.pairs.map((p,i)=>`${a[i]===i?'✔':'✘'} <b>${esc(p.l)}</b> = ${esc(p.r)}`).join('<br>')}</div>`; },
+ gap(e,id,a){ return e.items.map((it,i)=>{ const v=a[i]||''; const ok=it.acc.includes(norm(v));
+   return `<div class="item"><div class="gaprow"><div class="word">${esc(it.w)}<span class="task">${esc(it.task)}</span></div>
+   <input class="txt ${ok?'right':'wrong'}" data-act="txt" data-ex="${id}" data-i="${i}" value="${esc(v)}" autocomplete="off" spellcheck="false">
+   <a class="mini" href="${wl(it.w)}" target="_blank" rel="noopener" title="Zoek op in de Woordenlijst">🔍 Woordenlijst</a></div>
+   <div class="fb ${ok?'ok':'bad'}">${ok?'✔ Juist!':'✘ Juist is: <b>'+esc(it.acc[0])+'</b>'+(it.acc.length>1&&!/^het /.test(it.acc[1])?' (of '+esc(it.acc[1])+')':'')}</div></div>`;}).join(''); },
+ quest(e,id,a){ return e.items.map((it,i)=>{ const r=a[i]||{}; const ok=r.c===it.a; const bt=isTrusted(r.b);
+   return `<div class="item"><div class="q">${i+1}. ${esc(it.q)}</div><div class="opts">${it.opts.map((o,j)=>`<button class="opt ${r.c===j?'sel':''} ${j===it.a?'right':(r.c===j?'wrong':'')}" data-act="qc" data-ex="${id}" data-i="${i}" data-v="${j}">${esc(o)}</button>`).join('')}</div>
+   <div class="row2"><label><span class="lbl">Leg uit in je eigen woorden</span><textarea class="txt" rows="2" data-act="qt" data-ex="${id}" data-i="${i}" data-k="u">${esc(r.u||'')}</textarea></label>
+   <label><span class="lbl">Link naar je bron</span><input class="txt" data-act="qt" data-ex="${id}" data-i="${i}" data-k="b" value="${esc(r.b||'')}" placeholder="https://…"></label></div>
+   <a class="mini" href="https://www.google.com/search?q=${encodeURIComponent(it.tip+' taaladvies')}" target="_blank" rel="noopener">🔍 Zoek: ‘${esc(it.tip)}’</a>
+   <div class="fb ${ok&&bt?'ok':'bad'}">${ok?'✔ Juiste keuze.':'✘ Foute keuze.'} ${bt?'✔ Betrouwbare bron.':'✘ Geen (betrouwbare) bron: zoek op woordenlijst.org, Team Taaladvies, Onze Taal of taaladvies.net.'}<br><b>Advies van de taaldokter:</b> ${esc(it.u)}${linkHTML(it.link)}</div></div>`;}).join(''); },
+ parse(e,id,a){ return e.items.map((it,i)=>{ const r=a[i]||{}; const okT=it.target.includes(r.t); const okF=r.f===it.fa;
+   return `<div class="item"><div class="q">${i+1}. ${esc(it.prompt)}</div><div class="tokens">${it.tokens.map((t,j)=>`<button class="tok ${r.t===j?'sel':''} ${it.target.includes(j)?'right':(r.t===j?'wrong':'')}" data-act="tok" data-ex="${id}" data-i="${i}" data-v="${j}">${esc(t)}</button>`).join('')}</div>
+   <div class="q" style="font-weight:400">${esc(it.fq)}</div><div class="opts">${it.fopts.map((o,j)=>`<button class="opt ${r.f===j?'sel':''} ${j===it.fa?'right':(r.f===j?'wrong':'')}" data-act="pf" data-ex="${id}" data-i="${i}" data-v="${j}">${esc(o)}</button>`).join('')}</div>
+   <div class="fb ${okT&&okF?'ok':'bad'}">${okT?'✔ Zinsdeel juist.':'✘ Zinsdeel niet juist.'} ${okF?'✔ Vorm juist.':'✘ Vorm niet juist.'} ${esc(it.u)}</div></div>`;}).join(''); },
+ conta(e,id,a){ const order=seeded(e.items.length, 3);
+   return e.items.map((it,i)=>{ const r=a[i]||{}; const okO=r.o===i; const okN=r.n===it.n;
+   return `<div class="item"><div class="conta-s">${i+1}. ${esc(it.s)}</div><div class="conta-grid">
+    <label><span class="lbl">(a) Ontstaan uit…</span><select class="txt ${okO?'right':'wrong'}" data-act="cs" data-ex="${id}" data-i="${i}"><option value="">– kies –</option>${order.map(j=>`<option value="${j}" ${r.o===j?'selected':''}>${esc(e.items[j].o)}</option>`).join('')}</select></label>
+    <div><span class="lbl">(b) Taalnorm</span><div class="opts">${['J','F'].map(v=>`<button class="opt ${r.n===v?'sel':''} ${v===it.n?'right':(r.n===v?'wrong':'')}" data-act="cn" data-ex="${id}" data-i="${i}" data-v="${v}">${v==='J'?'J · juist':'F · fout'}</button>`).join('')}</div></div>
+    <div><span class="lbl">(c) Klinkt het fout voor jou?</span><div class="opts">${['ja','nee'].map(v=>`<button class="opt ${r.g===v?'sel':''}" data-act="cg" data-ex="${id}" data-i="${i}" data-v="${v}">${v}</button>`).join('')}</div></div></div>
+    <div class="fb ${okO&&okN?'ok':'bad'}">${okO?'✔':'✘'} Ontstaan uit ${esc(it.o)}. ${okN?'✔':'✘'} ${esc(it.u)}${r.g&&((r.g==='ja')!==(it.n==='F'))?' <i>Je taalgevoel en de norm verschillen hier: interessant om te bespreken in de klas!</i>':''}</div></div>`;}).join(''); },
+ open(e,id,a){ return e.fields.map(f=>`<label style="display:block;margin-top:10px"><span class="lbl">${esc(f.label)}</span>${f.rows>1?`<textarea class="txt" rows="${f.rows}" data-act="ot" data-ex="${id}" data-k="${f.k}" placeholder="${esc(f.ph)}">${esc(a[f.k]||'')}</textarea>`:`<input class="txt" data-act="ot" data-ex="${id}" data-k="${f.k}" placeholder="${esc(f.ph)}" value="${esc(a[f.k]||'')}">`}</label>`).join('')
+   + `<div class="fb info"><b>Checklist</b><ul class="checklist">${e.checks.map(c=>`<li>${c.f(a)?'✅':'⬜'} ${esc(c.label)}</li>`).join('')}</ul><div class="model">${e.model}</div></div>`; }
+};
+
+function scoreOf(id){
+  const e=EX[id], a=A(id); let p=0;
+  switch(e.type){
+   case 'mc': e.items.forEach((it,i)=>{ if(a[i]===it.a) p++; }); break;
+   case 'sort': e.items.forEach((it,i)=>{ if(a[i]===it.c) p++; }); break;
+   case 'pair': e.pairs.forEach((x,i)=>{ if(a[i]===i) p++; }); break;
+   case 'gap': e.items.forEach((it,i)=>{ if(it.acc.includes(norm(a[i]))) p++; }); break;
+   case 'quest': e.items.forEach((it,i)=>{ const r=a[i]||{}; if(r.c===it.a) p++; if(isTrusted(r.b)) p++; }); break;
+   case 'parse': e.items.forEach((it,i)=>{ const r=a[i]||{}; if(it.target.includes(r.t)) p++; if(r.f===it.fa) p++; }); break;
+   case 'conta': e.items.forEach((it,i)=>{ const r=a[i]||{}; if(r.o===i) p++; if(r.n===it.n) p++; }); break;
+   case 'open': e.checks.forEach(c=>{ if(c.f(a)) p++; }); break;
+  }
+  return p;
+}
+
+function renderEx(id){
+  const el=document.getElementById('ex-'+id); if(!el) return;
+  const e=EX[id], a=A(id), sc=state.sc[id], show=sc && !state.dirty[id];
+  el.className='ex'+(show?' show':'')+(sc&&state.dirty[id]?' stale':'');
+  const mx=maxOf(id);
+  el.innerHTML = `<div class="ex-head"><span class="ex-tag">${e.tag}</span><h3>${esc(e.title)}</h3><p class="ex-instr">${esc(e.instr)}</p></div>
+   ${R[e.type](e,id,a)}
+   <div class="stale-note">Je hebt iets aangepast: klik opnieuw op Controleer om je nieuwe score te zien.</div>
+   <div class="ex-foot"><button class="btn primary" data-act="check" data-ex="${id}">${sc?'Controleer opnieuw':'Controleer'}</button>
+   ${sc?`<span class="scorechip ${sc.p===mx?'full':''}">🩺 ${sc.p} / ${mx}</span>`:''}
+   ${id==='exit'&&sc?(sc.p>=7?'<span class="badge-ok">Genezen! Je mag naar huis 🎉</span>':'<span class="msg bad">Nog even in observatie: herbekijk de afdelingen en probeer opnieuw.</span>'):''}</div>`;
+}
+
+/* =========================================================
+   NAV + PROGRESS
+   ========================================================= */
+function secState(s){ if(!s.ex.length) return ''; const n=s.ex.filter(id=>state.sc[id]).length; return n===s.ex.length?'done':n?'part':''; }
+function renderNav(){
+  document.getElementById('tabs').innerHTML = SECTIONS.map(s=>`<button class="${state.cur===s.id?'on':''} ${secState(s)}" data-go="${s.id}"><span class="dot"></span>${esc(s.nav)}</button>`).join('');
+  const done = ALLEX.filter(id=>state.sc[id]).length;
+  const pct = Math.round(done/ALLEX.length*100);
+  document.getElementById('ecg').style.strokeDashoffset = 100-pct;
+  document.getElementById('pct').textContent = pct+'%';
+  document.getElementById('pts').textContent = ALLEX.reduce((t,id)=>t+(state.sc[id]?state.sc[id].p:0),0) + ' / ' + ALLEX.reduce((t,id)=>t+maxOf(id),0);
+}
+function renderSection(){
+  const i = SECTIONS.findIndex(s=>s.id===state.cur); const s = SECTIONS[i] || SECTIONS[0];
+  const prev = SECTIONS[i-1], next = SECTIONS[i+1];
+  document.getElementById('main').innerHTML = s.html() + `<div class="next">${prev?`<button class="btn ghost" data-go="${prev.id}">← ${esc(prev.nav)}</button>`:'<span></span>'}${next?`<button class="btn mint" data-go="${next.id}">Volgende: ${esc(next.nav)} →</button>`:''}</div>`;
+  s.ex.forEach(renderEx);
+  bindSection();
+  renderNav();
+}
+function go(id){ state.cur=id; save(); renderSection(); window.scrollTo({top:0,behavior:'smooth'}); }
+function bindSection(){
+  const n=document.getElementById('inName'), k=document.getElementById('inKlas');
+  if(n) n.addEventListener('input',()=>{state.name=n.value;save();});
+  if(k) k.addEventListener('input',()=>{state.klas=k.value;save();});
+  const zi=document.getElementById('zoekIn'), zb=document.getElementById('zoekBtn');
+  if(zi&&zb){ const upd=()=>{ zb.href='https://www.google.com/search?q='+encodeURIComponent((zi.value||'ten slotte tenslotte')+' taaladvies'); }; zi.addEventListener('input',upd); upd(); }
+  const eb=document.getElementById('exportBtn'); if(eb) eb.addEventListener('click',exportPDF);
+}
+
+/* =========================================================
+   EVENTS (delegation)
+   ========================================================= */
+function touch(id){ if(state.sc[id]) state.dirty[id]=true; save(); }
+document.addEventListener('click', ev=>{
+  const g=ev.target.closest('[data-go]'); if(g){ go(g.dataset.go); return; }
+  const b=ev.target.closest('[data-act]'); if(!b) return;
+  const id=b.dataset.ex, i=+b.dataset.i, act=b.dataset.act, a=id?A(id):null;
+  if(act==='mc'){ a[i]=+b.dataset.v; touch(id); renderEx(id); }
+  else if(act==='qc'){ a[i]=a[i]||{}; a[i].c=+b.dataset.v; touch(id); renderEx(id); }
+  else if(act==='tok'){ a[i]=a[i]||{}; a[i].t=+b.dataset.v; touch(id); renderEx(id); }
+  else if(act==='pf'){ a[i]=a[i]||{}; a[i].f=+b.dataset.v; touch(id); renderEx(id); }
+  else if(act==='cn'){ a[i]=a[i]||{}; a[i].n=b.dataset.v; touch(id); renderEx(id); }
+  else if(act==='cg'){ a[i]=a[i]||{}; a[i].g=b.dataset.v; save(); renderEx(id); }
+  else if(act==='pl'){ pairActive[id] = pairActive[id]===i?undefined:i; renderEx(id); }
+  else if(act==='pr'){ const j=+b.dataset.j, L0=pairActive[id];
+     if(L0===undefined){ return; }
+     Object.keys(a).forEach(k=>{ if(a[k]===j) delete a[k]; }); a[L0]=j; pairActive[id]=undefined; touch(id); renderEx(id); }
+  else if(act==='check'){ state.sc[id]={p:scoreOf(id), max:maxOf(id)}; state.dirty[id]=false; save(); renderEx(id); renderNav(); }
+  else if(act==='reset'){ if(b.dataset.armed){ localStorage.removeItem(KEY); state={name:'',klas:'',cur:'balie',ans:{},sc:{},dirty:{}}; save(); renderSection(); } else { b.dataset.armed='1'; b.textContent='Zeker? Klik nogmaals om alles te wissen'; } }
+});
+document.addEventListener('input', ev=>{
+  const t=ev.target; const act=t.dataset&&t.dataset.act; if(!act) return;
+  const id=t.dataset.ex, i=+t.dataset.i, a=A(id);
+  if(act==='txt'){ a[i]=t.value; }
+  else if(act==='qt'){ a[i]=a[i]||{}; a[i][t.dataset.k]=t.value; }
+  else if(act==='ot'){ a[t.dataset.k]=t.value; }
+  else return;
+  if(state.sc[id]){ state.dirty[id]=true; t.closest('.ex').classList.add('stale'); }
+  save();
+});
+document.addEventListener('change', ev=>{
+  const t=ev.target; if(!(t.dataset&&t.dataset.act==='cs')) return;
+  const id=t.dataset.ex, i=+t.dataset.i, a=A(id); a[i]=a[i]||{}; a[i].o = t.value===''?undefined:+t.value; touch(id); renderEx(id);
+});
+
+/* =========================================================
+   DOSSIER + PDF
+   ========================================================= */
+function dossierHTML(){
+  let tot=0, mx=0;
+  const rows = SECTIONS.filter(s=>s.ex.length).map(s=>{
+    return s.ex.map((id,k)=>{ const sc=state.sc[id]; const m=maxOf(id); mx+=m; tot+=sc?sc.p:0; const pc=sc?Math.round(sc.p/m*100):0;
+      return `<tr><td>${k===0?'<b>'+esc(s.nav)+'</b>':''}</td><td>${esc(EX[id].tag)} · ${esc(EX[id].title)}</td><td class="n">${sc?sc.p+' / '+m:'— / '+m}</td><td><div class="bar"><i style="width:${pc}%"></i></div></td></tr>`; }).join('');
+  }).join('');
+  const pc = mx?Math.round(tot/mx*100):0;
+  return `<section class="hero"><div><span class="kicker">Patiëntendossier</span><h1>Jouw scorelijst</h1>
+   <p><b>Patiënt:</b> ${esc(state.name)||'<i>nog geen naam: vul hem in aan de balie</i>'} · <b>Klas:</b> ${esc(state.klas)||'–'}</p>
+   <p>Hieronder zie je je score per oefening. Download je dossier als pdf om in te dienen.</p></div><div class="art">${ART.dossier}</div></section>
+   <div class="block"><h2>Scorelijst</h2><table class="score"><tr><th>Afdeling</th><th>Oefening</th><th class="n">Score</th><th></th></tr>${rows}
+   <tr class="tot"><td></td><td>Totaal</td><td class="n">${tot} / ${mx}</td><td>${pc}%</td></tr></table>
+   <div class="ex-foot"><button class="btn primary" id="exportBtn">⬇️ Download mijn dossier (pdf)</button><button class="btn ghost" data-act="reset">Alles wissen</button><span class="msg" id="expMsg"></span></div></div>`;
+}
+function pdfSafe(s){ return String(s==null?'':s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/→/g,'->').replace(/[^\x00-\xFF]/g,''); }
+function exportLines(id){
+  const e=EX[id], a=A(id), out=[];
+  const yes=(c)=>c?'[juist]':'[fout]';
+  switch(e.type){
+   case 'mc': e.items.forEach((it,i)=>{ const c=a[i]; out.push({b:true,t:(i+1)+'. '+it.q}); out.push({t:'Jouw antwoord: '+(c===undefined?'(geen)':it.opts[c])+'  '+yes(c===it.a)}); if(c!==it.a) out.push({t:'Juist antwoord: '+it.opts[it.a],c:1}); }); break;
+   case 'sort': e.items.forEach((it,i)=>{ const c=a[i]; out.push({t:'- '+it.t+' -> '+(c===undefined?'(geen)':e.cats[c])+'  '+yes(c===it.c)+(c!==it.c?'  (juist: '+e.cats[it.c]+')':'')}); }); break;
+   case 'pair': e.pairs.forEach((p,i)=>{ const r=a[i]; out.push({t:'- '+p.l+' = '+(r===undefined?'(geen)':e.pairs[r].r)+'  '+yes(r===i)+(r!==i?'  (juist: '+p.r+')':'')}); }); break;
+   case 'gap': e.items.forEach((it,i)=>{ const v=a[i]||''; const ok=it.acc.includes(norm(v)); out.push({t:'- '+it.w+' ('+it.task+'): '+(v||'(leeg)')+'  '+yes(ok)+(ok?'':'  (juist: '+it.acc[0]+')')}); }); break;
+   case 'quest': e.items.forEach((it,i)=>{ const r=a[i]||{}; out.push({b:true,t:(i+1)+'. '+it.q}); out.push({t:'Keuze: '+(r.c===undefined?'(geen)':it.opts[r.c])+'  '+yes(r.c===it.a)}); out.push({t:'Uitleg: '+(r.u||'(leeg)')}); out.push({t:'Bron: '+(r.b||'(geen)')+'  '+(isTrusted(r.b)?'[betrouwbaar]':'[geen betrouwbare bron]')}); }); break;
+   case 'parse': e.items.forEach((it,i)=>{ const r=a[i]||{}; out.push({b:true,t:(i+1)+'. '+it.tokens.join(' ')}); out.push({t:'Aangeklikt: '+(r.t===undefined?'(niets)':it.tokens[r.t])+'  '+yes(it.target.includes(r.t))+'  |  Vorm: '+(r.f===undefined?'(geen)':it.fopts[r.f])+'  '+yes(r.f===it.fa)}); }); break;
+   case 'conta': e.items.forEach((it,i)=>{ const r=a[i]||{}; out.push({b:true,t:(i+1)+'. '+it.s}); out.push({t:'Ontstaan uit: '+(r.o===undefined?'(geen)':e.items[r.o].o)+'  '+yes(r.o===i)}); out.push({t:'Taalnorm: '+(r.n||'-')+'  '+yes(r.n===it.n)+'   Taalgevoel (klinkt fout?): '+(r.g||'-')}); }); break;
+   case 'open': e.fields.forEach(f=>{ out.push({b:true,t:f.label+':'}); out.push({t:a[f.k]||'(leeg)'}); }); e.checks.forEach(c=>out.push({t:(c.f(a)?'[x] ':'[ ] ')+c.label})); break;
+  }
+  return out;
+}
+function exportPDF(){
+  const msg=document.getElementById('expMsg');
+  if(!state.name.trim()){ msg.className='msg bad'; msg.textContent='Vul eerst je naam in aan de inschrijvingsbalie.'; return; }
+  if(!(window.jspdf&&window.jspdf.jsPDF)){ msg.className='msg bad'; msg.textContent='De pdf-module kon niet laden (geen internet?). Het printvenster wordt geopend: kies ‘Opslaan als pdf’.'; setTimeout(()=>window.print(),600); return; }
+  const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+  const W=210, M=16, CW=W-2*M; let y=0;
+  const newPage=()=>{ doc.addPage(); y=18; };
+  const need=h=>{ if(y+h>282) newPage(); };
+  const text=(t,o={})=>{ doc.setFont('helvetica',o.b?'bold':'normal'); doc.setFontSize(o.s||10); doc.setTextColor(...(o.col||[18,50,74]));
+     const lines=doc.splitTextToSize(pdfSafe(t), CW-(o.ind||0)); lines.forEach(l=>{ need(5); doc.text(l, M+(o.ind||0), y); y+=(o.s||10)*0.45+1; }); };
+  // header
+  doc.setFillColor(47,174,155); doc.rect(0,0,W,34,'F'); doc.setFillColor(255,111,94); doc.rect(0,34,W,2.2,'F');
+  doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(19); doc.text('Patientendossier - Diagnose: taaltwijfel!',M,15);
+  doc.setFont('helvetica','normal'); doc.setFontSize(11);
+  doc.text(pdfSafe('Naam: '+state.name+'    Klas: '+(state.klas||'-')+'    Datum: '+new Date().toLocaleDateString('nl-BE')),M,25);
+  y=46;
+  // scorelijst
+  text('Scorelijst',{b:true,s:14}); y+=1;
+  let tot=0,mx=0;
+  SECTIONS.filter(s=>s.ex.length).forEach(s=>s.ex.forEach(id=>{ const sc=state.sc[id]; const m=maxOf(id); tot+=sc?sc.p:0; mx+=m;
+    need(7); doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(18,50,74);
+    doc.text(pdfSafe(s.nav+'  ·  '+EX[id].tag+': '+EX[id].title).replace(/·/g,'-'),M,y);
+    doc.text((sc?sc.p:'-')+' / '+m, W-M, y, {align:'right'});
+    doc.setDrawColor(215,230,227); doc.line(M,y+1.8,W-M,y+1.8); y+=6.5; }));
+  need(8); doc.setFont('helvetica','bold'); doc.text('Totaal',M,y+1); doc.text(tot+' / '+mx+'  ('+(mx?Math.round(tot/mx*100):0)+'%)',W-M,y+1,{align:'right'}); y+=10;
+  // antwoorden
+  SECTIONS.filter(s=>s.ex.length).forEach(s=>{
+    need(16); doc.setFillColor(226,245,241); doc.rect(M-2,y-5,CW+4,9,'F'); text(s.nav.replace('·','-')+' - '+s.title,{b:true,s:13}); y+=2;
+    s.ex.forEach(id=>{ const sc=state.sc[id]; text(EX[id].tag+': '+EX[id].title+'   ('+(sc?sc.p:'niet gecontroleerd')+(sc?' / '+maxOf(id):'')+')',{b:true,s:11,col:[214,69,69]}); y+=1;
+      exportLines(id).forEach(l=>text(l.t,{b:l.b,ind:l.b?0:4,s:9.5,col:l.c?[31,157,107]:[18,50,74]})); y+=4; });
+  });
+  const pages=doc.getNumberOfPages(); for(let p=1;p<=pages;p++){ doc.setPage(p); doc.setFontSize(8); doc.setTextColor(120,140,150); doc.text('Diagnose: taaltwijfel! - pagina '+p+' / '+pages, W/2, 292, {align:'center'}); }
+  const fn=('dossier-taaltwijfel-'+state.name.trim()+'-'+(state.klas||'')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'');
+  doc.save(fn+'.pdf');
+  msg.className='msg ok'; msg.textContent='Je dossier is gedownload!';
+}
+
+/* =========================================================
+   START
+   ========================================================= */
+document.getElementById('logo').innerHTML = ART.logo + '<div><b>Diagnose: taaltwijfel!</b><small>Betrouwbaar taaladvies · 3de graad</small></div>';
+if(!SECTIONS.some(s=>s.id===state.cur)) state.cur='balie';
+renderSection();
+</script>
+</body>
+</html>
