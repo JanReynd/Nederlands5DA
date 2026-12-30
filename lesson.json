@@ -2,13 +2,13 @@
   {
     "jaar": 5,
     "semester": 2,
-    "id": "academische-woordenschat",
-    "titel": "Academische woordenschat",
-    "vak": "Woordenschat",
-    "tekst": "Leer extra academische woorden.",
-    "art": "checklist",
-    "kleur": "#c7dcff",
-    "url": "academischeWDSCHoranje/index.html"
+    "id": "examen-kerst-analyse",
+    "titel": "Examen Kerst - analyse",
+    "vak": "Examen",
+    "tekst": "Je analyseert jouw schriftelijk examen Nederlands.",
+    "art": "pen",
+    "kleur": "#ffdf8a",
+    "url": "exkerst/index.html"
   },
   {
     "jaar": 5,
@@ -20,6 +20,17 @@
     "art": "praat",
     "kleur": "#ffcba8",
     "url": "biografie/index.html"
+  },
+  {
+    "jaar": 5,
+    "semester": 2,
+    "id": "academische-woordenschat",
+    "titel": "Academische woordenschat",
+    "vak": "Woordenschat",
+    "tekst": "Leer extra academische woorden.",
+    "art": "checklist",
+    "kleur": "#c7dcff",
+    "url": "academischeWDSCHoranje/index.html"
   },
   {
     "jaar": 5,
@@ -67,17 +78,6 @@
   },
   {
     "jaar": 5,
-    "semester": 2,
-    "id": "pragmatiek-taal-en-coaching",
-    "titel": "Pragmatiek: taal en coaching",
-    "vak": "Spreken",
-    "tekst": "Leer hoe taal jou helpt om beter te coachen",
-    "art": "checklist",
-    "kleur": "#ffdf8a",
-    "url": "pragmatiek_coaching/index.html"
-  },
-  {
-    "jaar": 5,
     "semester": 1,
     "id": "repeatclub-dansvoorstelling",
     "titel": "RepeatClub - dansvoorstelling",
@@ -90,13 +90,13 @@
   {
     "jaar": 5,
     "semester": 2,
-    "id": "tv-reportage",
-    "titel": "TV-reportage",
+    "id": "pragmatiek-taal-en-coaching",
+    "titel": "Pragmatiek: taal en coaching",
     "vak": "Spreken",
-    "tekst": "Maak een reportage over jouw gemeente",
-    "art": "camera",
-    "kleur": "#ffcba8",
-    "url": "tv-reportage/index.html"
+    "tekst": "Leer hoe taal jou helpt om beter te coachen",
+    "art": "checklist",
+    "kleur": "#ffdf8a",
+    "url": "pragmatiek_coaching/index.html"
   },
   {
     "jaar": 5,
@@ -108,6 +108,17 @@
     "art": "boek",
     "kleur": "#ffdf8a",
     "url": "neologismen/index.html"
+  },
+  {
+    "jaar": 5,
+    "semester": 2,
+    "id": "tv-reportage",
+    "titel": "TV-reportage",
+    "vak": "Spreken",
+    "tekst": "Maak een reportage over jouw gemeente",
+    "art": "camera",
+    "kleur": "#ffcba8",
+    "url": "tv-reportage/index.html"
   },
   {
     "jaar": 5,
